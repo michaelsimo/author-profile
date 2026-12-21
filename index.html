@@ -370,7 +370,7 @@ function cloud() {
   const narrow = W < 600, words = D.keywords.slice(0, narrow ? 40 : 60);
   if (!words.length) { el.innerHTML = '<p class="m">No keywords available.</p>'; return; }
   const max = words[0].count, min = words[words.length - 1].count;
-  const lo = narrow ? 13 : 16, hi = narrow ? 27 : 46, flat = narrow ? .9 : .34;
+  const lo = narrow ? 11 : 12, hi = narrow ? 20 : 28, flat = narrow ? .9 : .34;
   const ctx = document.createElement('canvas').getContext('2d');
   const placed = [];
   words.forEach((w, i) => {
