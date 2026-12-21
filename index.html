@@ -9,9 +9,9 @@
 <style>
 /* VOICE: calm analytics view of one researcher's output, newspaper-desk clarity
    IDEA: a research-office dashboard, figures first, references with DOIs below
-   PICTURE: the citations/works-per-year bar chart beside the topic ranking
+   PICTURE: the citations/works-per-year bar chart, with a keyword cloud further down
    COLOUR and TYPE: cool grey ground, white panels, one blue; Space Grotesk figures, Inter text
-   LAYOUT: header, four key figures, latest table, chart, two box plots, top table, topics, open science, data notes */
+   LAYOUT: header, four key figures, latest table, chart, two box plots, top table, keyword cloud, open science, data notes */
 :root{color-scheme:light dark;--bg:light-dark(#F2F3F5,#111317);--card:light-dark(#FFFFFF,#1A1D22);--ink:light-dark(#16191D,#E8EAED);--mute:light-dark(#5B6168,#A2A8B0);--line:light-dark(#E6E7EA,#2A2E35);--soft:light-dark(#EEF0F3,#252930);--acc:light-dark(#4338CA,#A5A0F5);--warn-bg:light-dark(#FFF7E8,#2B2416);--warn-line:light-dark(#F1D9A8,#5A4720);--warn-ink:light-dark(#6B4205,#F0CF94)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-accent=ocean]{--acc:light-dark(#2A5CAA,#86ACEB)}:root[data-accent=lagoon]{--acc:light-dark(#0F766E,#5EC9BE)}:root[data-accent=forest]{--acc:light-dark(#2F6B3A,#86C98F)}:root[data-accent=saffron]{--acc:light-dark(#A15C00,#F2B45C)}:root[data-accent=coral]{--acc:light-dark(#C2410C,#FB9A6E)}:root[data-accent=crimson]{--acc:light-dark(#B3261E,#F28B82)}:root[data-accent=raspberry]{--acc:light-dark(#B0225F,#F48FB8)}:root[data-accent=plum]{--acc:light-dark(#7B2D8E,#D49BE3)}:root[data-accent=indigo]{--acc:light-dark(#4338CA,#A5A0F5)}:root[data-accent=midnight]{--acc:light-dark(#1E3A5F,#8FB3DE)}:root[data-accent=espresso]{--acc:light-dark(#6B4226,#D2A47E)}:root[data-accent=slate]{--acc:light-dark(#3F4650,#B8C0CC)}
@@ -75,7 +75,7 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,
 </style>
 
 <section class="card">
-<div class="tb-head"><h2><span class="sec" aria-hidden="true">A</span><span id="new-title">Publications from the last 12 months</span></h2><span class="m" style="font-size:13px" id="note-new"></span></div>
+<div class="tb-head"><h2><span class="sec" aria-hidden="true">A</span><span id="new-title">Latest Publications</span></h2><span class="m" style="font-size:13px" id="note-new"></span></div>
 <table class="stack tb-new" data-t="new"><thead><tr>
 <th data-k="title"><button type="button" class="sb">Publication</button></th>
 <th data-k="author"><button type="button" class="sb">Authors</button></th>
@@ -98,10 +98,6 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,
 .bar b{font:400 11px Inter,sans-serif;color:var(--mute)}
 .bar.part i{opacity:.55}
 .yrs{display:flex;gap:6px;margin-top:6px}.yrs span{flex:1;text-align:center;font-size:11px;color:var(--mute)}
-.hb{display:flex;flex-direction:column;gap:5px}
-.hb .t{display:flex;justify-content:space-between;gap:12px;font-size:13px}
-.hb .tr{height:8px;background:var(--soft);border-radius:4px}.hb .tr i{display:block;height:8px;border-radius:4px;background:var(--acc)}
-.list{display:flex;flex-direction:column;gap:14px;margin-top:14px}
 @media(max-width:520px){.bar b{display:none}.yrs span:nth-child(even){visibility:hidden}}
 </style>
 <div class="row">
@@ -231,14 +227,20 @@ th.n .sb{justify-content:flex-end}
 </section>
 
 
+<style>
+.cloud{margin-top:14px}
+.cloud svg{display:block;width:100%}
+.cloud text{font-family:Inter,sans-serif;fill:var(--acc);text-anchor:middle}
+.cloud text:hover{fill:var(--ink)}
+</style>
 <section class="card">
-<h2><span class="sec" aria-hidden="true">F</span>Main topics <span class="m" style="font-weight:400;font-size:13px">· works</span></h2>
-<div class="list" id="topics"></div>
+<div class="tb-head"><h2><span class="sec" aria-hidden="true">F</span>Keywords</h2><span class="m" style="font-size:13px">larger = more works</span></div>
+<div class="cloud" id="cloud"></div>
 </section>
 
 <section class="card">
 <div class="tb-head"><h2><span class="sec" aria-hidden="true">G</span><span id="os-title">Open Science</span></h2><span class="m" style="font-size:13px" id="note-os"></span></div>
-<p class="m" style="font-size:13px;margin:0 0 6px">Protocols, instruments, data and software from the last 12 months, shared on Zenodo.</p>
+<p class="m" style="font-size:13px;margin:0 0 6px">Preprints from all sources, plus protocols, instruments, data and software shared on Zenodo, from the last 12 months.</p>
 <table class="stack tb-new" data-t="os"><thead><tr>
 <th data-k="title"><button type="button" class="sb">Publication</button></th>
 <th data-k="author"><button type="button" class="sb">Authors</button></th>
@@ -262,11 +264,6 @@ const fmt = n => (n == null ? '–' : Number(n).toLocaleString('en-US'));
 const fw = v => (v == null ? '–' : Number(v).toFixed(2));
 const $ = id => document.getElementById(id);
 let D = null, metric = 'citations';
-
-function hbars(el, list) {
-  const max = Math.max(1, ...list.map(x => x.count));
-  el.innerHTML = list.map(x => `<div class="hb"><div class="t"><span>${esc(x.name)}</span><span class="m">${fmt(x.count)}</span></div><div class="tr"><i style="width:${Math.round(x.count / max * 100)}%"></i></div></div>`).join('');
-}
 
 function chart() {
   const ys = D.by_year;
@@ -300,22 +297,55 @@ function render(d) {
   ];
   $('kpis').innerHTML = k.map(([l, v, s]) => `<div class="card kpi"><div class="l">${l}</div><div class="v num">${fmt(v)}</div><div class="s">${esc(s)}</div></div>`).join('');
   chart();
-  hbars($('topics'), d.topics);
+  cloud();
   latest();
   topTable();
   osTable();
   boxes();
   $('about').innerHTML = [
-    `Works of the single OpenAlex author record ${esc(d.author_id)}. Works OpenAlex has put in other records for the same person are not included.`,
-    `Tables A and E list these types only: ${esc(d.type_filter.split('|').join(', '))}. Totals and the chart count everything. Items on Zenodo are listed under Open Science (G) instead of A, whatever their type.`,
-    'In E, “first or last author” and “co-author” follow the author position OpenAlex records for each paper; when only a study group is listed after you, you count as last author.',
-    'FWCI compares a work’s citations with the world average for works of the same field, year and type. Very recent works often show 0.',
-    (d.dist_cutoff ? `Box plots use only works published on or before ${esc(d.dist_cutoff)} (at least two years old), so citations have had time to accrue; ` : 'Box plots use ') + 'every such work with an FWCI, grouped by the field of its main topic. Fields with fewer than 10 works get no box of their own but are counted in “All works”. Boxes show the middle half, the line the median, whiskers reach 1.5 × the box width, dots are outliers.',
-    'Totals, h-index, i10-index and citations per year are taken from the OpenAlex author record.'
+    `This page shows the works OpenAlex, an open index of research, lists under the author record <a href="https://openalex.org/${esc(d.author_id)}">${esc(d.author_id)}</a>. Works missing from that record are not shown.`,
+    `Latest publications (A) and the top 10 (E) include these types: ${esc(d.type_filter.split('|').map(t => t.replace('-', ' ')).join(', '))}. Preprints and items on Zenodo appear under Open Science (G) instead of A. Key figures, the yearly chart and the keywords cover works of every type.`,
+    'Works, citations, h-index, i10-index and the yearly figures come directly from the OpenAlex author record.',
+    'The field-weighted citation impact (FWCI) compares a work’s citations with the world average for works of the same field, year and type: 1.0 is average, 2.0 is twice the average. Recent works often show 0 because citations take time to accrue.',
+    `The box plots (C, D) ${d.dist_cutoff ? `cover works published on or before ${esc(d.dist_cutoff)}, so that each has had at least two years to be cited` : 'cover all works with an FWCI'}. Works are grouped by the field of their main topic. Fields with fewer than 10 works have no box of their own but count in “All works”. The box spans the middle half of the works, the line marks the median, the whiskers reach up to 1.5 times the box width, and dots are outliers.`,
+    `In the top 10 (E), papers can be filtered by ${esc(d.name)}’s place in the author list: first or last author, or co-author (any other position). If the list ends with a study group or consortium, the last named person is treated as the last author.`,
+    'Keywords (F) are assigned to each work by OpenAlex. The cloud shows the most frequent ones, sized by the number of works.'
   ].map(x => `<li>${x}</li>`).join('');
   document.querySelectorAll('.cut').forEach(p => p.textContent = d.dist_cutoff ? `Works published on or before ${d.dist_cutoff} (2+ years old).` : '');
   $('foot').textContent = `Data: OpenAlex (CC0) · retrieved ${d.generated}`;
 }
+
+// ---- Keyword cloud: biggest word in the middle, the rest placed on a spiral around it
+function cloud() {
+  const el = $('cloud'), W = el.clientWidth;
+  if (!D || !D.keywords || !W) return;
+  const narrow = W < 600, words = D.keywords.slice(0, narrow ? 30 : 60);
+  if (!words.length) { el.innerHTML = '<p class="m">No keywords available.</p>'; return; }
+  const max = words[0].count, min = words[words.length - 1].count;
+  const lo = narrow ? 12 : 13, hi = narrow ? 27 : 46, flat = narrow ? .9 : .34;
+  const ctx = document.createElement('canvas').getContext('2d');
+  const placed = [];
+  words.forEach((w, i) => {
+    const k = max > min ? (w.count - min) / (max - min) : 1;
+    const size = lo + (hi - lo) * k, weight = k > .3 ? 600 : 500;
+    ctx.font = `${weight} ${size}px Inter, sans-serif`;
+    const hw = ctx.measureText(w.name).width / 2 + (narrow ? 5 : 8), hh = size * .62 + 2;
+    for (let a = i * 2.4, step = 0; step < 6000; step++, a += .12) {
+      const rad = step * .16, x = rad * Math.cos(a), y = rad * Math.sin(a) * flat;
+      if (Math.abs(x) + hw > W / 2) continue;
+      if (placed.some(p => Math.abs(p.x - x) < p.hw + hw && Math.abs(p.y - y) < p.hh + hh)) continue;
+      placed.push({ x, y, hw, hh, size, weight, k, w });
+      break;
+    }
+  });
+  const y0 = Math.min(...placed.map(p => p.y - p.hh)), y1 = Math.max(...placed.map(p => p.y + p.hh));
+  const label = 'Keyword cloud. Most frequent: ' + words.slice(0, 10).map(w => `${w.name} (${w.count})`).join(', ');
+  el.innerHTML = `<svg viewBox="${-W / 2} ${y0} ${W} ${y1 - y0}" height="${y1 - y0}" role="img" aria-label="${esc(label)}">` +
+    placed.map(p => `<text x="${p.x.toFixed(1)}" y="${(p.y + p.size * .35).toFixed(1)}" font-size="${p.size.toFixed(1)}" font-weight="${p.weight}" fill-opacity="${(.78 + .22 * p.k).toFixed(2)}">${esc(p.w.name)}<title>${esc(p.w.name)}: ${fmt(p.w.count)} works</title></text>`).join('') + '</svg>';
+}
+let cloudW = 0;
+new ResizeObserver(() => { const w = $('cloud').clientWidth; if (w !== cloudW) { cloudW = w; cloud(); } }).observe($('cloud'));
+if (document.fonts) document.fonts.ready.then(cloud);
 
 // ---- Sortable tables (latest 12 months, top FWCI)
 const ARROW = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
@@ -361,7 +391,7 @@ function latest() {
   const st = S.new, all = sorted(D.latest, st), list = st.all ? all : all.slice(0, LIMIT);
   $('t-new').innerHTML = list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td>${doiCell(w)}</tr>`).join('');
   const n = D.latest.length;
-  $('new-title').textContent = `Publications from the last 12 months (${n})`;
+  $('new-title').textContent = `Latest Publications (${n} in the last 12 months)`;
   $('note-new').textContent = (n > LIMIT && !st.all ? `showing ${LIMIT} of ${n} · ` : '') + note(st);
   $('more-new').hidden = n <= LIMIT;
   $('b-more').textContent = st.all ? 'Show fewer' : `Show all ${n} publications`;
@@ -371,7 +401,7 @@ function latest() {
 function osTable() {
   const st = S.os, list = D.open_science || [];
   $('t-os').innerHTML = list.length ? sorted(list, st).map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td>${doiCell(w)}</tr>`).join('')
-    : '<tr><td colspan="4" class="m">No Zenodo items in the last 12 months.</td></tr>';
+    : '<tr><td colspan="4" class="m">No preprints or Zenodo items in the last 12 months.</td></tr>';
   $('os-title').textContent = `Open Science (${list.length})`;
   $('note-os').textContent = note(st);
   marks('os');

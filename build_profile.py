@@ -29,7 +29,8 @@ import urllib.request
 # ---- Your settings ---------------------------------------------------------
 AUTHOR_ID = "A5070201115"   # the one OpenAlex author record to use
 MIN_FIELD_WORKS = 10        # fields with fewer works get no box of their own
-OPEN_SCIENCE_SOURCES = ["S4306400562"]  # Zenodo: these go to the Open Science section
+MAX_KEYWORDS = 60           # words in the keyword cloud
+OPEN_SCIENCE_SOURCES = ["S4306400562"]  # Zenodo: these go to the Open Science section, as do all preprints
 # ----------------------------------------------------------------------------
 
 API = "https://api.openalex.org"
@@ -136,8 +137,8 @@ def main():
     by_year = [{"year": y, "works": cy.get(y, {}).get("works_count", 0), "citations": cy.get(y, {}).get("cited_by_count", 0)}
                for y in range(today.year - YEARS_SHOWN + 1, today.year + 1)]
 
-    # 2. Tables: last 12 months (publication types only, Zenodo items split off
-    #    into Open Science whatever their type) and highest FWCI
+    # 2. Tables: last 12 months (publication types only; preprints from any
+    #    source and Zenodo items of any type go into Open Science) and highest FWCI
     pf = f"{wf},type:{PUB_TYPES}"
     since = (today - dt.timedelta(days=365)).isoformat()
     recent = all_works(f"{wf},from_publication_date:{since}", SEL + ",authorships", k)
@@ -145,7 +146,8 @@ def main():
     os_ids = {f"https://openalex.org/{x}" for x in OPEN_SCIENCE_SOURCES}
 
     def is_os(w):
-        return (((w.get("primary_location") or {}).get("source") or {}).get("id")) in os_ids
+        src = ((w.get("primary_location") or {}).get("source") or {}).get("id")
+        return w.get("type") == "preprint" or src in os_ids
 
     open_sci = [w for w in recent if is_os(w)]
     latest = [w for w in recent if not is_os(w) and w.get("type") in PUB_TYPES.split("|")]
@@ -179,9 +181,12 @@ def main():
     groups = [("All works", [x for v in byf.values() for x in v])] + [(f, byf[f]) for f in big]
     dist = [{"name": n, "fwci": [x[0] for x in v], "pct": [x[1] for x in v]} for n, v in groups]
 
-    # 4. Main topics
-    topics = [{"name": g["key_display_name"], "count": g["count"]}
-              for g in get("works", {"filter": wf, "group_by": "primary_topic.id"}, k)["group_by"]][:5]
+    # 4. Keywords for the word cloud
+    keywords = [{"name": g["key_display_name"], "count": g["count"]}
+                for g in get("works", {"filter": wf, "group_by": "keywords.id"}, k)["group_by"]
+                if g.get("key_display_name")]
+    keywords.sort(key=lambda g: (-g["count"], g["name"].lower()))
+    keywords = keywords[:MAX_KEYWORDS]
 
     data = {
         "generated": today.isoformat(),
@@ -193,7 +198,7 @@ def main():
         "totals": {"works": rec.get("works_count", 0), "citations": rec.get("cited_by_count", 0),
                    "h_index": stats.get("h_index"), "i10_index": stats.get("i10_index")},
         "by_year": by_year,
-        "topics": topics,
+        "keywords": keywords,
         "latest_since": since,
         "latest": [work_row(w, me_ids) for w in latest],
         "open_science": [work_row(w, me_ids) for w in open_sci],
