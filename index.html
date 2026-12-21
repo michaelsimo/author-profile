@@ -235,6 +235,7 @@ th.n .sb{justify-content:flex-end}
 </style>
 <section class="card">
 <div class="tb-head"><h2><span class="sec" aria-hidden="true">F</span>Keywords</h2><span class="m" style="font-size:13px">larger = more works</span></div>
+<p class="m" style="font-size:13px;margin:0">From the publications (A) and open science records (G) of the last 12 months.</p>
 <div class="cloud" id="cloud"></div>
 </section>
 
@@ -304,12 +305,12 @@ function render(d) {
   boxes();
   $('about').innerHTML = [
     `This page shows the works OpenAlex, an open index of research, lists under the author record <a href="https://openalex.org/${esc(d.author_id)}">${esc(d.author_id)}</a>. Works missing from that record are not shown.`,
-    `Latest publications (A) and the top 10 (E) include these types: ${esc(d.type_filter.split('|').map(t => t.replace('-', ' ')).join(', '))}. Preprints and items on Zenodo appear under Open Science (G) instead of A. Key figures, the yearly chart and the keywords cover works of every type.`,
+    `Latest publications (A) and the top 10 (E) include these types: ${esc(d.type_filter.split('|').map(t => t.replace('-', ' ')).join(', '))}. Preprints and items on Zenodo appear under Open Science (G) instead of A. Key figures and the yearly chart cover works of every type.`,
     'Works, citations, h-index, i10-index and the yearly figures come directly from the OpenAlex author record.',
     'The field-weighted citation impact (FWCI) compares a work’s citations with the world average for works of the same field, year and type: 1.0 is average, 2.0 is twice the average. Recent works often show 0 because citations take time to accrue.',
     `The box plots (C, D) ${d.dist_cutoff ? `cover works published on or before ${esc(d.dist_cutoff)}, so that each has had at least two years to be cited` : 'cover all works with an FWCI'}. Works are grouped by the field of their main topic. Fields with fewer than 10 works have no box of their own but count in “All works”. The box spans the middle half of the works, the line marks the median, the whiskers reach up to 1.5 times the box width, and dots are outliers.`,
     `In the top 10 (E), papers can be filtered by ${esc(d.name)}’s place in the author list: first or last author, or co-author (any other position). If the list ends with a study group or consortium, the last named person is treated as the last author.`,
-    'Keywords (F) are assigned to each work by OpenAlex. The cloud shows the most frequent ones, sized by the number of works.'
+    'Keywords (F) are assigned to each work by OpenAlex. The cloud covers the works listed in A and G, shows the keywords that occur most often, and sizes them by the number of works.'
   ].map(x => `<li>${x}</li>`).join('');
   document.querySelectorAll('.cut').forEach(p => p.textContent = d.dist_cutoff ? `Works published on or before ${d.dist_cutoff} (2+ years old).` : '');
   $('foot').textContent = `Data: OpenAlex (CC0) · retrieved ${d.generated}`;
@@ -319,10 +320,10 @@ function render(d) {
 function cloud() {
   const el = $('cloud'), W = el.clientWidth;
   if (!D || !D.keywords || !W) return;
-  const narrow = W < 600, words = D.keywords.slice(0, narrow ? 30 : 60);
+  const narrow = W < 600, words = D.keywords.slice(0, narrow ? 40 : 60);
   if (!words.length) { el.innerHTML = '<p class="m">No keywords available.</p>'; return; }
   const max = words[0].count, min = words[words.length - 1].count;
-  const lo = narrow ? 12 : 13, hi = narrow ? 27 : 46, flat = narrow ? .9 : .34;
+  const lo = narrow ? 13 : 16, hi = narrow ? 27 : 46, flat = narrow ? .9 : .34;
   const ctx = document.createElement('canvas').getContext('2d');
   const placed = [];
   words.forEach((w, i) => {

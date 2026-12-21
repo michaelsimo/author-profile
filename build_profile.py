@@ -25,11 +25,13 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 
 # ---- Your settings ---------------------------------------------------------
 AUTHOR_ID = "A5070201115"   # the one OpenAlex author record to use
 MIN_FIELD_WORKS = 10        # fields with fewer works get no box of their own
-MAX_KEYWORDS = 60           # words in the keyword cloud
+MIN_KEYWORDS = 20           # keyword cloud: at least this many words ...
+MAX_KEYWORDS = 60           # ... and at most this many
 OPEN_SCIENCE_SOURCES = ["S4306400562"]  # Zenodo: these go to the Open Science section, as do all preprints
 # ----------------------------------------------------------------------------
 
@@ -141,7 +143,7 @@ def main():
     #    source and Zenodo items of any type go into Open Science) and highest FWCI
     pf = f"{wf},type:{PUB_TYPES}"
     since = (today - dt.timedelta(days=365)).isoformat()
-    recent = all_works(f"{wf},from_publication_date:{since}", SEL + ",authorships", k)
+    recent = all_works(f"{wf},from_publication_date:{since}", SEL + ",authorships,keywords", k)
     recent.sort(key=lambda w: w.get("publication_date") or "", reverse=True)
     os_ids = {f"https://openalex.org/{x}" for x in OPEN_SCIENCE_SOURCES}
 
@@ -181,12 +183,13 @@ def main():
     groups = [("All works", [x for v in byf.values() for x in v])] + [(f, byf[f]) for f in big]
     dist = [{"name": n, "fwci": [x[0] for x in v], "pct": [x[1] for x in v]} for n, v in groups]
 
-    # 4. Keywords for the word cloud
-    keywords = [{"name": g["key_display_name"], "count": g["count"]}
-                for g in get("works", {"filter": wf, "group_by": "keywords.id"}, k)["group_by"]
-                if g.get("key_display_name")]
-    keywords.sort(key=lambda g: (-g["count"], g["name"].lower()))
-    keywords = keywords[:MAX_KEYWORDS]
+    # 4. Keywords of the works in the two last-12-months lists, for the word cloud.
+    #    Keywords of a single work are left out unless too few are shared.
+    counts = Counter(kw["display_name"] for w in latest + open_sci
+                     for kw in w.get("keywords") or [] if kw.get("display_name"))
+    ranked_kw = sorted(counts.items(), key=lambda x: (-x[1], x[0].lower()))
+    n_shared = sum(c > 1 for _, c in ranked_kw)
+    keywords = [{"name": n, "count": c} for n, c in ranked_kw[:min(MAX_KEYWORDS, max(MIN_KEYWORDS, n_shared))]]
 
     data = {
         "generated": today.isoformat(),
