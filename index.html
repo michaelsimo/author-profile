@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Simon – Publications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm analytics view of one researcher's output, newspaper-desk clarity
+   IDEA: a research-office dashboard, figures first, references with DOIs below
+   PICTURE: the citations/works-per-year bar chart beside the topic ranking
+   COLOUR and TYPE: cool grey ground, white panels, one blue; Space Grotesk figures, Inter text
+   LAYOUT: header, four key figures, latest table, chart, two box plots, top table, topics, open science, data notes */
+:root{color-scheme:light dark;--bg:light-dark(#F2F3F5,#111317);--card:light-dark(#FFFFFF,#1A1D22);--ink:light-dark(#16191D,#E8EAED);--mute:light-dark(#5B6168,#A2A8B0);--line:light-dark(#E6E7EA,#2A2E35);--soft:light-dark(#EEF0F3,#252930);--acc:light-dark(#4338CA,#A5A0F5);--warn-bg:light-dark(#FFF7E8,#2B2416);--warn-line:light-dark(#F1D9A8,#5A4720);--warn-ink:light-dark(#6B4205,#F0CF94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-accent=ocean]{--acc:light-dark(#2A5CAA,#86ACEB)}:root[data-accent=lagoon]{--acc:light-dark(#0F766E,#5EC9BE)}:root[data-accent=forest]{--acc:light-dark(#2F6B3A,#86C98F)}:root[data-accent=saffron]{--acc:light-dark(#A15C00,#F2B45C)}:root[data-accent=coral]{--acc:light-dark(#C2410C,#FB9A6E)}:root[data-accent=crimson]{--acc:light-dark(#B3261E,#F28B82)}:root[data-accent=raspberry]{--acc:light-dark(#B0225F,#F48FB8)}:root[data-accent=plum]{--acc:light-dark(#7B2D8E,#D49BE3)}:root[data-accent=indigo]{--acc:light-dark(#4338CA,#A5A0F5)}:root[data-accent=midnight]{--acc:light-dark(#1E3A5F,#8FB3DE)}:root[data-accent=espresso]{--acc:light-dark(#6B4226,#D2A47E)}:root[data-accent=slate]{--acc:light-dark(#3F4650,#B8C0CC)}
+.hd-r{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+@media(max-width:600px){.hd-r{align-items:flex-start}}
+.cpick{position:relative;font-size:13px}
+.ch-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cpick .dot{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+#cp-btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 10px 0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer}
+#cp-btn:hover{border-color:var(--acc)}
+#cp-btn svg{opacity:.55;transition:transform .15s}#cp-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+#cp-list{position:absolute;right:0;top:calc(100% + 6px);z-index:10;margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.14);display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));gap:2px;min-width:260px}
+#cp-list[hidden]{display:none}
+#cp-list li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--ink)}
+#cp-list li:hover,#cp-list li.on{background:var(--soft)}
+#cp-list li[aria-selected=true]{font-weight:600}
+#cp-list li[aria-selected=true]::after{content:'✓';margin-left:auto;color:var(--acc)}
+@media(max-width:600px){#cp-list{left:0;right:auto}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,16px) 48px;display:flex;flex-direction:column;gap:20px}
+.card{background:var(--card);border-radius:12px;padding:22px}
+h2{margin:0;font-size:16px;font-weight:600}
+.sec{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:6px;background:var(--acc);color:var(--card);font:600 12px 'Space Grotesk',sans-serif;vertical-align:1px}
+.num{font-family:'Space Grotesk',sans-serif;font-weight:600}
+.m{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);white-space:normal}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.hd{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.eyebrow{font-size:13px;font-weight:500;color:var(--mute)}
+h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,40px);line-height:1.05;font-weight:600;text-wrap:balance}
+</style>
+<header class="hd">
+<div>
+<div class="eyebrow">Author profile · OpenAlex</div>
+<h1 id="name">Michael Simon</h1>
+<div class="m" style="font-size:15px"><span id="inst">University of Basel</span> · <a id="orcid" href="https://orcid.org/0000-0003-2349-7219">ORCID 0000-0003-2349-7219</a></div>
+</div>
+<div class="hd-r">
+<div class="m" style="font-size:13px">OpenAlex record <a id="rec" href="https://openalex.org/A5070201115">A5070201115</a></div>
+</div>
+</header>
+
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.kpis .kpi{background:var(--soft);padding:16px 18px}
+.kpi .v{font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:2px 0}
+.kpi .l{font-size:13px;color:var(--mute)}
+.kpi .s{font-size:12px;color:var(--mute)}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<section class="card">
+<div class="tb-head"><h2><span class="sec" aria-hidden="true">A</span><span id="new-title">Publications from the last 12 months</span></h2><span class="m" style="font-size:13px" id="note-new"></span></div>
+<table class="stack tb-new" data-t="new"><thead><tr>
+<th data-k="title"><button type="button" class="sb">Publication</button></th>
+<th data-k="author"><button type="button" class="sb">Authors</button></th>
+<th data-k="date"><button type="button" class="sb">Date</button></th>
+<th>DOI</th></tr></thead><tbody id="t-new"></tbody></table>
+<div class="more" id="more-new" hidden><button type="button" id="b-more" aria-expanded="false"></button></div>
+</section>
+
+<style>
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
+.chart-card{flex:2 1 560px}
+.side{flex:1 1 320px}
+.ch-top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px}
+.seg button{min-height:40px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:var(--mute);font:500 13px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:200px;border-bottom:1px solid var(--line)}
+.bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.bar i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0;transition:height .35s ease}
+.bar b{font:400 11px Inter,sans-serif;color:var(--mute)}
+.bar.part i{opacity:.55}
+.yrs{display:flex;gap:6px;margin-top:6px}.yrs span{flex:1;text-align:center;font-size:11px;color:var(--mute)}
+.hb{display:flex;flex-direction:column;gap:5px}
+.hb .t{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.hb .tr{height:8px;background:var(--soft);border-radius:4px}.hb .tr i{display:block;height:8px;border-radius:4px;background:var(--acc)}
+.list{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+@media(max-width:520px){.bar b{display:none}.yrs span:nth-child(even){visibility:hidden}}
+</style>
+<div class="row">
+<section class="card chart-card">
+<div class="ch-top">
+<h2><span class="sec" aria-hidden="true">B</span>Publication record</h2>
+<div class="ch-tools">
+<div class="seg" role="group" aria-label="Chart metric">
+<button type="button" id="b-cit" aria-pressed="true">Citations</button>
+<button type="button" id="b-wor" aria-pressed="false">Works</button>
+</div>
+<div class="cpick"><button type="button" id="cp-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Colour"><i class="dot" id="cp-dot"></i><span id="cp-name">Indigo</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<ul id="cp-list" role="listbox" aria-label="Colour" tabindex="-1" hidden><li role="option" id="cp-ocean" data-c="ocean" data-n="Ocean" aria-selected="false"><i class="dot" style="background:light-dark(#2A5CAA,#86ACEB)"></i>Ocean</li><li role="option" id="cp-lagoon" data-c="lagoon" data-n="Lagoon" aria-selected="false"><i class="dot" style="background:light-dark(#0F766E,#5EC9BE)"></i>Lagoon</li><li role="option" id="cp-forest" data-c="forest" data-n="Forest" aria-selected="false"><i class="dot" style="background:light-dark(#2F6B3A,#86C98F)"></i>Forest</li><li role="option" id="cp-saffron" data-c="saffron" data-n="Saffron" aria-selected="false"><i class="dot" style="background:light-dark(#A15C00,#F2B45C)"></i>Saffron</li><li role="option" id="cp-coral" data-c="coral" data-n="Coral" aria-selected="false"><i class="dot" style="background:light-dark(#C2410C,#FB9A6E)"></i>Coral</li><li role="option" id="cp-crimson" data-c="crimson" data-n="Crimson" aria-selected="false"><i class="dot" style="background:light-dark(#B3261E,#F28B82)"></i>Crimson</li><li role="option" id="cp-raspberry" data-c="raspberry" data-n="Raspberry" aria-selected="false"><i class="dot" style="background:light-dark(#B0225F,#F48FB8)"></i>Raspberry</li><li role="option" id="cp-plum" data-c="plum" data-n="Plum" aria-selected="false"><i class="dot" style="background:light-dark(#7B2D8E,#D49BE3)"></i>Plum</li><li role="option" id="cp-indigo" data-c="indigo" data-n="Indigo" aria-selected="false"><i class="dot" style="background:light-dark(#4338CA,#A5A0F5)"></i>Indigo</li><li role="option" id="cp-midnight" data-c="midnight" data-n="Midnight" aria-selected="false"><i class="dot" style="background:light-dark(#1E3A5F,#8FB3DE)"></i>Midnight</li><li role="option" id="cp-espresso" data-c="espresso" data-n="Espresso" aria-selected="false"><i class="dot" style="background:light-dark(#6B4226,#D2A47E)"></i>Espresso</li><li role="option" id="cp-slate" data-c="slate" data-n="Slate" aria-selected="false"><i class="dot" style="background:light-dark(#3F4650,#B8C0CC)"></i>Slate</li></ul></div>
+</div>
+<script>
+{
+  const KEY = 'profile-accent', root = document.documentElement;
+  const btn = document.getElementById('cp-btn'), list = document.getElementById('cp-list');
+  const opts = [...list.querySelectorAll('li')];
+  let cur = 0;
+  const set = c => {
+    const li = opts.find(o => o.dataset.c === c) || opts[0];
+    root.dataset.accent = li.dataset.c;
+    opts.forEach(o => o.setAttribute('aria-selected', o === li));
+    document.getElementById('cp-name').textContent = li.dataset.n;
+    document.getElementById('cp-dot').setAttribute('style', li.querySelector('.dot').getAttribute('style'));
+    try { localStorage.setItem(KEY, li.dataset.c); } catch (e) {}
+  };
+  const focus = i => { cur = (i + opts.length) % opts.length; opts.forEach((o, j) => o.classList.toggle('on', j === cur)); list.setAttribute('aria-activedescendant', opts[cur].id); };
+  const open = () => { list.hidden = false; btn.setAttribute('aria-expanded', 'true'); focus(Math.max(0, opts.findIndex(o => o.getAttribute('aria-selected') === 'true'))); list.focus(); };
+  const close = () => { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  btn.addEventListener('click', () => list.hidden ? open() : close());
+  opts.forEach((o, i) => { o.addEventListener('click', () => { set(o.dataset.c); close(); btn.focus(); }); o.addEventListener('mousemove', () => focus(i)); });
+  list.addEventListener('keydown', e => {
+    const cols = 2;
+    if (e.key === 'ArrowDown') focus(cur + cols); else if (e.key === 'ArrowUp') focus(cur - cols);
+    else if (e.key === 'ArrowRight') focus(cur + 1); else if (e.key === 'ArrowLeft') focus(cur - 1);
+    else if (e.key === 'Enter' || e.key === ' ') { set(opts[cur].dataset.c); close(); btn.focus(); }
+    else if (e.key === 'Escape' || e.key === 'Tab') { close(); if (e.key === 'Escape') btn.focus(); return; }
+    else return;
+    e.preventDefault();
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.cpick')) close(); });
+  let saved = 'indigo';
+  try { saved = localStorage.getItem(KEY) || 'indigo'; } catch (e) {}
+  set(saved);
+}
+</script>
+</div>
+<div class="m" id="chtitle" style="font-size:13px;font-weight:500;margin:-6px 0 10px">Citations per year</div>
+<div class="bars" id="bars" role="img" aria-label="Bar chart by year"></div>
+<div class="yrs" id="yrs"></div>
+<p class="m" style="font-size:12px;margin:10px 0 0">Latest year is to date.</p>
+<div class="kpis" aria-label="Key figures" id="kpis"></div>
+</section>
+</div>
+
+<style>
+.bp{flex:1 1 440px;min-width:0}
+.bp p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.bpfig{position:relative;margin-top:14px}
+.bpfig svg{display:block;width:100%;overflow:visible}
+.bpfig text{font:12px Inter,sans-serif;fill:var(--mute)}
+.bpfig .lb{fill:var(--ink);font-weight:500}
+</style>
+<div class="row">
+<section class="card bp">
+<h2><span class="sec" aria-hidden="true">C</span>FWCI by field</h2>
+<p>Field-weighted citation impact per work. Dashed line: world average (1.0). Log scale.</p>
+<p class="cut"></p>
+<div class="bpfig"><svg id="bp-fwci" role="img" aria-label="Box plots of FWCI by field"></svg></div>
+</section>
+<section class="card bp">
+<h2><span class="sec" aria-hidden="true">D</span>Citation percentile by field</h2>
+<p>Each work’s citation rank among works of the same subfield and year. Dashed line: 75th percentile.</p>
+<p class="cut"></p>
+<div class="bpfig"><svg id="bp-pct" role="img" aria-label="Box plots of citation percentile by field"></svg></div>
+</section>
+</div>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:8px}
+td{padding:11px 8px;border-top:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ti{font-weight:500;color:var(--ink);line-height:1.4}
+.ven{font-size:13px;color:var(--mute);margin-top:2px}
+.doi{font-size:13px;overflow-wrap:anywhere}
+.tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--mute);font-size:11px;font-weight:500;vertical-align:1px}
+.tb-tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.sel{display:inline-flex;align-items:center;gap:8px;font-size:13px}
+.sel select{min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer}
+.sel select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tb-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+</style>
+<style>
+.sb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:32px;color:var(--mute);font:500 13px Inter,sans-serif}
+.sb:hover{color:var(--ink)}.sb:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.sb svg{opacity:.35}th[aria-sort=ascending] .sb svg,th[aria-sort=descending] .sb svg{opacity:1;color:var(--acc)}
+th[aria-sort=ascending] .sb svg{transform:rotate(180deg)}
+.au{font-size:13px;line-height:1.45;color:var(--mute)}.au b{color:var(--ink);font-weight:600}
+td.dt{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tb-new th:nth-child(1){width:38%}.tb-new th:nth-child(2){width:34%}
+</style>
+<style>
+.more{display:flex;justify-content:center;margin-top:14px}
+.more button{min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.more button:hover{border-color:var(--acc);color:var(--acc)}
+th.n .sb{justify-content:flex-end}
+</style>
+
+<section class="card">
+<div class="tb-head"><h2><span class="sec" aria-hidden="true">E</span>Top 10 by field-weighted citation impact</h2>
+<div class="tb-tools"><label class="sel"><span class="m">Show</span> <select id="role">
+<option value="all">All papers</option>
+<option value="fl">First or last author</option>
+<option value="co">Co-author</option>
+</select></label><span class="m" style="font-size:13px" id="note-top"></span></div></div>
+<table class="stack" data-t="top"><thead><tr>
+<th data-k="title"><button type="button" class="sb">Publication</button></th>
+<th class="n" data-k="year"><button type="button" class="sb">Year</button></th>
+<th class="n" data-k="fwci"><button type="button" class="sb">FWCI</button></th>
+<th class="n" data-k="cited"><button type="button" class="sb">Cited</button></th>
+<th>DOI</th></tr></thead><tbody id="t-fwci"></tbody></table>
+<p class="m" style="font-size:12px;margin:10px 0 0">FWCI 1.0 = world average for works of the same field, year and type.</p>
+</section>
+
+
+<section class="card">
+<h2><span class="sec" aria-hidden="true">F</span>Main topics <span class="m" style="font-weight:400;font-size:13px">· works</span></h2>
+<div class="list" id="topics"></div>
+</section>
+
+<section class="card">
+<div class="tb-head"><h2><span class="sec" aria-hidden="true">G</span><span id="os-title">Open Science</span></h2><span class="m" style="font-size:13px" id="note-os"></span></div>
+<p class="m" style="font-size:13px;margin:0 0 6px">Protocols, instruments, data and software from the last 12 months, shared on Zenodo.</p>
+<table class="stack tb-new" data-t="os"><thead><tr>
+<th data-k="title"><button type="button" class="sb">Publication</button></th>
+<th data-k="author"><button type="button" class="sb">Authors</button></th>
+<th data-k="date"><button type="button" class="sb">Date</button></th>
+<th>DOI</th></tr></thead><tbody id="t-os"></tbody></table>
+</section>
+
+<section class="card">
+<h2><span class="sec" aria-hidden="true">H</span>About the data</h2>
+<ul class="m" style="font-size:14px;margin:12px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px" id="about"></ul>
+</section>
+
+<footer class="m" style="font-size:12px;text-align:center" id="foot">Data: OpenAlex (CC0)</footer>
+</div>
+
+<script id="profile-data" type="application/json">/*DATA*/</script>
+<script>
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => (n == null ? '–' : Number(n).toLocaleString('en-US'));
+const fw = v => (v == null ? '–' : Number(v).toFixed(2));
+const $ = id => document.getElementById(id);
+let D = null, metric = 'citations';
+
+function hbars(el, list) {
+  const max = Math.max(1, ...list.map(x => x.count));
+  el.innerHTML = list.map(x => `<div class="hb"><div class="t"><span>${esc(x.name)}</span><span class="m">${fmt(x.count)}</span></div><div class="tr"><i style="width:${Math.round(x.count / max * 100)}%"></i></div></div>`).join('');
+}
+
+function chart() {
+  const ys = D.by_year;
+  const vals = ys.map(y => y[metric] || 0);
+  const max = Math.max(1, ...vals);
+  const cur = new Date().getFullYear();
+  $('chtitle').textContent = metric === 'citations' ? 'Citations per year' : 'Works per year';
+  $('bars').setAttribute('aria-label', $('chtitle').textContent + ', ' + ys[0].year + ' to ' + ys[ys.length - 1].year);
+  $('bars').innerHTML = ys.map((y, i) => `<div class="bar${y.year >= cur ? ' part' : ''}"><b>${fmt(vals[i])}</b><i style="height:${Math.max(2, Math.round(vals[i] / max * 170))}px"></i></div>`).join('');
+  $('yrs').innerHTML = ys.map(y => `<span>'${String(y.year).slice(2)}</span>`).join('');
+  $('b-cit').setAttribute('aria-pressed', metric === 'citations');
+  $('b-wor').setAttribute('aria-pressed', metric === 'works');
+}
+
+function render(d) {
+  D = d;
+  const t = d.totals;
+  $('name').textContent = d.name;
+  $('inst').textContent = d.institution || '';
+  $('orcid').textContent = 'ORCID ' + d.orcid;
+  $('orcid').href = 'https://orcid.org/' + d.orcid;
+  document.title = d.name + ' – Publications';
+  $('rec').textContent = d.author_id;
+  $('rec').href = 'https://openalex.org/' + d.author_id;
+  const yr = d.by_year[d.by_year.length - 1];
+  const k = [
+    ['Works', t.works, `${fmt(yr.works)} in ${yr.year}`],
+    ['Citations', t.citations, `${fmt(yr.citations)} in ${yr.year} to date`],
+    ['h-index', t.h_index, 'as computed by OpenAlex'],
+    ['i10-index', t.i10_index, 'works cited 10+ times']
+  ];
+  $('kpis').innerHTML = k.map(([l, v, s]) => `<div class="card kpi"><div class="l">${l}</div><div class="v num">${fmt(v)}</div><div class="s">${esc(s)}</div></div>`).join('');
+  chart();
+  hbars($('topics'), d.topics);
+  latest();
+  topTable();
+  osTable();
+  boxes();
+  $('about').innerHTML = [
+    `Works of the single OpenAlex author record ${esc(d.author_id)}. Works OpenAlex has put in other records for the same person are not included.`,
+    `Tables A and E list these types only: ${esc(d.type_filter.split('|').join(', '))}. Totals and the chart count everything. Items on Zenodo are listed under Open Science (G) instead of A, whatever their type.`,
+    'In E, “first or last author” and “co-author” follow the author position OpenAlex records for each paper; when only a study group is listed after you, you count as last author.',
+    'FWCI compares a work’s citations with the world average for works of the same field, year and type. Very recent works often show 0.',
+    (d.dist_cutoff ? `Box plots use only works published on or before ${esc(d.dist_cutoff)} (at least two years old), so citations have had time to accrue; ` : 'Box plots use ') + 'every such work with an FWCI, grouped by the field of its main topic. Fields with fewer than 10 works get no box of their own but are counted in “All works”. Boxes show the middle half, the line the median, whiskers reach 1.5 × the box width, dots are outliers.',
+    'Totals, h-index, i10-index and citations per year are taken from the OpenAlex author record.'
+  ].map(x => `<li>${x}</li>`).join('');
+  document.querySelectorAll('.cut').forEach(p => p.textContent = d.dist_cutoff ? `Works published on or before ${d.dist_cutoff} (2+ years old).` : '');
+  $('foot').textContent = `Data: OpenAlex (CC0) · retrieved ${d.generated}`;
+}
+
+// ---- Sortable tables (latest 12 months, top FWCI)
+const ARROW = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+document.querySelectorAll('th[data-k] .sb').forEach(b => b.insertAdjacentHTML('beforeend', ' ' + ARROW));
+const S = { new: { k: 'date', dir: -1, all: false }, top: { k: 'fwci', dir: -1 }, os: { k: 'date', dir: -1 } };
+const NUM = { date: 1, year: 1, fwci: 1, cited: 1 };
+const LAB = { title: 'title', author: 'first author', date: 'date', year: 'year', fwci: 'FWCI', cited: 'citations' };
+const surname = a => (a && a.name ? a.name.trim().split(/\s+/).pop() : '').toLowerCase();
+const keyOf = (w, k) => k === 'title' ? (w.title || '').toLowerCase() : k === 'author' ? surname((w.authors || [])[0])
+  : k === 'date' ? (w.date || String(w.year)) : k === 'year' ? (w.year || 0) : k === 'fwci' ? (w.fwci ?? -1) : (w.cited_by ?? -1);
+function sorted(list, st) {
+  return list.slice().sort((a, b) => { const x = keyOf(a, st.k), y = keyOf(b, st.k); return (x < y ? -1 : x > y ? 1 : 0) * st.dir; });
+}
+function note(st) {
+  const dirTxt = st.k === 'date' ? (st.dir < 0 ? 'newest first' : 'oldest first') : NUM[st.k] ? (st.dir < 0 ? 'highest first' : 'lowest first') : (st.dir > 0 ? 'A–Z' : 'Z–A');
+  return `sorted by ${LAB[st.k]}, ${dirTxt}`;
+}
+function marks(t) {
+  document.querySelectorAll(`table[data-t=${t}] th[data-k]`).forEach(th =>
+    th.setAttribute('aria-sort', th.dataset.k === S[t].k ? (S[t].dir > 0 ? 'ascending' : 'descending') : 'none'));
+}
+function authorList(au) {
+  if (!au || !au.length) return '–';
+  const nm = a => a.me ? `<b>${esc(a.name)}</b>` : esc(a.name);
+  if (au.length <= 8) return au.map(nm).join(', ');
+  const mi = au.findIndex(a => a.me);
+  let s = au.slice(0, 6).map(nm).join(', ');
+  if (mi >= 6 && mi < au.length - 1) s += ', … ' + nm(au[mi]);
+  return s + `, … ${nm(au[au.length - 1])} <span class="m">(${au.length} authors)</span>`;
+}
+function link(w) {
+  const doi = w.doi ? w.doi.replace(/^https?:\/\/doi\.org\//i, '') : '';
+  return { doi, href: doi ? 'https://doi.org/' + doi : (w.id || '#') };
+}
+function pubCell(w) {
+  const { href } = link(w);
+  const tag = w.type && w.type !== 'article' ? `<span class="tag">${esc(w.type.replace('-', ' '))}</span>` : '';
+  return `<td><a class="ti" href="${esc(href)}">${esc(w.title)}</a>${tag}<div class="ven">${esc(w.venue || '')}</div></td>`;
+}
+const doiCell = w => { const { doi, href } = link(w); return `<td class="doi">${doi ? `<a href="${esc(href)}">${esc(doi)}</a>` : '–'}</td>`; };
+const LIMIT = 3;
+function latest() {
+  const st = S.new, all = sorted(D.latest, st), list = st.all ? all : all.slice(0, LIMIT);
+  $('t-new').innerHTML = list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td>${doiCell(w)}</tr>`).join('');
+  const n = D.latest.length;
+  $('new-title').textContent = `Publications from the last 12 months (${n})`;
+  $('note-new').textContent = (n > LIMIT && !st.all ? `showing ${LIMIT} of ${n} · ` : '') + note(st);
+  $('more-new').hidden = n <= LIMIT;
+  $('b-more').textContent = st.all ? 'Show fewer' : `Show all ${n} publications`;
+  $('b-more').setAttribute('aria-expanded', st.all);
+  marks('new');
+}
+function osTable() {
+  const st = S.os, list = D.open_science || [];
+  $('t-os').innerHTML = list.length ? sorted(list, st).map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td>${doiCell(w)}</tr>`).join('')
+    : '<tr><td colspan="4" class="m">No Zenodo items in the last 12 months.</td></tr>';
+  $('os-title').textContent = `Open Science (${list.length})`;
+  $('note-os').textContent = note(st);
+  marks('os');
+}
+function topTable() {
+  const st = S.top, role = $('role').value;
+  const pool = D.top_fwci.filter(w => role === 'all' || w.role === role)
+    .sort((a, b) => (b.fwci ?? -1) - (a.fwci ?? -1)).slice(0, 10);
+  $('t-fwci').innerHTML = sorted(pool, st).map(w => `<tr>${pubCell(w)}<td class="n">${esc(w.year)}</td><td class="n">${fw(w.fwci)}</td><td class="n">${fmt(w.cited_by)}</td>${doiCell(w)}</tr>`).join('');
+  $('note-top').textContent = note(st);
+  marks('top');
+}
+document.querySelectorAll('table[data-t] th[data-k] .sb').forEach(b => b.addEventListener('click', () => {
+  const t = b.closest('table').dataset.t, k = b.parentElement.dataset.k, st = S[t];
+  if (k === st.k) st.dir = -st.dir; else { st.k = k; st.dir = NUM[k] ? -1 : 1; }
+  if (D) ({ new: latest, top: topTable, os: osTable })[t]();
+}));
+$('role').addEventListener('change', () => { if (D) topTable(); });
+$('b-more').addEventListener('click', () => { S.new.all = !S.new.all; if (D) latest(); });
+
+// ---- Box plots
+function q(s, p) { const i = (s.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return s[lo] + (s[hi] - s[lo]) * (i - lo); }
+function stats(v) {
+  const s = v.filter(x => x != null).slice().sort((a, b) => a - b);
+  if (!s.length) return null;
+  const q1 = q(s, .25), md = q(s, .5), q3 = q(s, .75), r = 1.5 * (q3 - q1);
+  const inl = s.filter(x => x >= q1 - r && x <= q3 + r);
+  return { n: s.length, q1, md, q3, lo: inl[0], hi: inl[inl.length - 1], out: s.filter(x => x < q1 - r || x > q3 + r) };
+}
+function boxplot(svg, key, opt) {
+  const W = svg.clientWidth || svg.parentElement.clientWidth || 400;
+  const narrow = W < 420, L = narrow ? 104 : 150, R = 14, rowH = 40, top = 6;
+  const groups = D.dist.map(g => ({ name: g.name, s: stats(g[key].map(opt.map)) })).filter(g => g.s);
+  const H = top + groups.length * rowH + 30;
+  const X = v => L + (opt.tf(v) - opt.tf(opt.min)) / (opt.tf(opt.max) - opt.tf(opt.min)) * (W - L - R);
+  let h = '';
+  const ticks = opt.ticks.filter((t, i) => !narrow || opt.narrowTicks.includes(t));
+  ticks.forEach(t => { const x = X(t); h += `<line x1="${x}" x2="${x}" y1="${top}" y2="${H - 26}" stroke="var(--line)"/><text x="${x}" y="${H - 10}" text-anchor="middle">${t}</text>`; });
+  const rx = X(opt.ref);
+  h += `<line x1="${rx}" x2="${rx}" y1="${top}" y2="${H - 26}" stroke="var(--mute)" stroke-dasharray="4 3"/>`;
+  groups.forEach((g, i) => {
+    const y = top + i * rowH + rowH / 2, s = g.s, bh = 18;
+    const label = narrow && g.name.length > 13 ? g.name.replace('Health Professions', 'Health Prof.') : g.name;
+    h += `<text class="lb" x="0" y="${y - 2}">${esc(label)}</text><text x="0" y="${y + 13}">n = ${s.n}</text>`;
+    h += `<line x1="${X(s.lo)}" x2="${X(s.q1)}" y1="${y}" y2="${y}" stroke="var(--acc)"/><line x1="${X(s.q3)}" x2="${X(s.hi)}" y1="${y}" y2="${y}" stroke="var(--acc)"/>`;
+    h += `<line x1="${X(s.lo)}" x2="${X(s.lo)}" y1="${y - 6}" y2="${y + 6}" stroke="var(--acc)"/><line x1="${X(s.hi)}" x2="${X(s.hi)}" y1="${y - 6}" y2="${y + 6}" stroke="var(--acc)"/>`;
+    h += `<rect x="${X(s.q1)}" y="${y - bh / 2}" width="${Math.max(1, X(s.q3) - X(s.q1))}" height="${bh}" rx="3" fill="var(--acc)" fill-opacity="${i === 0 ? .32 : .18}" stroke="var(--acc)"/>`;
+    h += `<line x1="${X(s.md)}" x2="${X(s.md)}" y1="${y - bh / 2}" y2="${y + bh / 2}" stroke="var(--ink)" stroke-width="2.5"><title>median ${opt.fmt(s.md)}</title></line>`;
+    s.out.forEach(v => { h += `<circle cx="${X(v)}" cy="${y}" r="3" fill="none" stroke="var(--mute)"><title>${opt.fmt(v)}</title></circle>`; });
+    if (i === 0) h += `<line x1="0" x2="${W}" y1="${y + rowH / 2}" y2="${y + rowH / 2}" stroke="var(--line)"/>`;
+  });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('height', H);
+  svg.innerHTML = h;
+}
+function boxes() {
+  if (!D || !D.dist) return;
+  const fmax = Math.max(1, ...D.dist[0].fwci.filter(x => x != null));
+  const cap = [2, 5, 10, 20, 50, 100, 200, 500].find(t => t >= fmax) || fmax;
+  boxplot($('bp-fwci'), 'fwci', { map: v => v, tf: v => Math.log10(1 + v), min: 0, max: cap, ref: 1,
+    ticks: [0, 1, 2, 5, 10, 20, 50, 100, 200, 500].filter(t => t <= cap), narrowTicks: [0, 1, 5, 20, 100, 500], fmt: v => v.toFixed(2) });
+  boxplot($('bp-pct'), 'pct', { map: v => v == null ? null : v * 100, tf: v => v, min: 0, max: 100, ref: 75,
+    ticks: [0, 25, 50, 75, 100], narrowTicks: [0, 50, 100], fmt: v => v.toFixed(0) + 'th' });
+}
+const bpObs = new ResizeObserver(() => boxes());
+bpObs.observe($('bp-fwci').parentElement);
+
+$('b-cit').addEventListener('click', () => { metric = 'citations'; if (D) chart(); });
+$('b-wor').addEventListener('click', () => { metric = 'works'; if (D) chart(); });
+
+const inline = $('profile-data').textContent.trim();
+if (inline && inline !== '/*DATA*/') {
+  render(JSON.parse(inline));
+} else {
+  fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(() => { $('kpis').innerHTML = '<div class="card" style="grid-column:1/-1">Could not load data.json. Run build_profile.py, or open the self-contained profile.html it writes.</div>'; });
+}
+}
+</script>
+</body>
+</html>
