@@ -2,7 +2,8 @@ name: Update author profile
 
 on:
   schedule:
-    - cron: "0 5 1 * *"   # 05:00 UTC on the 1st of every month
+    - cron: "0 6 1 * *"   # 06:00 Zurich time on the 1st of every month
+      timezone: "Europe/Zurich"
   workflow_dispatch:       # "Run workflow" button for a manual refresh
 
 permissions:
@@ -17,6 +18,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # to commit data.json
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -28,6 +31,18 @@ jobs:
         run: |
           python build_profile.py --out site
           mv site/profile.html site/index.html
+      # GitHub disables schedules in public repositories after 60 days without
+      # activity, so each refresh commits the data it used.
+      - name: Save data snapshot
+        run: |
+          cp site/data.json data.json
+          git add data.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update OpenAlex data"
+            git push
+          fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
