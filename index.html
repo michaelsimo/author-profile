@@ -11,7 +11,7 @@
    IDEA: a research-office dashboard, figures first, references with DOIs below
    PICTURE: the citations/works-per-year bar chart, with a keyword cloud further down
    COLOUR and TYPE: cool grey ground, white panels, one blue; Space Grotesk figures, Inter text
-   LAYOUT: header, four key figures, latest table, chart, two box plots, top table, keyword cloud, open science, metrics explained, data notes */
+   LAYOUT: header, four key figures, latest table, chart, two box plots, top table, keyword cloud, open science, data notes; info icons explain the metrics */
 :root{color-scheme:light dark;--bg:light-dark(#F2F3F5,#111317);--card:light-dark(#FFFFFF,#1A1D22);--ink:light-dark(#16191D,#E8EAED);--mute:light-dark(#5B6168,#A2A8B0);--line:light-dark(#E6E7EA,#2A2E35);--soft:light-dark(#EEF0F3,#252930);--acc:light-dark(#4338CA,#A5A0F5);--warn-bg:light-dark(#FFF7E8,#2B2416);--warn-line:light-dark(#F1D9A8,#5A4720);--warn-ink:light-dark(#6B4205,#F0CF94)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-accent=ocean]{--acc:light-dark(#2A5CAA,#86ACEB)}:root[data-accent=lagoon]{--acc:light-dark(#0F766E,#5EC9BE)}:root[data-accent=forest]{--acc:light-dark(#2F6B3A,#86C98F)}:root[data-accent=saffron]{--acc:light-dark(#A15C00,#F2B45C)}:root[data-accent=coral]{--acc:light-dark(#C2410C,#FB9A6E)}:root[data-accent=crimson]{--acc:light-dark(#B3261E,#F28B82)}:root[data-accent=raspberry]{--acc:light-dark(#B0225F,#F48FB8)}:root[data-accent=plum]{--acc:light-dark(#7B2D8E,#D49BE3)}:root[data-accent=indigo]{--acc:light-dark(#4338CA,#A5A0F5)}:root[data-accent=midnight]{--acc:light-dark(#1E3A5F,#8FB3DE)}:root[data-accent=espresso]{--acc:light-dark(#6B4226,#D2A47E)}:root[data-accent=slate]{--acc:light-dark(#3F4650,#B8C0CC)}
@@ -37,6 +37,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .wrap{max-width:1200px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,16px) 48px;display:flex;flex-direction:column;gap:20px}
 .card{background:var(--card);border-radius:12px;padding:22px}
 h2{margin:0;font-size:16px;font-weight:600}
+.inf{position:relative;display:inline-grid;place-items:center;width:17px;height:17px;margin-left:5px;padding:0;border:1px solid currentColor;border-radius:50%;background:transparent;color:var(--mute);font:600 11px/1 Inter,sans-serif;vertical-align:1px;cursor:help}
+.inf::after{content:'';position:absolute;inset:-9px}
+.inf:hover,.inf[aria-expanded=true]{color:var(--acc)}
+#tip{position:absolute;z-index:20;width:max-content;max-width:min(340px,calc(100vw - 24px));padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:13px;line-height:1.5}
+#tip[hidden]{display:none}#tip b{display:block;margin-bottom:2px;font-weight:600}
 .sec{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:6px;background:var(--acc);color:var(--card);font:600 12px 'Space Grotesk',sans-serif;vertical-align:1px}
 .num{font-family:'Space Grotesk',sans-serif;font-weight:600}
 .m{color:var(--mute)}
@@ -165,15 +170,17 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,
 </style>
 <div class="row">
 <section class="card bp">
-<h2><span class="sec" aria-hidden="true">C</span>FWCI by field</h2>
+<h2><span class="sec" aria-hidden="true">C</span>FWCI by field <button type="button" class="inf" data-i="fwci" aria-label="What is FWCI?" aria-expanded="false">i</button></h2>
 <p>Field-weighted citation impact per work. Dashed line: world average (1.0). Log scale.</p>
 <p class="cut"></p>
+<p>How to read a box plot <button type="button" class="inf" data-i="box" aria-label="How to read a box plot" aria-expanded="false">i</button></p>
 <div class="bpfig"><svg id="bp-fwci" role="img" aria-label="Box plots of FWCI by field"></svg></div>
 </section>
 <section class="card bp">
-<h2><span class="sec" aria-hidden="true">D</span>Citation percentile by field</h2>
+<h2><span class="sec" aria-hidden="true">D</span>Citation percentile by field <button type="button" class="inf" data-i="pct" aria-label="What is the citation percentile?" aria-expanded="false">i</button></h2>
 <p>Each work’s citation rank among works of the same subfield and year. Dashed line: 75th percentile.</p>
 <p class="cut"></p>
+<p>How to read a box plot <button type="button" class="inf" data-i="box" aria-label="How to read a box plot" aria-expanded="false">i</button></p>
 <div class="bpfig"><svg id="bp-pct" role="img" aria-label="Box plots of citation percentile by field"></svg></div>
 </section>
 </div>
@@ -211,7 +218,7 @@ th.n .sb{justify-content:flex-end}
 </style>
 
 <section class="card">
-<div class="tb-head"><h2><span class="sec" aria-hidden="true">E</span>Top 10 by field-weighted citation impact</h2>
+<div class="tb-head"><h2><span class="sec" aria-hidden="true">E</span>Top 10 by field-weighted citation impact <button type="button" class="inf" data-i="fwci" aria-label="What is field-weighted citation impact?" aria-expanded="false">i</button></h2>
 <div class="tb-tools"><label class="sel"><span class="m">Show</span> <select id="role">
 <option value="all">All papers</option>
 <option value="fl">First or last author</option>
@@ -249,26 +256,15 @@ th.n .sb{justify-content:flex-end}
 <th>DOI</th></tr></thead><tbody id="t-os"></tbody></table>
 </section>
 
-<style>
-.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;margin:14px 0 0;font-size:14px}
-.gl dt{font-weight:600}
-.gl dd{margin:2px 0 0;color:var(--mute)}
-@media(max-width:700px){.gl{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="card">
-<h2><span class="sec" aria-hidden="true">H</span>The metrics in simple words</h2>
-<dl class="gl" id="metrics"></dl>
-<p class="m" style="font-size:13px;margin:16px 0 0">All of these numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.</p>
-</section>
-
-<section class="card">
-<h2><span class="sec" aria-hidden="true">I</span>About the data</h2>
+<h2><span class="sec" aria-hidden="true">H</span>About the data</h2>
 <ul class="m" style="font-size:14px;margin:12px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px" id="about"></ul>
 </section>
 
 <footer class="m" style="font-size:12px;text-align:center" id="foot">Data: OpenAlex (CC0)</footer>
 </div>
 
+<div id="tip" role="tooltip" hidden></div>
 <script id="profile-data" type="application/json">/*DATA*/</script>
 <script>
 {
@@ -277,6 +273,45 @@ const fmt = n => (n == null ? '–' : Number(n).toLocaleString('en-US'));
 const fw = v => (v == null ? '–' : Number(v).toFixed(2));
 const $ = id => document.getElementById(id);
 let D = null, metric = 'citations';
+
+// ---- Info icons: hover, focus or tap shows a short explanation
+const INFO = {
+  cit: () => ['Citations', 'A citation is counted each time another work lists one of these works in its references.'],
+  h: t => ['h-index', `Combines how much someone has published with how often it is cited. An h-index of ${fmt(t.h_index)} means that ${fmt(t.h_index)} works have each been cited at least ${fmt(t.h_index)} times.`],
+  i10: () => ['i10-index', 'The number of works that have been cited at least 10 times.'],
+  fwci: () => ['FWCI (field-weighted citation impact)', 'Compares a work’s citations with those of other works of the same subfield, year and type. 1.0 is the world average, 2.0 means twice as many citations as average, and 0.5 means half as many. It counts citations from the year of publication and the three years after, so recent works often still show 0.'],
+  pct: () => ['Citation percentile', 'Where a work would stand if all works of the same subfield, year and type were lined up from least to most cited. At the 90th percentile, a work is cited more often than about 90 out of 100 comparable works.'],
+  box: () => ['How to read a box plot', 'The box holds the middle half of the works. The line inside it is the median: half of the works are above it and half below. The thin lines show the usual range, and the dots are works far outside it.']
+};
+const KPI_INFO = { 'Citations': 'cit', 'h-index': 'h', 'i10-index': 'i10' };
+const info = l => KPI_INFO[l] ? ` <button type="button" class="inf" data-i="${KPI_INFO[l]}" aria-label="What is ${l === 'Citations' ? 'a citation' : 'the ' + l}?" aria-expanded="false">i</button>` : '';
+{
+  const tip = $('tip');
+  let cur = null, timer = 0, since = 0;
+  const hide = () => { clearTimeout(timer); if (!cur) return; cur.setAttribute('aria-expanded', 'false'); cur.removeAttribute('aria-describedby'); cur = null; tip.hidden = true; };
+  const show = b => {
+    clearTimeout(timer);
+    if (cur === b || !D) return;
+    hide();
+    const [title, text] = INFO[b.dataset.i](D.totals);
+    tip.innerHTML = `<b>${esc(title)}</b>${esc(text)}`;
+    tip.hidden = false; cur = b; since = Date.now();
+    b.setAttribute('aria-expanded', 'true'); b.setAttribute('aria-describedby', 'tip');
+    const r = b.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(12, Math.min(r.left + r.width / 2 - tip.offsetWidth / 2, W - tip.offsetWidth - 12));
+    const above = r.bottom + 8 + tip.offsetHeight > innerHeight && r.top - 8 - tip.offsetHeight > 0;
+    tip.style.left = x + scrollX + 'px';
+    tip.style.top = (above ? r.top - 8 - tip.offsetHeight : r.bottom + 8) + scrollY + 'px';
+  };
+  const later = () => { clearTimeout(timer); timer = setTimeout(hide, 200); };
+  const at = e => e.target.closest && e.target.closest('.inf');
+  document.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const b = at(e); if (b) show(b); else if (e.target.closest('#tip')) clearTimeout(timer); else if (cur && cur !== document.activeElement) later(); });
+  document.addEventListener('focusin', e => { const b = at(e); if (b) show(b); else hide(); });
+  document.addEventListener('focusout', e => { if (at(e)) later(); });
+  document.addEventListener('click', e => { const b = at(e); if (!b) { if (e.pointerType === 'touch' || !e.target.closest('#tip')) hide(); } else if (cur === b && Date.now() - since > 400) { if (e.pointerType === 'touch') hide(); } else show(b); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  addEventListener('resize', hide);
+}
 
 function chart() {
   const ys = D.by_year;
@@ -308,28 +343,21 @@ function render(d) {
     ['h-index', t.h_index, 'as computed by OpenAlex'],
     ['i10-index', t.i10_index, 'works cited 10+ times']
   ];
-  $('kpis').innerHTML = k.map(([l, v, s]) => `<div class="card kpi"><div class="l">${l}</div><div class="v num">${fmt(v)}</div><div class="s">${esc(s)}</div></div>`).join('');
+  $('kpis').innerHTML = k.map(([l, v, s]) => `<div class="card kpi"><div class="l">${l}${info(l)}</div><div class="v num">${fmt(v)}</div><div class="s">${esc(s)}</div></div>`).join('');
   chart();
   cloud();
   latest();
   topTable();
   osTable();
   boxes();
-  $('metrics').innerHTML = [
-    ['Citation', 'A citation is counted each time another work lists this one in its references.'],
-    ['h-index', `A number that combines how much someone has published with how often it is cited. An h-index of ${fmt(t.h_index)} means that ${fmt(t.h_index)} works have each been cited at least ${fmt(t.h_index)} times.`],
-    ['i10-index', `The number of works cited at least 10 times, here ${fmt(t.i10_index)}.`],
-    ['FWCI (field-weighted citation impact)', 'Some research areas cite much more than others, and older works have had more time to be cited. The FWCI makes the comparison fair: it compares a work with others of the same subfield, year and type. 1.0 is the world average, 2.0 means twice as many citations as average, and 0.5 means half as many. It counts citations from the year of publication and the three years after, so recent works often still show 0.'],
-    ['Citation percentile', 'Where a work would stand if all works of the same subfield, year and type were lined up from least to most cited. At the 90th percentile, a work is cited more often than about 90 out of 100 comparable works.'],
-    ['Box plot', 'A picture of how values are spread (C, D). The box holds the middle half of the works, and the line inside it is the median: half of the works are above it and half below. The thin lines show the usual range, and the dots are works far outside it.']
-  ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   $('about').innerHTML = [
     `This page shows the works OpenAlex, an open index of research, lists under the author record <a href="https://openalex.org/${esc(d.author_id)}">${esc(d.author_id)}</a>. Works missing from that record are not shown.`,
     `Latest publications (A) and the top 10 (E) include these types: ${esc(d.type_filter.split('|').map(t => t.replace('-', ' ')).join(', '))}. Preprints and items on Zenodo appear under Open Science (G) instead of A. Key figures and the yearly chart cover works of every type.`,
     'Works, citations, h-index, i10-index and the yearly figures come directly from the OpenAlex author record.',
     `The box plots (C, D) ${d.dist_cutoff ? `cover works published on or before ${esc(d.dist_cutoff)}, so that each has had at least two years to be cited` : 'cover all works with an FWCI'}. Works are grouped by the field of their main topic. Fields with fewer than 10 works have no box of their own but count in “All works”. Whiskers reach up to 1.5 times the box width.`,
     `In the top 10 (E), papers can be filtered by ${esc(d.name)}’s place in the author list: first or last author, or co-author (any other position). If the list ends with a study group or consortium, the last named person is treated as the last author.`,
-    'Keywords (F) are assigned to each work by OpenAlex. The cloud covers the works listed in A and G, shows the keywords that occur most often, and sizes them by the number of works.'
+    'Keywords (F) are assigned to each work by OpenAlex. The cloud covers the works listed in A and G, shows the keywords that occur most often, and sizes them by the number of works.',
+    'Citation-based numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.'
   ].map(x => `<li>${x}</li>`).join('');
   document.querySelectorAll('.cut').forEach(p => p.textContent = d.dist_cutoff ? `Works published on or before ${d.dist_cutoff} (2+ years old).` : '');
   $('foot').textContent = `Data: OpenAlex (CC0) · retrieved ${d.generated}`;
