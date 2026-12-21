@@ -1,0 +1,2558 @@
+{
+  "generated": "2026-12-21",
+  "author_id": "A5070201115",
+  "orcid": "0000-0003-2349-7219",
+  "name": "Michael Simon",
+  "institution": "University of Basel",
+  "type_filter": "article|review|book-chapter|book|letter|editorial",
+  "totals": {
+    "works": 238,
+    "citations": 7224,
+    "h_index": 41,
+    "i10_index": 99
+  },
+  "by_year": [
+    {
+      "year": 2012,
+      "works": 3,
+      "citations": 63
+    },
+    {
+      "year": 2013,
+      "works": 6,
+      "citations": 74
+    },
+    {
+      "year": 2014,
+      "works": 5,
+      "citations": 83
+    },
+    {
+      "year": 2015,
+      "works": 27,
+      "citations": 145
+    },
+    {
+      "year": 2016,
+      "works": 7,
+      "citations": 225
+    },
+    {
+      "year": 2017,
+      "works": 9,
+      "citations": 289
+    },
+    {
+      "year": 2018,
+      "works": 8,
+      "citations": 314
+    },
+    {
+      "year": 2019,
+      "works": 8,
+      "citations": 449
+    },
+    {
+      "year": 2020,
+      "works": 15,
+      "citations": 534
+    },
+    {
+      "year": 2021,
+      "works": 25,
+      "citations": 645
+    },
+    {
+      "year": 2022,
+      "works": 23,
+      "citations": 636
+    },
+    {
+      "year": 2023,
+      "works": 26,
+      "citations": 764
+    },
+    {
+      "year": 2024,
+      "works": 10,
+      "citations": 864
+    },
+    {
+      "year": 2025,
+      "works": 20,
+      "citations": 958
+    },
+    {
+      "year": 2026,
+      "works": 30,
+      "citations": 1070
+    }
+  ],
+  "topics": [
+    {
+      "name": "Nursing education and management",
+      "count": 45
+    },
+    {
+      "name": "Geriatric Care and Nursing Homes",
+      "count": 41
+    },
+    {
+      "name": "Patient Safety and Medication Errors",
+      "count": 20
+    },
+    {
+      "name": "Health Policy Implementation Science",
+      "count": 13
+    },
+    {
+      "name": "Systemic Sclerosis and Related Diseases",
+      "count": 6
+    }
+  ],
+  "latest_since": "2025-12-21",
+  "latest": [
+    {
+      "title": "Presenteeism in Homecare Employees and its Association with Organizational Factors and Quality of Care: A National Multicenter, Cross-Sectional Study",
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "International Journal of Nursing Studies Advances",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.1016/j.ijnsa.2026.100792",
+      "id": "https://openalex.org/W7252750796",
+      "authors": [
+        {
+          "name": "Jonas Mächler",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Nathalie Möckli",
+          "me": false
+        },
+        {
+          "name": "Christine Serdaly",
+          "me": false
+        },
+        {
+          "name": "Tania Martins",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Low unit-level work environment levels and their association with patients’ nonaccidental self-injury at discharge in psychiatric hospitals: a cross-sectional multi-centre study",
+      "year": 2026,
+      "date": "2026-11-03",
+      "venue": "International Journal of Nursing Studies Advances",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.1016/j.ijnsa.2026.100733",
+      "id": "https://openalex.org/W7225191001",
+      "authors": [
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "Stefanie Bachnick",
+          "me": false
+        },
+        {
+          "name": "René Schwendimann",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "Nursing-sensitive events in hospitalised patients: An international multicentre cohort study",
+      "year": 2026,
+      "date": "2026-10-27",
+      "venue": "International Journal of Nursing Studies Advances",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.1016/j.ijnsa.2026.100726",
+      "id": "https://openalex.org/W7223790355",
+      "authors": [
+        {
+          "name": "Maria Unbeck",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Sarah Hellberg",
+          "me": false
+        },
+        {
+          "name": "Nicole Grossmann",
+          "me": false
+        },
+        {
+          "name": "Katja Falta",
+          "me": false
+        },
+        {
+          "name": "Sarah Naima Musy",
+          "me": false
+        },
+        {
+          "name": "Maryam Ahmadi Shad",
+          "me": false
+        },
+        {
+          "name": "Camilla Göras",
+          "me": false
+        },
+        {
+          "name": "Pernilla Dillner",
+          "me": false
+        },
+        {
+          "name": "Ulrika Förberg",
+          "me": false
+        },
+        {
+          "name": "Daniela Holle",
+          "me": false
+        },
+        {
+          "name": "Mohammadhossein Khorasanizadeh",
+          "me": false
+        },
+        {
+          "name": "Fatemeh Atoof",
+          "me": false
+        },
+        {
+          "name": "Paula Kelly Pettersson",
+          "me": false
+        },
+        {
+          "name": "Stefanie Bachnick",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Safety and teamwork climates and their association with aggressive behaviour in psychiatric inpatients: a cross-sectional multicentre study",
+      "year": 2026,
+      "date": "2026-10-01",
+      "venue": "BMJ Open Quality",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.1136/bmjoq-2026-004338",
+      "id": "https://openalex.org/W7239893418",
+      "authors": [
+        {
+          "name": "Lisa Berger - De Bruyn",
+          "me": false
+        },
+        {
+          "name": "René Schwendimann",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Nurse-perceived workload, staffing, and patient turnover: An analysis of longitudinal routine data",
+      "year": 2026,
+      "date": "2026-09-05",
+      "venue": "International Journal of Nursing Studies Advances",
+      "type": "article",
+      "fwci": 6.4786,
+      "cited_by": 2,
+      "doi": "10.1016/j.ijnsa.2026.100671",
+      "id": "https://openalex.org/W7208835779",
+      "authors": [
+        {
+          "name": "Michael Ketzer",
+          "me": false
+        },
+        {
+          "name": "Sarah Naima Musy",
+          "me": false
+        },
+        {
+          "name": "Christos Theodoros Nakas",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "Non-adherence to ABCDEF bundle as indicator of missed care in the intensive care unit: A retrospective longitudinal study using routine data",
+      "year": 2026,
+      "date": "2026-07-24",
+      "venue": "International Journal of Nursing Studies",
+      "type": "article",
+      "fwci": 2.7675,
+      "cited_by": 1,
+      "doi": "10.1016/j.ijnurstu.2026.105646",
+      "id": "https://openalex.org/W7170711079",
+      "authors": [
+        {
+          "name": "Catherine Blatter",
+          "me": false
+        },
+        {
+          "name": "Matthias Thomas Exl",
+          "me": false
+        },
+        {
+          "name": "Sarah Naima Musy",
+          "me": false
+        },
+        {
+          "name": "Marie‐Madlen Jeitziner",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "Evaluation of a novel eHealth-facilitated, post HCT-integrated care model on implementation and rehospitalization: results from the Swiss SMILe hybrid-RCT",
+      "year": 2026,
+      "date": "2026-07-01",
+      "venue": "Bone Marrow Transplantation",
+      "type": "article",
+      "fwci": 2.7803,
+      "cited_by": 1,
+      "doi": "10.1038/s41409-026-02940-y",
+      "id": "https://openalex.org/W7166809612",
+      "authors": [
+        {
+          "name": "Sabine Valenta",
+          "me": false
+        },
+        {
+          "name": "Janette Ribaut",
+          "me": false
+        },
+        {
+          "name": "Kris Denhaerynck",
+          "me": false
+        },
+        {
+          "name": "Lynn Leppla",
+          "me": false
+        },
+        {
+          "name": "Alexandra Teynor",
+          "me": false
+        },
+        {
+          "name": "Sabine Gerull",
+          "me": false
+        },
+        {
+          "name": "Jörg P. Halter",
+          "me": false
+        },
+        {
+          "name": "Jakob Robert Passweg",
+          "me": false
+        },
+        {
+          "name": "Jens Eckstein",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Sabina M. De Geest",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Frameworks and methods for estimating the causal effect of clinical treatment in orthopaedics: a scoping review",
+      "year": 2026,
+      "date": "2026-07-01",
+      "venue": "EFORT Open Reviews",
+      "type": "review",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.1530/eor-2025-0266",
+      "id": "https://openalex.org/W7166855601",
+      "authors": [
+        {
+          "name": "Bastian Widmer",
+          "me": false
+        },
+        {
+          "name": "Michael Ketzer",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Giusi Moffa",
+          "me": false
+        },
+        {
+          "name": "Elke Viehweger",
+          "me": false
+        },
+        {
+          "name": "Morgan Sangeux",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Reducing Mis-triage in Emergency Departments (RemEDy): Protocol for Improving Triage Accuracy Through Real-time Evaluation and Artificial Intelligence",
+      "year": 2026,
+      "date": "2026-05-27",
+      "venue": "JMIR Research Protocols",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.2196/92264",
+      "id": "https://openalex.org/W7162554009",
+      "authors": [
+        {
+          "name": "Serena Sibilio",
+          "me": false
+        },
+        {
+          "name": "Bastiaan Van Grootven",
+          "me": false
+        },
+        {
+          "name": "Annette Christine Mettler",
+          "me": false
+        },
+        {
+          "name": "Philippe Claude Cattin",
+          "me": false
+        },
+        {
+          "name": "Ursula Feuz",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "C H Nickel",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Quality of life and research benefit and burden in siblings of children with life-limiting conditions: a prospective multicentre cohort study",
+      "year": 2026,
+      "date": "2026-05-23",
+      "venue": "Journal of Patient-Reported Outcomes",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.1186/s41687-026-01096-z",
+      "id": "https://openalex.org/W7162203559",
+      "authors": [
+        {
+          "name": "Anne-Kathrin Gerber",
+          "me": false
+        },
+        {
+          "name": "Karin Zimmermann",
+          "me": false
+        },
+        {
+          "name": "Michèle Widler",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Nicolas von der Weid",
+          "me": false
+        },
+        {
+          "name": "Stefan Mitterer",
+          "me": false
+        },
+        {
+          "name": "Eva Bergsträßer",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Contrasting associations between wages and staffing levels of nurses and physicians in Swiss acute care hospitals",
+      "year": 2026,
+      "date": "2026-05-18",
+      "venue": "Frontiers in Health Services",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.3389/frhs.2026.1836914",
+      "id": "https://openalex.org/W7161604356",
+      "authors": [
+        {
+          "name": "Aleksandra Vasic",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Jana Bartáková",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "The development of a multi-level intervention to improve data quality of the national quality indicators in Swiss long-term care facilities using an Intervention Mapping approach",
+      "year": 2026,
+      "date": "2026-05-11",
+      "venue": "Frontiers in Health Services",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.3389/frhs.2026.1796984",
+      "id": "https://openalex.org/W7160869693",
+      "authors": [
+        {
+          "name": "Magdalena Osińska",
+          "me": false
+        },
+        {
+          "name": "Daniela Braun",
+          "me": false
+        },
+        {
+          "name": "Sonja Baumann",
+          "me": false
+        },
+        {
+          "name": "Brigitte Benkert",
+          "me": false
+        },
+        {
+          "name": "Nereide Alhena Curreri",
+          "me": false
+        },
+        {
+          "name": "Jianan Huang",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Bastiaan Van Grootven",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Development of a discrete choice experiment—an instrument to weight the preferences of registered nursing undergraduates to future employers: a descriptive study",
+      "year": 2026,
+      "date": "2026-05-01",
+      "venue": "Frontiers in Health Services",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.3389/frhs.2026.1804999",
+      "id": "https://openalex.org/W7159962968",
+      "authors": [
+        {
+          "name": "Jana Bartáková",
+          "me": false
+        },
+        {
+          "name": "Martine Amrein",
+          "me": false
+        },
+        {
+          "name": "Diana Trutschel",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "Care demand networks in maternity care - an innovative approach exploring the complexity of care demands with routine data: Retrospective observational study",
+      "year": 2026,
+      "date": "2026-04-16",
+      "venue": "International Journal of Nursing Studies Advances",
+      "type": "article",
+      "fwci": 3.2393,
+      "cited_by": 1,
+      "doi": "10.1016/j.ijnsa.2026.100532",
+      "id": "https://openalex.org/W7154488313",
+      "authors": [
+        {
+          "name": "Diana Trutschel",
+          "me": false
+        },
+        {
+          "name": "Luisa C. Eggenschwiler",
+          "me": false
+        },
+        {
+          "name": "Niklaus Gygli",
+          "me": false
+        },
+        {
+          "name": "Jack Kuipers",
+          "me": false
+        },
+        {
+          "name": "Giusi Moffa",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "Associations between safety climate, quality practices, quality of care and client safety in home care: A multicenter cross-sectional study",
+      "year": 2026,
+      "date": "2026-02-27",
+      "venue": "International Journal of Nursing Studies",
+      "type": "article",
+      "fwci": 2.7675,
+      "cited_by": 1,
+      "doi": "10.1016/j.ijnurstu.2026.105393",
+      "id": "https://openalex.org/W7131685939",
+      "authors": [
+        {
+          "name": "Tânia Isabel Gomes Martins",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Roland Fischer",
+          "me": false
+        },
+        {
+          "name": "Carla Meyer‐Massetti",
+          "me": false
+        },
+        {
+          "name": "Nathalie Möckli",
+          "me": false
+        },
+        {
+          "name": "Christine Serdaly",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Sustainable improvement of interprofessional care for better resident outcomes: protocol for the INTERSCALE hybrid type III effectiveness cluster-randomized trial comparing individualized and collaborative delivery of an evidence-based care model for long-term care",
+      "year": 2026,
+      "date": "2026-02-20",
+      "venue": "Implementation Science",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.1186/s13012-026-01489-0",
+      "id": "https://openalex.org/W7130583695",
+      "authors": [
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Lea Saringer-Hamiti",
+          "me": false
+        },
+        {
+          "name": "Flaka Siqeca",
+          "me": false
+        },
+        {
+          "name": "Sarah Holzer",
+          "me": false
+        },
+        {
+          "name": "Raphaëlle-Ashley Guerbaaï",
+          "me": false
+        },
+        {
+          "name": "Thekla Brunkert",
+          "me": false
+        },
+        {
+          "name": "Farah Islam",
+          "me": false
+        },
+        {
+          "name": "Jana Bartáková",
+          "me": false
+        },
+        {
+          "name": "Anja Orschulko",
+          "me": false
+        },
+        {
+          "name": "Sandra Staudacher",
+          "me": false
+        },
+        {
+          "name": "Reto Werner Kressig",
+          "me": false
+        },
+        {
+          "name": "Andreas Zeller",
+          "me": false
+        },
+        {
+          "name": "Christine Serdaly",
+          "me": false
+        },
+        {
+          "name": "Nathalie I. H. Wellens",
+          "me": false
+        },
+        {
+          "name": "Sabina M. De Geest",
+          "me": false
+        },
+        {
+          "name": "Vanessa Litschgi",
+          "me": false
+        },
+        {
+          "name": "Natalie Zimmermann",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "Unit managers between fluctuating demand and fixed staffing: a quantitative study in psychiatric nursing",
+      "year": 2026,
+      "date": "2026-01-30",
+      "venue": "Frontiers in Health Services",
+      "type": "article",
+      "fwci": 12.9572,
+      "cited_by": 4,
+      "doi": "10.3389/frhs.2026.1751261",
+      "id": "https://openalex.org/W7126204748",
+      "authors": [
+        {
+          "name": "Michael Ketzer",
+          "me": false
+        },
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "André Nienaber",
+          "me": false
+        },
+        {
+          "name": "Christian G. Huber",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "Adaptation and Psychometric Evaluation of a Patient Safety Culture Instrument for Home Care—A Multicentre Cross‐Sectional Study",
+      "year": 2026,
+      "date": "2026-01-09",
+      "venue": "Journal of Advanced Nursing",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.1111/jan.70479",
+      "id": "https://openalex.org/W7119748218",
+      "authors": [
+        {
+          "name": "Tânia Isabel Gomes Martins",
+          "me": false
+        },
+        {
+          "name": "Julie Bucher Andary",
+          "me": false
+        },
+        {
+          "name": "David Bellagamba",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Understanding a Complex Intervention to Reduce Unplanned Hospitalizations From Nursing Homes: Process Evaluation of INTERCARE",
+      "year": 2026,
+      "date": "2026-01-01",
+      "venue": "Health Science Reports",
+      "type": "article",
+      "fwci": 5.5234,
+      "cited_by": 2,
+      "doi": "10.1002/hsr2.71748",
+      "id": "https://openalex.org/W7121137840",
+      "authors": [
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Kornelia Kotkowski",
+          "me": false
+        },
+        {
+          "name": "Raphaëlle-Ashley Guerbaaï",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Christine Serdaly",
+          "me": false
+        },
+        {
+          "name": "Sabina M. De Geest",
+          "me": false
+        },
+        {
+          "name": "Andreas Zeller",
+          "me": false
+        },
+        {
+          "name": "Reto Werner Kressig",
+          "me": false
+        },
+        {
+          "name": "Nathalie I. H. Wellens",
+          "me": false
+        },
+        {
+          "name": "Thekla Brunkert",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Nurse Staffing in Psychiatric Inpatient Care: A Multicentre Study Using Routine Patient and Structural Data",
+      "year": 2026,
+      "date": "2026-01-01",
+      "venue": "Journal of Nursing Management",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.1155/jonm/5552920",
+      "id": "https://openalex.org/W7171794008",
+      "authors": [
+        {
+          "name": "Michael Ketzer",
+          "me": false
+        },
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "Christian G. Huber",
+          "me": false
+        },
+        {
+          "name": "André Nienaber",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "Temporary Registered Nurse Deployment in Swiss Hospitals, Associated Factors, and RN Staffing Sufficiency Outcomes: A Retrospective Time Series Analysis",
+      "year": 2026,
+      "date": "2026-01-01",
+      "venue": "Journal of Nursing Management",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.1155/jonm/1406413",
+      "id": "https://openalex.org/W7232690686",
+      "authors": [
+        {
+          "name": "Maryam Ahmadi Shad",
+          "me": false
+        },
+        {
+          "name": "Nicole Grossmann",
+          "me": false
+        },
+        {
+          "name": "Sarah Naima Musy",
+          "me": false
+        },
+        {
+          "name": "Diana Trutschel",
+          "me": false
+        },
+        {
+          "name": "Stefanie Bachnick",
+          "me": false
+        },
+        {
+          "name": "Maria Unbeck",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Florian Liberatore",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    }
+  ],
+  "open_science": [
+    {
+      "title": "Supporting Prioritization Decisions under Resource Constraints in Human Service Settings. A Scoping Review Protocol",
+      "year": 2026,
+      "date": "2026-11-17",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.24304957",
+      "id": "https://openalex.org/W7234699529",
+      "authors": [
+        {
+          "name": "Alexandra Stähli",
+          "me": false
+        },
+        {
+          "name": "Mirko Severin Winkler",
+          "me": false
+        },
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "Heidi Albisser Schleger",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "honupsy",
+      "year": 2026,
+      "date": "2026-08-09",
+      "venue": "Zenodo",
+      "type": "software",
+      "fwci": null,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.21860223",
+      "id": "https://openalex.org/W7202046810",
+      "authors": [
+        {
+          "name": "Michael Ketzer",
+          "me": false
+        },
+        {
+          "name": "Catherine Blatter",
+          "me": false
+        },
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "Long-Term Care Quality Indicators for Older Adults in Low- and Middle-Income Countries: A Scoping Review Protocol",
+      "year": 2026,
+      "date": "2026-05-28",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.19917441",
+      "id": "https://openalex.org/W7162652841",
+      "authors": [
+        {
+          "name": "Navish Aleem",
+          "me": false
+        },
+        {
+          "name": "Corinna Schönweiss",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "Protocol for a Cost-Effectiveness Analysis of a Transitional Care Intervention for Frail Older Adults",
+      "year": 2026,
+      "date": "2026-04-17",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.19632654",
+      "id": "https://openalex.org/W7155879992",
+      "authors": [
+        {
+          "name": "Isabel Pfundstein",
+          "me": false
+        },
+        {
+          "name": "Jana Bartáková",
+          "me": false
+        },
+        {
+          "name": "Oliver Mauthner",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Thekla Brunkert",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Triage evaluation in emergency departments: protocol for a scoping review of mis-triage definitions, evaluation processes and outcomes",
+      "year": 2026,
+      "date": "2026-02-06",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.18508516",
+      "id": "https://openalex.org/W7127881262",
+      "authors": [
+        {
+          "name": "Serena Sibilio",
+          "me": false
+        },
+        {
+          "name": "Bastiaan Van Grootven",
+          "me": false
+        },
+        {
+          "name": "Ursula Feuz",
+          "me": false
+        },
+        {
+          "name": "Navid Azad",
+          "me": false
+        },
+        {
+          "name": "Jonas Saboz",
+          "me": false
+        },
+        {
+          "name": "Gregory Mansella",
+          "me": false
+        },
+        {
+          "name": "Bruno Minotti",
+          "me": false
+        },
+        {
+          "name": "Thomas Fürst",
+          "me": false
+        },
+        {
+          "name": "Philippe Claude Cattin",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "C H Nickel",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Instructions pour l'enquête Patient Safety Culture Survey – Home Care (PSCS–HC) (Version 1.0) – version française",
+      "year": 2026,
+      "date": "2026-01-20",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.18310461",
+      "id": "https://openalex.org/W7126122481",
+      "authors": [
+        {
+          "name": "Tânia Isabel Gomes Martins",
+          "me": false
+        },
+        {
+          "name": "Julie Bucher Andary",
+          "me": false
+        },
+        {
+          "name": "David Bellagamba",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        }
+      ]
+    }
+  ],
+  "top_fwci": [
+    {
+      "title": "Evaluating a major innovation in hospital design: workforce implications and impact on patient and staff experiences of all single room hospital accommodation",
+      "year": 2015,
+      "date": "2015-02-01",
+      "venue": "Health Services and Delivery Research",
+      "type": "article",
+      "fwci": 120.7986,
+      "cited_by": 93,
+      "doi": "10.3310/hsdr03030",
+      "id": "https://openalex.org/W2051537272",
+      "authors": [
+        {
+          "name": "Jill Maben",
+          "me": false
+        },
+        {
+          "name": "Peter Griffiths",
+          "me": false
+        },
+        {
+          "name": "Clarissa Penfold",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": false
+        },
+        {
+          "name": "Elena Pizzo",
+          "me": false
+        },
+        {
+          "name": "Janet E. Anderson",
+          "me": false
+        },
+        {
+          "name": "Glenn Robert",
+          "me": false
+        },
+        {
+          "name": "Jane Hughes",
+          "me": false
+        },
+        {
+          "name": "Trevor Murrells",
+          "me": false
+        },
+        {
+          "name": "Sally A. Brearley",
+          "me": false
+        },
+        {
+          "name": "James Barlow",
+          "me": false
+        }
+      ],
+      "role": "co"
+    },
+    {
+      "title": "Association of 12 h shifts and nurses’ job satisfaction, burnout and intention to leave: findings from a cross-sectional study of 12 European countries",
+      "year": 2015,
+      "date": "2015-08-23",
+      "venue": "BMJ Open",
+      "type": "article",
+      "fwci": 43.4908,
+      "cited_by": 627,
+      "doi": "10.1136/bmjopen-2015-008331",
+      "id": "https://openalex.org/W2136580285",
+      "authors": [
+        {
+          "name": "Chiara Dall’Ora",
+          "me": false
+        },
+        {
+          "name": "Peter Griffiths",
+          "me": false
+        },
+        {
+          "name": "Jane Ball",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": false
+        },
+        {
+          "name": "Linda H. Aiken",
+          "me": false
+        }
+      ],
+      "role": "co"
+    },
+    {
+      "title": "Nurses’ Shift Length and Overtime Working in 12 European Countries: The Association With Perceived Quality of Care and Patient Safety",
+      "year": 2014,
+      "date": "2014-09-16",
+      "venue": "Medical Care",
+      "type": "article",
+      "fwci": 24.4748,
+      "cited_by": 478,
+      "doi": "10.1097/mlr.0000000000000233",
+      "id": "https://openalex.org/W2092758688",
+      "authors": [
+        {
+          "name": "Peter Griffiths",
+          "me": false
+        },
+        {
+          "name": "Chiara Dall’Ora",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": false
+        },
+        {
+          "name": "Jane Ball",
+          "me": false
+        },
+        {
+          "name": "Rikard Lindqvist",
+          "me": false
+        },
+        {
+          "name": "Anne Marie Rafferty",
+          "me": false
+        },
+        {
+          "name": "Lisette Schoonhoven",
+          "me": false
+        },
+        {
+          "name": "Carol Tishelman",
+          "me": false
+        },
+        {
+          "name": "Linda H. Aiken",
+          "me": false
+        }
+      ],
+      "role": "co"
+    },
+    {
+      "title": "Leaving the organization or the profession – a multilevel analysis of nurses’ intentions",
+      "year": 2010,
+      "date": "2010-02-09",
+      "venue": "Journal of Advanced Nursing",
+      "type": "article",
+      "fwci": 21.6405,
+      "cited_by": 226,
+      "doi": "10.1111/j.1365-2648.2009.05204.x",
+      "id": "https://openalex.org/W2156769591",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": false
+        },
+        {
+          "name": "Bernd Hans Müller",
+          "me": false
+        },
+        {
+          "name": "Hans Martin Hasselhorn",
+          "me": false
+        }
+      ],
+      "role": "fl"
+    },
+    {
+      "title": "Comparing Charlson and Elixhauser comorbidity indices with different weightings to predict in-hospital mortality: an analysis of national inpatient data",
+      "year": 2021,
+      "date": "2021-01-06",
+      "venue": "BMC Health Services Research",
+      "type": "article",
+      "fwci": 13.9878,
+      "cited_by": 175,
+      "doi": "10.1186/s12913-020-05999-5",
+      "id": "https://openalex.org/W3093613781",
+      "authors": [
+        {
+          "name": "Narayan Sharma",
+          "me": false
+        },
+        {
+          "name": "René Schwendimann",
+          "me": false
+        },
+        {
+          "name": "Olga Endrich",
+          "me": false
+        },
+        {
+          "name": "Dietmar Ausserhofer",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": false
+        }
+      ],
+      "role": "fl"
+    },
+    {
+      "title": "Unit managers between fluctuating demand and fixed staffing: a quantitative study in psychiatric nursing",
+      "year": 2026,
+      "date": "2026-01-30",
+      "venue": "Frontiers in Health Services",
+      "type": "article",
+      "fwci": 12.9572,
+      "cited_by": 4,
+      "doi": "10.3389/frhs.2026.1751261",
+      "id": "https://openalex.org/W7126204748",
+      "authors": [
+        {
+          "name": "Michael Ketzer",
+          "me": false
+        },
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "André Nienaber",
+          "me": false
+        },
+        {
+          "name": "Christian G. Huber",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": false
+        }
+      ],
+      "role": "fl"
+    },
+    {
+      "title": "Falls Among Adult Patients Hospitalized in the United States: Prevalence and Trends",
+      "year": 2012,
+      "date": "2012-11-09",
+      "venue": "Journal of Patient Safety",
+      "type": "article",
+      "fwci": 11.631,
+      "cited_by": 334,
+      "doi": "10.1097/pts.0b013e3182699b64",
+      "id": "https://openalex.org/W2019750641",
+      "authors": [
+        {
+          "name": "Erin D. Bouldin",
+          "me": false
+        },
+        {
+          "name": "Elena M. Andresen",
+          "me": false
+        },
+        {
+          "name": "Nancy E. Dunton",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": false
+        },
+        {
+          "name": "Teresa M. Waters",
+          "me": false
+        },
+        {
+          "name": "Minzhao Liu",
+          "me": false
+        },
+        {
+          "name": "Michael J. Daniels",
+          "me": false
+        },
+        {
+          "name": "Lorraine C. Mion",
+          "me": false
+        },
+        {
+          "name": "Ronald I. Shorr",
+          "me": false
+        }
+      ],
+      "role": "co"
+    },
+    {
+      "title": "Patient-centered care, nurse work environment and implicit rationing of nursing care in Swiss acute care hospitals: A cross-sectional multi-center study",
+      "year": 2017,
+      "date": "2017-11-24",
+      "venue": "International Journal of Nursing Studies",
+      "type": "article",
+      "fwci": 10.0276,
+      "cited_by": 103,
+      "doi": "10.1016/j.ijnurstu.2017.11.007",
+      "id": "https://openalex.org/W2768440792",
+      "authors": [
+        {
+          "name": "Stefanie Bachnick",
+          "me": false
+        },
+        {
+          "name": "Dietmar Ausserhofer",
+          "me": false
+        },
+        {
+          "name": "Marianne Baernholdt",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": false
+        }
+      ],
+      "role": "fl"
+    },
+    {
+      "title": "The association between nurse staffing and inpatient mortality: A shift-level retrospective longitudinal study",
+      "year": 2021,
+      "date": "2021-04-25",
+      "venue": "International Journal of Nursing Studies",
+      "type": "article",
+      "fwci": 9.7233,
+      "cited_by": 95,
+      "doi": "10.1016/j.ijnurstu.2021.103950",
+      "id": "https://openalex.org/W3157695624",
+      "authors": [
+        {
+          "name": "Sarah Naima Musy",
+          "me": false
+        },
+        {
+          "name": "Olga Endrich",
+          "me": false
+        },
+        {
+          "name": "Alexander Benedikt Leichtle",
+          "me": false
+        },
+        {
+          "name": "Peter Griffiths",
+          "me": false
+        },
+        {
+          "name": "Christos Theodoros Nakas",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": false
+        }
+      ],
+      "role": "fl"
+    },
+    {
+      "title": "One size fits all? Mixed methods evaluation of the impact of 100% single-room accommodation on staff and patient experience, safety and costs",
+      "year": 2015,
+      "date": "2015-09-25",
+      "venue": "BMJ Quality & Safety",
+      "type": "article",
+      "fwci": 9.276,
+      "cited_by": 180,
+      "doi": "10.1136/bmjqs-2015-004265",
+      "id": "https://openalex.org/W2189133941",
+      "authors": [
+        {
+          "name": "Jill Maben",
+          "me": false
+        },
+        {
+          "name": "Peter Griffiths",
+          "me": false
+        },
+        {
+          "name": "Clarissa Penfold",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": false
+        },
+        {
+          "name": "Janet E. Anderson",
+          "me": false
+        },
+        {
+          "name": "Glenn Robert",
+          "me": false
+        },
+        {
+          "name": "Elena Pizzo",
+          "me": false
+        },
+        {
+          "name": "Jane Hughes",
+          "me": false
+        },
+        {
+          "name": "Trevor Murrells",
+          "me": false
+        },
+        {
+          "name": "James Barlow",
+          "me": false
+        }
+      ],
+      "role": "co"
+    },
+    {
+      "title": "Organizational readiness for implementing change in acute care hospitals: An analysis of a cross‐sectional, multicentre study",
+      "year": 2018,
+      "date": "2018-08-23",
+      "venue": "Journal of Advanced Nursing",
+      "type": "article",
+      "fwci": 9.1428,
+      "cited_by": 73,
+      "doi": "10.1111/jan.13801",
+      "id": "https://openalex.org/W2883359556",
+      "authors": [
+        {
+          "name": "Narayan Sharma",
+          "me": false
+        },
+        {
+          "name": "Jenny Herrnschmidt",
+          "me": false
+        },
+        {
+          "name": "Veerle Claes",
+          "me": false
+        },
+        {
+          "name": "Stefanie Bachnick",
+          "me": false
+        },
+        {
+          "name": "Sabina M. De Geest",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": false
+        },
+        {
+          "name": "the Match ‐ Study Group",
+          "me": false
+        }
+      ],
+      "role": "fl"
+    },
+    {
+      "title": "Nurse shift patterns, staffing and their association with perceived workload: Sequence analysis of multicentre data",
+      "year": 2025,
+      "date": "2025-09-13",
+      "venue": "International Journal of Nursing Studies Advances",
+      "type": "article",
+      "fwci": 8.6278,
+      "cited_by": 18,
+      "doi": "10.1016/j.ijnsa.2025.100420",
+      "id": "https://openalex.org/W4415507517",
+      "authors": [
+        {
+          "name": "Tania Martins",
+          "me": false
+        },
+        {
+          "name": "Sarah Naima Musy",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": false
+        }
+      ],
+      "role": "fl"
+    },
+    {
+      "title": "Work-Home Conflict in the European Nursing Profession",
+      "year": 2004,
+      "date": "2004-10-01",
+      "venue": "International Journal of Occupational and Environmental Health",
+      "type": "article",
+      "fwci": 8.598,
+      "cited_by": 214,
+      "doi": "10.1179/oeh.2004.10.4.384",
+      "id": "https://openalex.org/W2043179314",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": false
+        },
+        {
+          "name": "Angelika Kümmerling",
+          "me": false
+        },
+        {
+          "name": "Hans Martin Hasselhorn",
+          "me": false
+        }
+      ],
+      "role": "fl"
+    },
+    {
+      "title": "Back or neck-pain-related disability of nursing staff in hospitals, nursing homes and home care in seven countries—results from the European NEXT-Study",
+      "year": 2007,
+      "date": "2007-01-11",
+      "venue": "International Journal of Nursing Studies",
+      "type": "article",
+      "fwci": 7.9528,
+      "cited_by": 201,
+      "doi": "10.1016/j.ijnurstu.2006.11.003",
+      "id": "https://openalex.org/W2116432746",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": false
+        },
+        {
+          "name": "Peter Tackenberg",
+          "me": false
+        },
+        {
+          "name": "Albert Nienhaus",
+          "me": false
+        },
+        {
+          "name": "Madeleine R. Estryn-Behar",
+          "me": false
+        },
+        {
+          "name": "Paul Maurice Conway",
+          "me": false
+        },
+        {
+          "name": "Hans Martin Hasselhorn",
+          "me": false
+        }
+      ],
+      "role": "fl"
+    },
+    {
+      "title": "Work-schedule management in psychiatric hospitals and its associations with nurses' emotional exhaustion and intention to leave: A cross-sectional multicenter study",
+      "year": 2023,
+      "date": "2023-08-05",
+      "venue": "International Journal of Nursing Studies",
+      "type": "article",
+      "fwci": 7.4085,
+      "cited_by": 41,
+      "doi": "10.1016/j.ijnurstu.2023.104583",
+      "id": "https://openalex.org/W4385605948",
+      "authors": [
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "Stefanie Bachnick",
+          "me": false
+        },
+        {
+          "name": "René Schwendimann",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": false
+        }
+      ],
+      "role": "fl"
+    },
+    {
+      "title": "Studying Missed Care: Designs, Instruments, and Reporting Guidelines",
+      "year": 2021,
+      "date": "2021-06-03",
+      "venue": "Springer eBooks",
+      "type": "book-chapter",
+      "fwci": 8.1177,
+      "cited_by": 5,
+      "doi": "10.1007/978-3-030-71073-6_4",
+      "id": "https://openalex.org/W3166731918",
+      "authors": [
+        {
+          "name": "Alvisa Palese",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": false
+        },
+        {
+          "name": "Walter Sermeus",
+          "me": false
+        }
+      ],
+      "role": "co"
+    },
+    {
+      "title": "Are Staffing, Work Environment, Work Stressors, and Rationing of Care Related to Care Workers' Perception of Quality of Care? A Cross-Sectional Study",
+      "year": 2015,
+      "date": "2015-05-29",
+      "venue": "Journal of the American Medical Directors Association",
+      "type": "article",
+      "fwci": 7.0238,
+      "cited_by": 168,
+      "doi": "10.1016/j.jamda.2015.04.012",
+      "id": "https://openalex.org/W1715531201",
+      "authors": [
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Dietmar Ausserhofer",
+          "me": false
+        },
+        {
+          "name": "Jan P.H. Hamers",
+          "me": false
+        },
+        {
+          "name": "Sandra J. Engberg",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": false
+        },
+        {
+          "name": "René Schwendimann",
+          "me": false
+        }
+      ],
+      "role": "co"
+    },
+    {
+      "title": "Is a larger specialist nurse workforce in cancer care associated with better patient experience? Cross-sectional study",
+      "year": 2013,
+      "date": "2013-04-01",
+      "venue": "Journal of Health Services Research & Policy",
+      "type": "article",
+      "fwci": 6.9023,
+      "cited_by": 52,
+      "doi": "10.1177/1355819612473451",
+      "id": "https://openalex.org/W2064519295",
+      "authors": [
+        {
+          "name": "Peter Griffiths",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": false
+        },
+        {
+          "name": "Alison Mead Richardson",
+          "me": false
+        },
+        {
+          "name": "Jessica L. Corner",
+          "me": false
+        }
+      ],
+      "role": "co"
+    },
+    {
+      "title": "The Impact of Online Labor Platforms on Workforce Management in Health Care",
+      "year": 2025,
+      "date": "2025-05-02",
+      "venue": "Interactive Journal of Medical Research",
+      "type": "article",
+      "fwci": 5.8462,
+      "cited_by": 10,
+      "doi": "10.2196/68546",
+      "id": "https://openalex.org/W4408019138",
+      "authors": [
+        {
+          "name": "Maryam Ahmadi Shad",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": false
+        },
+        {
+          "name": "Florian Liberatore",
+          "me": false
+        }
+      ],
+      "role": "co"
+    },
+    {
+      "title": "Methodological approaches to study context in intervention implementation studies: an evidence gap map",
+      "year": 2022,
+      "date": "2022-12-14",
+      "venue": "BMC Medical Research Methodology",
+      "type": "article",
+      "fwci": 5.7406,
+      "cited_by": 53,
+      "doi": "10.1186/s12874-022-01772-w",
+      "id": "https://openalex.org/W4311392684",
+      "authors": [
+        {
+          "name": "Juliane Mielke",
+          "me": false
+        },
+        {
+          "name": "Thekla Brunkert",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": false
+        },
+        {
+          "name": "Leah L. Zullig",
+          "me": false
+        },
+        {
+          "name": "Sabina M. De Geest",
+          "me": false
+        }
+      ],
+      "role": "co"
+    }
+  ],
+  "dist_cutoff": "2024-12-21",
+  "dist": [
+    {
+      "name": "All works",
+      "fwci": [
+        43.4908,
+        24.4748,
+        4.8352,
+        21.6405,
+        3.6729,
+        10.0276,
+        9.7233,
+        9.1428,
+        7.4085,
+        6.3679,
+        3.2664,
+        4.0262,
+        4.6849,
+        3.4226,
+        4.8893,
+        4.3281,
+        3.154,
+        3.4973,
+        3.3059,
+        2.8822,
+        2.3355,
+        2.865,
+        2.5146,
+        1.9387,
+        1.7581,
+        1.6717,
+        0.3904,
+        2.1044,
+        1.592,
+        8.1177,
+        0.4526,
+        0.0,
+        0.307,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.5271,
+        9.276,
+        13.9878,
+        7.0238,
+        5.6316,
+        7.1172,
+        4.549,
+        1.3162,
+        2.3015,
+        0.5176,
+        4.3049,
+        2.2604,
+        4.2107,
+        0.9964,
+        0.9802,
+        0.8906,
+        4.253,
+        3.3388,
+        0.9049,
+        3.2407,
+        2.6035,
+        3.1423,
+        0.8888,
+        3.6976,
+        3.0083,
+        3.427,
+        2.072,
+        3.0888,
+        2.455,
+        3.1747,
+        1.7616,
+        2.2935,
+        3.0981,
+        2.0948,
+        2.4798,
+        1.9541,
+        1.3534,
+        1.2967,
+        0.8226,
+        2.0368,
+        1.3799,
+        1.0016,
+        1.6085,
+        0.9348,
+        1.3787,
+        1.4414,
+        0.847,
+        0.3986,
+        0.0,
+        0.6251,
+        0.4674,
+        0.0,
+        0.0,
+        0.5001,
+        1.0221,
+        0.2088,
+        0.0,
+        0.0,
+        0.1819,
+        0.0585,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        11.631,
+        7.9528,
+        5.7406,
+        3.9643,
+        0.8154,
+        6.9023,
+        4.3298,
+        3.4626,
+        3.434,
+        2.7833,
+        0.4499,
+        2.0432,
+        1.2879,
+        2.1688,
+        1.104,
+        1.6313,
+        2.918,
+        1.0844,
+        1.0412,
+        1.5568,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        8.598,
+        3.2788,
+        0.5982,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.6797,
+        0.2739,
+        0.8211,
+        0.5111,
+        120.7986,
+        0.0,
+        0.0,
+        6.311,
+        1.09,
+        0.5996,
+        0.0,
+        0.8855,
+        1.3751,
+        0.0
+      ],
+      "pct": [
+        0.9997818,
+        0.99874529,
+        0.98484848,
+        0.99549,
+        0.92256714,
+        0.98299133,
+        0.98837469,
+        0.98291284,
+        0.98123784,
+        0.964,
+        0.91759342,
+        0.94585153,
+        0.95357898,
+        0.92701738,
+        0.93577176,
+        0.92881521,
+        0.92227979,
+        0.92422732,
+        0.92242343,
+        0.90940486,
+        0.87731844,
+        0.89235159,
+        0.87982785,
+        0.86446737,
+        0.83056314,
+        0.83346124,
+        0.54269175,
+        0.83945647,
+        0.864,
+        0.96625767,
+        0.65381282,
+        0.0,
+        0.4495114,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.97080803,
+        0.98504002,
+        0.99625892,
+        0.97408179,
+        0.96109,
+        0.97833026,
+        0.94083053,
+        0.78582202,
+        0.86835267,
+        0.47651007,
+        0.94178171,
+        0.86520299,
+        0.95491052,
+        0.70222812,
+        0.74650197,
+        0.66361759,
+        0.95972432,
+        0.91939967,
+        0.73152174,
+        0.91685529,
+        0.89545205,
+        0.92278371,
+        0.64992614,
+        0.93727752,
+        0.90587191,
+        0.93239883,
+        0.85071208,
+        0.92344265,
+        0.89872273,
+        0.91587869,
+        0.84145498,
+        0.8755626,
+        0.90324339,
+        0.85308212,
+        0.87730533,
+        0.84072735,
+        0.80745303,
+        0.77562679,
+        0.68407607,
+        0.85323025,
+        0.76706867,
+        0.72440245,
+        0.815521,
+        0.68596669,
+        0.78489891,
+        0.77614982,
+        0.70881591,
+        0.51099756,
+        0.0,
+        0.59164057,
+        0.53756983,
+        0.0,
+        0.0,
+        0.5462793,
+        0.76563634,
+        0.53487557,
+        0.0,
+        0.0,
+        0.40112448,
+        0.27962353,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.98651079,
+        0.96799717,
+        0.97227542,
+        0.9154523,
+        0.64329738,
+        0.96675532,
+        0.95034453,
+        0.92977841,
+        0.92708462,
+        0.90128418,
+        0.43781095,
+        0.84577251,
+        0.7686814,
+        0.85985176,
+        0.7384368,
+        0.81531422,
+        0.88147866,
+        0.7265596,
+        0.71899273,
+        0.77098446,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.96777882,
+        0.91872585,
+        0.71690044,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.92161929,
+        0.5902439,
+        0.69568641,
+        0.71037037,
+        0.99931758,
+        0.0,
+        0.0,
+        0.96691231,
+        0.65558912,
+        0.59952886,
+        0.0,
+        0.78195728,
+        0.77115379,
+        0.0
+      ]
+    },
+    {
+      "name": "Medicine",
+      "fwci": [
+        4.5271,
+        9.276,
+        13.9878,
+        7.0238,
+        5.6316,
+        7.1172,
+        4.549,
+        1.3162,
+        2.3015,
+        0.5176,
+        4.3049,
+        2.2604,
+        4.2107,
+        0.9964,
+        0.9802,
+        0.8906,
+        4.253,
+        3.3388,
+        0.9049,
+        3.2407,
+        2.6035,
+        3.1423,
+        0.8888,
+        3.6976,
+        3.0083,
+        3.427,
+        2.072,
+        3.0888,
+        2.455,
+        3.1747,
+        1.7616,
+        2.2935,
+        3.0981,
+        2.0948,
+        2.4798,
+        1.9541,
+        1.3534,
+        1.2967,
+        0.8226,
+        2.0368,
+        1.3799,
+        1.0016,
+        1.6085,
+        0.9348,
+        1.3787,
+        1.4414,
+        0.847,
+        0.3986,
+        0.0,
+        0.6251,
+        0.4674,
+        0.0,
+        0.0,
+        0.5001,
+        1.0221,
+        0.2088,
+        0.0,
+        0.0,
+        0.1819,
+        0.0585,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pct": [
+        0.97080803,
+        0.98504002,
+        0.99625892,
+        0.97408179,
+        0.96109,
+        0.97833026,
+        0.94083053,
+        0.78582202,
+        0.86835267,
+        0.47651007,
+        0.94178171,
+        0.86520299,
+        0.95491052,
+        0.70222812,
+        0.74650197,
+        0.66361759,
+        0.95972432,
+        0.91939967,
+        0.73152174,
+        0.91685529,
+        0.89545205,
+        0.92278371,
+        0.64992614,
+        0.93727752,
+        0.90587191,
+        0.93239883,
+        0.85071208,
+        0.92344265,
+        0.89872273,
+        0.91587869,
+        0.84145498,
+        0.8755626,
+        0.90324339,
+        0.85308212,
+        0.87730533,
+        0.84072735,
+        0.80745303,
+        0.77562679,
+        0.68407607,
+        0.85323025,
+        0.76706867,
+        0.72440245,
+        0.815521,
+        0.68596669,
+        0.78489891,
+        0.77614982,
+        0.70881591,
+        0.51099756,
+        0.0,
+        0.59164057,
+        0.53756983,
+        0.0,
+        0.0,
+        0.5462793,
+        0.76563634,
+        0.53487557,
+        0.0,
+        0.0,
+        0.40112448,
+        0.27962353,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Nursing",
+      "fwci": [
+        43.4908,
+        24.4748,
+        4.8352,
+        21.6405,
+        3.6729,
+        10.0276,
+        9.7233,
+        9.1428,
+        7.4085,
+        6.3679,
+        3.2664,
+        4.0262,
+        4.6849,
+        3.4226,
+        4.8893,
+        4.3281,
+        3.154,
+        3.4973,
+        3.3059,
+        2.8822,
+        2.3355,
+        2.865,
+        2.5146,
+        1.9387,
+        1.7581,
+        1.6717,
+        0.3904,
+        2.1044,
+        1.592,
+        8.1177,
+        0.4526,
+        0.0,
+        0.307,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pct": [
+        0.9997818,
+        0.99874529,
+        0.98484848,
+        0.99549,
+        0.92256714,
+        0.98299133,
+        0.98837469,
+        0.98291284,
+        0.98123784,
+        0.964,
+        0.91759342,
+        0.94585153,
+        0.95357898,
+        0.92701738,
+        0.93577176,
+        0.92881521,
+        0.92227979,
+        0.92422732,
+        0.92242343,
+        0.90940486,
+        0.87731844,
+        0.89235159,
+        0.87982785,
+        0.86446737,
+        0.83056314,
+        0.83346124,
+        0.54269175,
+        0.83945647,
+        0.864,
+        0.96625767,
+        0.65381282,
+        0.0,
+        0.4495114,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Health Professions",
+      "fwci": [
+        11.631,
+        7.9528,
+        5.7406,
+        3.9643,
+        0.8154,
+        6.9023,
+        4.3298,
+        3.4626,
+        3.434,
+        2.7833,
+        0.4499,
+        2.0432,
+        1.2879,
+        2.1688,
+        1.104,
+        1.6313,
+        2.918,
+        1.0844,
+        1.0412,
+        1.5568,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pct": [
+        0.98651079,
+        0.96799717,
+        0.97227542,
+        0.9154523,
+        0.64329738,
+        0.96675532,
+        0.95034453,
+        0.92977841,
+        0.92708462,
+        0.90128418,
+        0.43781095,
+        0.84577251,
+        0.7686814,
+        0.85985176,
+        0.7384368,
+        0.81531422,
+        0.88147866,
+        0.7265596,
+        0.71899273,
+        0.77098446,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
