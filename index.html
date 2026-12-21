@@ -355,7 +355,7 @@ function render(d) {
     `Latest publications (A) and the top 10 (E) include these types: ${esc(d.type_filter.split('|').map(t => t.replace('-', ' ')).join(', '))}. Preprints and items on Zenodo appear under Open Science (G) instead of A. Key figures and the yearly chart cover works of every type.`,
     'Works, citations, h-index, i10-index and the yearly figures come directly from the OpenAlex author record.',
     `The box plots (C, D) ${d.dist_cutoff ? `cover works published on or before ${esc(d.dist_cutoff)}, so that each has had at least two years to be cited` : 'cover all works with an FWCI'}. Works are grouped by the field of their main topic. Fields with fewer than 10 works have no box of their own but count in “All works”. Whiskers reach up to 1.5 times the box width.`,
-    `In the top 10 (E), papers can be filtered by ${esc(d.name)}’s place in the author list: first or last author, or co-author (any other position). If the list ends with a study group or consortium, the last named person is treated as the last author.`,
+    `In the top 10 (E), papers can be filtered by ${esc(d.name.split(' ')[0])}’s place in the author list: first or last author, or co-author (any other position). If the list ends with a study group or consortium, the last named person is treated as the last author.`,
     'Keywords (F) are assigned to each work by OpenAlex. The cloud covers the works listed in A and G, shows the keywords that occur most often, and sizes them by the number of works.',
     'Citation-based numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.'
   ].map(x => `<li>${x}</li>`).join('');
