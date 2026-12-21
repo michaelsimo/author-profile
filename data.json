@@ -88,26 +88,142 @@
       "citations": 1070
     }
   ],
-  "topics": [
+  "keywords": [
     {
-      "name": "Nursing education and management",
-      "count": 45
-    },
-    {
-      "name": "Geriatric Care and Nursing Homes",
-      "count": 41
-    },
-    {
-      "name": "Patient Safety and Medication Errors",
-      "count": 20
-    },
-    {
-      "name": "Health Policy Implementation Science",
-      "count": 13
-    },
-    {
-      "name": "Systemic Sclerosis and Related Diseases",
+      "name": "patient safety",
       "count": 6
+    },
+    {
+      "name": "psychiatric inpatient care",
+      "count": 5
+    },
+    {
+      "name": "quality of care",
+      "count": 4
+    },
+    {
+      "name": "Switzerland",
+      "count": 4
+    },
+    {
+      "name": "Health of the Nation Outcome Scales",
+      "count": 3
+    },
+    {
+      "name": "home care",
+      "count": 3
+    },
+    {
+      "name": "home care agencies",
+      "count": 3
+    },
+    {
+      "name": "nurse staffing",
+      "count": 3
+    },
+    {
+      "name": "quality improvement",
+      "count": 3
+    },
+    {
+      "name": "quality indicators",
+      "count": 3
+    },
+    {
+      "name": "safety climate",
+      "count": 3
+    },
+    {
+      "name": "workforce planning",
+      "count": 3
+    },
+    {
+      "name": "acute care hospitals",
+      "count": 2
+    },
+    {
+      "name": "advance care planning",
+      "count": 2
+    },
+    {
+      "name": "barriers and facilitators",
+      "count": 2
+    },
+    {
+      "name": "care transitions",
+      "count": 2
+    },
+    {
+      "name": "client satisfaction",
+      "count": 2
+    },
+    {
+      "name": "cost-effectiveness",
+      "count": 2
+    },
+    {
+      "name": "electronic health records",
+      "count": 2
+    },
+    {
+      "name": "French translation",
+      "count": 2
+    },
+    {
+      "name": "health care utilization",
+      "count": 2
+    },
+    {
+      "name": "hospital readmission",
+      "count": 2
+    },
+    {
+      "name": "hospital staffing",
+      "count": 2
+    },
+    {
+      "name": "long-term care",
+      "count": 2
+    },
+    {
+      "name": "long-term care facilities",
+      "count": 2
+    },
+    {
+      "name": "nurse retention",
+      "count": 2
+    },
+    {
+      "name": "nurse-led care",
+      "count": 2
+    },
+    {
+      "name": "nursing care quality",
+      "count": 2
+    },
+    {
+      "name": "overtime",
+      "count": 2
+    },
+    {
+      "name": "patient safety culture",
+      "count": 2
+    },
+    {
+      "name": "psychiatric nursing",
+      "count": 2
+    },
+    {
+      "name": "registered nurses",
+      "count": 2
+    },
+    {
+      "name": "routine data",
+      "count": 2
+    },
+    {
+      "name": "Swiss hospitals",
+      "count": 2
     }
   ],
   "latest_since": "2025-12-21",
@@ -1210,6 +1326,39 @@
         {
           "name": "Franziska Zúñiga",
           "me": false
+        }
+      ]
+    },
+    {
+      "title": "Estimating Patient-Side Nursing Demand From Clinical Routine Data in Psychiatric Inpatient Care: A Multicentre Analysis of Discharge Mental Health Status",
+      "year": 2026,
+      "date": "2026-01-01",
+      "venue": "SSRN Electronic Journal",
+      "type": "preprint",
+      "fwci": null,
+      "cited_by": 0,
+      "doi": "10.2139/ssrn.6991936",
+      "id": "https://openalex.org/W7165901932",
+      "authors": [
+        {
+          "name": "Michael Ketzer",
+          "me": false
+        },
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "Christian G. Huber",
+          "me": false
+        },
+        {
+          "name": "André Nienaber",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
         }
       ]
     }
