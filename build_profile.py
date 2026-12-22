@@ -66,6 +66,8 @@ IGNORED_KEYWORDS = r"switzerland|swiss|germany|austria|sweden|\biran\b|europe|co
 API = "https://api.openalex.org"
 PUB_TYPES = "article|review|book-chapter|book|letter|editorial"
 YEARS_SHOWN = 15
+TOP_TYPES = ("article", "review")  # OpenAlex types in the list of most cited papers
+TOP_YEARS = 10  # that list covers this many years, ending 24 months ago
 SEL = "id,doi,title,display_name,publication_year,publication_date,type,fwci,cited_by_count,primary_location"
 
 
@@ -138,6 +140,12 @@ def author_role(w, me):
     return "co"
 
 
+def per_year(w):
+    """Citations divided by the years since publication."""
+    age = (dt.date.today() - dt.date.fromisoformat(w["publication_date"])).days / 365.25
+    return w["cited_by_count"] / max(age, 1)
+
+
 def all_works(flt, select, key):
     """Every work matching flt, using cursor paging (needs an API key past the first page)."""
     out, cursor = [], "*"
@@ -153,7 +161,6 @@ def main():
     ap.add_argument("--author", default=AUTHOR_ID, help="OpenAlex author ID (default: %(default)s)")
     ap.add_argument("--api-key", default=os.environ.get("OPENALEX_API_KEY"), help="defaults to $OPENALEX_API_KEY")
     ap.add_argument("--out", default=os.path.dirname(os.path.abspath(__file__)))
-    ap.add_argument("--n", type=int, default=10, help="rows in the top-FWCI table (default 10)")
     a = ap.parse_args()
     if not a.api_key:
         print("Warning: no API key set; OpenAlex allows only a tiny daily budget without one.", file=sys.stderr)
@@ -173,8 +180,7 @@ def main():
                for y in range(today.year - YEARS_SHOWN + 1, today.year + 1)]
 
     # 2. Tables: last 12 months (publication types only; preprints from any
-    #    source and Zenodo items of any type go into Open Science) and highest FWCI
-    pf = f"{wf},type:{PUB_TYPES}"
+    #    source and Zenodo items of any type go into Open Science)
     since = (today - dt.timedelta(days=365)).isoformat()
     theme_since = (today - dt.timedelta(days=round(THEME_MONTHS * 365 / 12))).isoformat()
     period = all_works(f"{wf},from_publication_date:{min(since, theme_since)}", SEL + ",authorships,keywords", k)
@@ -188,17 +194,6 @@ def main():
 
     open_sci = [w for w in recent if is_os(w)]
     latest = [w for w in recent if not is_os(w) and w.get("type") in PUB_TYPES.split("|")]
-    # Top FWCI, three ways: all papers, first/last author, co-author
-    ranked = get("works", {"filter": f"{pf},fwci:>0", "sort": "fwci:desc", "per_page": 200,
-                           "select": SEL + ",authorships"}, k)["results"]
-    for w in ranked:
-        w["_role"] = author_role(w, rec["id"])
-    best, seen = [], set()
-    for pick in (lambda w: True, lambda w: w["_role"] == "fl", lambda w: w["_role"] == "co"):
-        for w in [w for w in ranked if pick(w)][:a.n]:
-            if w["id"] not in seen:
-                seen.add(w["id"])
-                best.append(w)
 
     # 3. FWCI and citation percentile per work, by field (box plots).
     #    Only works at least two years old, so citations have had time to accrue.
@@ -218,7 +213,19 @@ def main():
     groups = [("All works", [x for v in byf.values() for x in v])] + [(f, byf[f]) for f in big]
     dist = [{"name": n, "fwci": [x[0] for x in v], "pct": [x[1] for x in v]} for n, v in groups]
 
-    # 4. Themes for the word cloud, from the same kinds of works as the two lists
+    # 4. Most cited papers: articles and reviews among the 10% most cited of
+    #    their subfield, year and type. All of them are listed; the page orders
+    #    them by date, citations per year, citations or FWCI.
+    top_since = f"{int(cutoff[:4]) - TOP_YEARS}{cutoff[4:]}"
+    eligible = all_works(f"{wf},type:{'|'.join(TOP_TYPES)},from_publication_date:{top_since},to_publication_date:{cutoff}",
+                         SEL + ",authorships,citation_normalized_percentile", k)
+    top10pct = [w for w in eligible if (w.get("citation_normalized_percentile") or {}).get("is_in_top_10_percent")]
+    top10pct.sort(key=lambda w: w["publication_date"], reverse=True)
+    for w in top10pct:
+        if len(w["authorships"]) >= 100:  # lists stop at 100 authors; the single record has them all
+            w["authorships"] = get(f"works/{short_id(w['id'])}", {"select": "authorships"}, k)["authorships"]
+
+    # 5. Themes for the word cloud, from the same kinds of works as the two lists
     #    above (publications, preprints, Zenodo items) but over THEME_MONTHS months.
     #    A work counts once per theme, however many of its keywords belong to it.
     works_in, terms = Counter(), {}
@@ -257,7 +264,8 @@ def main():
         "latest_since": since,
         "latest": [work_row(w, me_ids) for w in latest],
         "open_science": [work_row(w, me_ids) for w in open_sci],
-        "top_fwci": [dict(work_row(w, me_ids), role=w["_role"]) for w in best],
+        "top10pct": [dict(work_row(w, me_ids), role=author_role(w, rec["id"]), per_year=round(per_year(w), 2)) for w in top10pct],
+        "top_since": top_since,
         "dist_cutoff": cutoff,
         "dist": dist,
     }

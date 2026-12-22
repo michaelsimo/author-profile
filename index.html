@@ -221,7 +221,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 th[aria-sort=ascending] .sb svg{transform:rotate(180deg)}
 .au{font-size:13px;line-height:1.45;color:var(--mute)}.au b{color:var(--ink);font-weight:600}
 td.dt{white-space:nowrap;font-variant-numeric:tabular-nums}
-.tb-top th:nth-child(1){width:44%}.tb-top th:nth-child(2){width:36%}
+.tb-top th:nth-child(1){width:39%}.tb-top th:nth-child(2){width:31%}
 .tb-new th:nth-child(1){width:36%}.tb-new th:nth-child(2){width:31%}
 </style>
 <style>
@@ -232,19 +232,27 @@ th.n .sb{justify-content:flex-end}
 </style>
 
 <section class="card">
-<div class="tb-head"><h2><span class="sec" aria-hidden="true">E</span>Top 10 by field-weighted citation impact <button type="button" class="inf" data-i="fwci" aria-label="What is field-weighted citation impact?" aria-expanded="false">i</button></h2>
+<div class="tb-head"><h2><span class="sec" aria-hidden="true">E</span><span id="top-title">Most cited papers (top 10% of their field)</span> <button type="button" class="inf" data-i="one" aria-label="How are the most cited papers chosen?" aria-expanded="false">i</button></h2>
 <div class="tb-tools"><label class="sel"><span class="m">Show</span> <select id="role">
+<option value="fl" selected>First or last author</option>
 <option value="all">All papers</option>
-<option value="fl">First or last author</option>
 <option value="co">Co-author</option>
-</select></label><span class="m" style="font-size:13px" id="note-top"></span></div></div>
+</select></label><span class="sel"><label class="sel"><span class="m">Rank by</span> <select id="rank">
+<option value="date" selected>Date</option>
+<option value="rate">Citations per year</option>
+<option value="cited">Total citations</option>
+<option value="fwci">FWCI</option>
+</select></label><button type="button" class="inf" data-i="rank" aria-label="How do the rankings differ?" aria-expanded="false">i</button></span><span class="m" style="font-size:13px" id="note-top"></span></div></div>
+<p class="m" style="font-size:13px;margin:0 0 6px" id="top-rule"></p>
 <table class="stack tb-top" data-t="top"><thead><tr>
 <th data-k="title"><button type="button" class="sb">Publication</button></th>
 <th data-k="author"><button type="button" class="sb">Authors</button></th>
-<th class="n" data-k="year"><button type="button" class="sb">Year</button></th>
-<th class="n" data-k="fwci"><button type="button" class="sb">FWCI</button></th>
-<th class="n" data-k="cited"><button type="button" class="sb">Cited</button></th></tr></thead><tbody id="t-fwci"></tbody></table>
-<p class="m" style="font-size:12px;margin:10px 0 0">FWCI 1.0 = world average for works of the same subfield, year and type.</p>
+<th data-k="date"><button type="button" class="sb">Date</button></th>
+<th class="n" data-k="rate"><button type="button" class="sb">Per year</button></th>
+<th class="n" data-k="cited"><button type="button" class="sb">Cited</button></th>
+<th class="n" data-k="fwci"><button type="button" class="sb">FWCI</button></th></tr></thead><tbody id="t-top"></tbody></table>
+<div class="more" id="more-top" hidden><button type="button" id="b-top" aria-expanded="false"></button></div>
+<p class="m" style="font-size:12px;margin:10px 0 0">Per year = citations divided by the years since publication. FWCI 1.0 = world average for works of the same subfield, year and type.</p>
 </section>
 
 
@@ -306,6 +314,8 @@ const INFO = {
   i10: () => ['i10-index', 'The number of works that have been cited at least 10 times.'],
   fwci: () => ['FWCI (field-weighted citation impact)', 'Compares a work’s citations with those of other works of the same subfield, year and type. 1.0 is the world average, 2.0 means twice as many citations as average, and 0.5 means half as many. It counts citations from the year of publication and the three years after, so recent works often still show 0.'],
   pct: () => ['Citation percentile', 'Where a work would stand if all works of the same subfield, year and type were lined up from least to most cited. At the 90th percentile, a work is cited more often than about 90 out of 100 comparable works.'],
+  one: () => ['How these papers are chosen', `Each paper is among the 10% most cited works of the same subfield, year and type worldwide, as calculated by OpenAlex. Every paper that meets this is listed. The list can change as new citations come in.`],
+  rank: () => ['How the rankings differ', 'Date: newest first. Citations per year: all citations so far, divided by the years since publication. Total citations: favours older papers. FWCI: compares a paper with others of the same subfield, year and type; 1.0 is the world average. The ranking changes only the order, not which papers are listed.'],
   theme: () => ['How the research themes are made', `OpenAlex gives each work several keywords. This page groups related keywords into themes, using fixed rules: “quality indicators” and “nursing care quality”, for example, both belong to “Quality of care”. A work counts once in every theme it touches, so the numbers add up to more than the ${fmt(D.theme_works)} works covered. Larger words mean more works. Keywords that fit no theme are left out unless several works share them.`],
   box: () => ['How to read a box plot', 'The box holds the middle half of the works. The line inside it is the median: half of the works are above it and half below. The thin lines show the usual range, and the dots are works far outside it.']
 };
@@ -379,10 +389,12 @@ function render(d) {
   boxes();
   $('about').innerHTML = [
     `This page shows the works OpenAlex, an open index of research, lists under the author record <a href="https://openalex.org/${esc(d.author_id)}">${esc(d.author_id)}</a>. Works missing from that record are not shown.`,
-    `Latest publications (A) and the top 10 (E) include these types: ${esc(d.type_filter.split('|').map(t => t.replace('-', ' ')).join(', '))}. Preprints and items on Zenodo appear under Open Science (G) instead of A. Key figures and the yearly chart cover works of every type.`,
+    `Latest publications (A) include these types: ${esc(d.type_filter.split('|').map(t => t.replace('-', ' ')).join(', '))}. Preprints and items on Zenodo appear under Open Science (G) instead of A. Key figures and the yearly chart cover works of every type.`,
     'Works, citations, h-index, i10-index and the yearly figures come directly from the OpenAlex author record.',
     `The box plots (C, D) ${d.dist_cutoff ? `cover works published on or before ${esc(d.dist_cutoff)}, so that each has had at least two years to be cited` : 'cover all works with an FWCI'}. Works are grouped by the field of their main topic. Fields with fewer than 10 works have no box of their own but count in “All works”. Whiskers reach up to 1.5 times the box width.`,
-    `In the top 10 (E), papers can be filtered by ${esc(d.name.split(' ')[0])}’s place in the author list: first or last author, or co-author (any other position). If the list ends with a study group or consortium, the last named person is treated as the last author.`,
+    `The most cited papers (E) are articles and reviews among the 10% most cited works of their subfield, year and type, as calculated by OpenAlex. They were published from ${esc(d.top_since)} to ${esc(d.dist_cutoff)}, so that each has had at least 24 months to be cited. Reviews are compared with other reviews, which are often highly cited, so a review can have many citations and still not be listed. Book chapters, editorials and other types are left out.`,
+    'The “Rank by” menu in E changes only the order, not which papers are listed. Citations per year are all citations so far, divided by the years since publication; they do not take the field or the type of paper into account. FWCI does, but it counts citations only up to three years after the year of publication, so papers with a lasting impact can rank higher by citations than by FWCI.',
+    `The “Show” menu in E filters the papers by ${esc(d.name.split(' ')[0])}’s place in the author list: first or last author, or co-author (any other position). If the list ends with a study group or consortium, the last named person is treated as the last author.`,
     `Research themes (F) cover the last ${esc(d.theme_months)} months, longer than the lists in A and G. They are based on OpenAlex keywords; the themes and the grouping rules were defined for this page.`,
     'Citation-based numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.'
   ].map(x => `<li>${x}</li>`).join('');
@@ -422,15 +434,15 @@ let cloudW = 0;
 new ResizeObserver(() => { const w = $('cloud').clientWidth; if (w !== cloudW) { cloudW = w; cloud(); } }).observe($('cloud'));
 if (document.fonts) document.fonts.ready.then(cloud);
 
-// ---- Sortable tables (latest 12 months, top FWCI)
+// ---- Sortable tables (latest 12 months, most cited papers, open science)
 const ARROW = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 document.querySelectorAll('th[data-k] .sb').forEach(b => b.insertAdjacentHTML('beforeend', ' ' + ARROW));
-const S = { new: { k: 'date', dir: -1, all: false }, top: { k: 'fwci', dir: -1 }, os: { k: 'date', dir: -1 } };
-const NUM = { date: 1, year: 1, fwci: 1, cited: 1 };
-const LAB = { title: 'title', author: 'first author', date: 'date', year: 'year', fwci: 'FWCI', cited: 'citations' };
+const S = { new: { k: 'date', dir: -1, all: false }, top: { k: 'date', dir: -1, all: false }, os: { k: 'date', dir: -1 } };
+const NUM = { date: 1, year: 1, fwci: 1, cited: 1, rate: 1 };
+const LAB = { title: 'title', author: 'first author', date: 'date', year: 'year', fwci: 'FWCI', cited: 'citations', rate: 'citations per year' };
 const surname = a => (a && a.name ? a.name.trim().split(/\s+/).pop() : '').toLowerCase();
 const keyOf = (w, k) => k === 'title' ? (w.title || '').toLowerCase() : k === 'author' ? surname((w.authors || [])[0])
-  : k === 'date' ? (w.date || String(w.year)) : k === 'year' ? (w.year || 0) : k === 'fwci' ? (w.fwci ?? -1) : (w.cited_by ?? -1);
+  : k === 'date' ? (w.date || String(w.year)) : k === 'year' ? (w.year || 0) : k === 'fwci' ? (w.fwci ?? -1) : k === 'rate' ? (w.per_year ?? -1) : (w.cited_by ?? -1);
 function sorted(list, st) {
   return list.slice().sort((a, b) => { const x = keyOf(a, st.k), y = keyOf(b, st.k); return (x < y ? -1 : x > y ? 1 : 0) * st.dir; });
 }
@@ -461,7 +473,7 @@ function pubCell(w) {
   return `<td><a class="ti" href="${esc(href)}">${esc(w.title)}</a>${tag}<div class="ven">${esc(w.venue || '')}</div></td>`;
 }
 const doiCell = w => { const { doi, href } = link(w); return `<td class="doi">${doi ? `<a href="${esc(href)}">${esc(doi)}</a>` : '–'}</td>`; };
-const LIMIT = 3;
+const LIMIT = 3, TOP = 10;
 function latest() {
   const st = S.new, all = sorted(D.latest, st), list = st.all ? all : all.slice(0, LIMIT);
   $('t-new').innerHTML = list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td><td class="n">${fmt(w.cited_by)}</td>${doiCell(w)}</tr>`).join('');
@@ -483,10 +495,14 @@ function osTable() {
 }
 function topTable() {
   const st = S.top, role = $('role').value;
-  const pool = D.top_fwci.filter(w => role === 'all' || w.role === role)
-    .sort((a, b) => (b.fwci ?? -1) - (a.fwci ?? -1)).slice(0, 10);
-  $('t-fwci').innerHTML = sorted(pool, st).map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="n">${esc(w.year)}</td><td class="n">${fw(w.fwci)}</td><td class="n">${fmt(w.cited_by)}</td></tr>`).join('');
-  $('note-top').textContent = note(st);
+  const all = sorted(D.top10pct.filter(w => role === 'all' || w.role === role), st), n = all.length, list = st.all ? all : all.slice(0, TOP);
+  $('t-top').innerHTML = list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td><td class="n">${Number(w.per_year).toFixed(1)}</td><td class="n">${fmt(w.cited_by)}</td><td class="n">${fw(w.fwci)}</td></tr>`).join('');
+  $('top-rule').textContent = `Among the 10% most cited works of their subfield, year and type. Articles and reviews published from ${D.top_since} to ${D.dist_cutoff}, so at least 24 months old.`;
+  $('note-top').textContent = (n > TOP && !st.all ? `showing ${TOP} of ${n} · ` : `${n} papers · `) + note(st);
+  $('rank').value = NUM[st.k] ? st.k : '';  // empty while sorted by title or author
+  $('more-top').hidden = n <= TOP;
+  $('b-top').textContent = st.all ? 'Show only the first 10' : `Show all ${n} papers`;
+  $('b-top').setAttribute('aria-expanded', st.all);
   marks('top');
 }
 document.querySelectorAll('table[data-t] th[data-k] .sb').forEach(b => b.addEventListener('click', () => {
@@ -495,6 +511,8 @@ document.querySelectorAll('table[data-t] th[data-k] .sb').forEach(b => b.addEven
   if (D) ({ new: latest, top: topTable, os: osTable })[t]();
 }));
 $('role').addEventListener('change', () => { if (D) topTable(); });
+$('rank').addEventListener('change', () => { S.top.k = $('rank').value; S.top.dir = -1; if (D) topTable(); });
+$('b-top').addEventListener('click', () => { S.top.all = !S.top.all; if (D) topTable(); });
 $('b-more').addEventListener('click', () => { S.new.all = !S.new.all; if (D) latest(); });
 
 // ---- Box plots
