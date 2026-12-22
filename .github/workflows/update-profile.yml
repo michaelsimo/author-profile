@@ -56,3 +56,25 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # If an update fails, open an issue assigned to the repository owner, who is
+  # then notified by GitHub. Later failures are added to the same open issue.
+  report-failure:
+    needs: [build, deploy]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: Profile update failed
+      BODY: "The profile page was not updated; the previous version stays online. Details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+    steps:
+      - run: |
+          n=$(gh issue list --state open --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body "$BODY"
+          else
+            gh issue create --title "$TITLE" --body "$BODY" --assignee "${{ github.repository_owner }}"
+          fi
