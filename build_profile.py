@@ -31,6 +31,7 @@ from collections import Counter
 AUTHOR_ID = "A5070201115"   # the one OpenAlex author record to use
 MIN_FIELD_WORKS = 10        # fields with fewer works get no box of their own
 MAX_THEMES = 40             # words in the theme cloud
+THEME_MONTHS = 24           # the theme cloud covers this many months
 OPEN_SCIENCE_SOURCES = ["S4306400562"]  # Zenodo: these go to the Open Science section, as do all preprints
 
 # Themes for the word cloud: (theme, pattern). OpenAlex keywords matching a pattern
@@ -38,22 +39,24 @@ OPEN_SCIENCE_SOURCES = ["S4306400562"]  # Zenodo: these go to the Open Science s
 # Keywords without a theme appear under their own name if several works share them.
 THEMES = [
     ("Psychiatric care", r"psychiatr|mental health|health of the nation|coercive|seclusion|aggressi|de-escalation|suicid"),
-    ("Maternity care", r"obstetric|postpartum|postnatal|maternity|midwi|labou?r pain|birth"),
+    ("Maternity care", r"obstetric|postpartum|postnatal|maternity|midwi|labou?r (pain|ward)|intrapartum|normal delivery|birth"),
     ("Palliative care", r"palliative|bereave|advance care|end-of-life"),
+    ("Stem cell transplantation", r"stem cell|post-transplant|relapse"),
     ("Emergency care", r"emergency|triage|disaster"),
     ("Home care", r"home care|homecare|home health"),
-    ("Data & digital health", r"electronic health record|routine data|data quality|e-?health\b|digital|remote|artificial intelligence|decision support|gradient boosting|machine learning|telemedicine|prediction"),
+    ("Data & digital health", r"electronic health record|routine data|data quality|e-?health\b|digital|remote|artificial intelligence|decision support|gradient boosting|machine learning|telemedicine|prediction|model reliability|data leakage|label quality|ground truth|time series|stress detection"),
     ("Statistical methods", r"causal|acyclic|propensity|inverse probability|target trial|treatment effect|observational stud|network analysis|correlation network|missing data|multilevel|regression"),
-    ("Surveys & instruments", r"validity|psychometric|questionnaire|instrument|translation|survey|delphi|discrete choice|kidscreen|reliability"),
-    ("Implementation science", r"implementation|barriers and|intervention mapping|mechanisms of change|process evaluation|program theory|fidelity|scale-up|complex intervention|trainer|feedback|behaviou?r change|design thinking"),
-    ("Health economics", r"\bcosts?\b|cost-|econom|care utili[sz]ation|resource"),
-    ("Patient safety", r"safety|harm\b|teamwork climate|adverse event|medication error|\bfalls?\b|restraint|infection|pressure ulcer|trigger tool|preventab"),
+    ("Surveys & instruments", r"validity|psychometric|questionnaire|instrument|translation|adaptation|survey|delphi|discrete choice|kidscreen|reliability"),
+    ("Implementation science", r"implementation|barriers and|intervention mapping|mechanisms of change|process evaluation|program theory|fidelity|scale-up|complex intervention|trainer|feedback|behaviou?r change|design thinking|co-design|feasibility"),
+    ("Health economics", r"\bcosts?\b|cost-|econom|care utili[sz]ation|resource|tariff"),
+    ("Patient safety", r"safety|harm\b|teamwork climate|adverse event|medication error|\bfalls?\b|restraint|infection|pressure ulcer|trigger tool|preventab|incident|underreporting"),
     ("Quality of care", r"quality (of care|improvement|indicator|practice|certification)|care quality|missed nursing|rationing|donabedian|hospital performance|person-cent|patient-cent"),
-    ("Staffing & workload", r"staffing|workforce|registered nurse|temporary nurs|overtime|workload|roster|skill mix|nurse-to-patient|shift work|unit size|capacity|supply and demand|acuity|patient turnover|full-time|nursing shortage"),
-    ("Work environment", r"work environment|work arrangement|job |turnover|retention|well-being of nurses|nurse well-being|burnout|exhaustion|presenteeism|\bpay\b|remuneration|wage|leadership|managers|organi[sz]ation|nurses' perceptions|occupational health|employ"),
-    ("New care models", r"nurse-led|advanced practice|integrated care|interprofessional|care transition|home transition|readmission|care coordination|self-management|chronic care model|post-transplant"),
+    ("Staffing & workload", r"staffing|workforce|registered nurse|temporary nurs|overtime|workload|roster|skill mix|nurse-to-patient|\bshift\b|schedul|shortage|staff absence|nursing assistant|practical nurse|nasa-tlx|unit size|capacity|supply and demand|acuity|patient turnover|full-time|nursing shortage"),
+    ("Work environment", r"work environment|work arrangement|job |turnover|retention|well-being of nurses|nurse well-being|burnout|exhaustion|presenteeism|\bpay\b|remuneration|wage|leadership|managers|organi[sz]ation|nurses' perceptions|occupational health|employ|back pain|nurses' health|role (clarity|conflict)|work-life|work-related|social support|teamwork"),
+    ("New care models", r"nurse-led|advanced practice|nurse practitioner|physician assistant|task (sharing|shifting)|scope of practice|professional regulation|integrated care|interprofessional|care transition|home transition|readmission|care coordination|self-management|chronic care model"),
     ("Long-term care", r"long-term|nursing home|geriatr|older adult|elderly|frail|dementia|residents"),
-    ("Acute care", r"acute care|intensive care|internal medicine|abcdef|mortality|hospital stay"),
+    ("Care needs", r"care needs|needs assessment|care complexity"),
+    ("Acute care", r"acute care|intensive care|internal medicine|medical-surgical|abcdef|mortality|hospital stay"),
     ("Patient outcomes", r"quality of life|satisfaction|patient experience|patient outcome|discharge outcome|symptom|psychological well-being|family functioning"),
     ("Switzerland", r"switzerland|swiss"),
 ]
@@ -172,7 +175,9 @@ def main():
     #    source and Zenodo items of any type go into Open Science) and highest FWCI
     pf = f"{wf},type:{PUB_TYPES}"
     since = (today - dt.timedelta(days=365)).isoformat()
-    recent = all_works(f"{wf},from_publication_date:{since}", SEL + ",authorships,keywords", k)
+    theme_since = (today - dt.timedelta(days=round(THEME_MONTHS * 365 / 12))).isoformat()
+    period = all_works(f"{wf},from_publication_date:{min(since, theme_since)}", SEL + ",authorships,keywords", k)
+    recent = [w for w in period if (w.get("publication_date") or "") >= since]
     recent.sort(key=lambda w: w.get("publication_date") or "", reverse=True)
     os_ids = {f"https://openalex.org/{x}" for x in OPEN_SCIENCE_SOURCES}
 
@@ -212,10 +217,13 @@ def main():
     groups = [("All works", [x for v in byf.values() for x in v])] + [(f, byf[f]) for f in big]
     dist = [{"name": n, "fwci": [x[0] for x in v], "pct": [x[1] for x in v]} for n, v in groups]
 
-    # 4. Themes of the works in the two last-12-months lists, for the word cloud.
+    # 4. Themes for the word cloud, from the same kinds of works as the two lists
+    #    above (publications, preprints, Zenodo items) but over THEME_MONTHS months.
     #    A work counts once per theme, however many of its keywords belong to it.
     works_in, terms = Counter(), {}
-    for w in latest + open_sci:
+    theme_pool = [w for w in period if (w.get("publication_date") or "") >= theme_since
+                  and (is_os(w) or w.get("type") in PUB_TYPES.split("|"))]
+    for w in theme_pool:
         found = {}
         for kw in w.get("keywords") or []:
             if name := kw.get("display_name"):
@@ -241,6 +249,8 @@ def main():
                    "h_index": stats.get("h_index"), "i10_index": stats.get("i10_index")},
         "by_year": by_year,
         "themes": themes,
+        "theme_months": THEME_MONTHS,
+        "theme_works": len(theme_pool),
         "latest_since": since,
         "latest": [work_row(w, me_ids) for w in latest],
         "open_science": [work_row(w, me_ids) for w in open_sci],

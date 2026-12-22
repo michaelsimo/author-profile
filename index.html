@@ -254,8 +254,8 @@ th.n .sb{justify-content:flex-end}
 .cloud text:hover{fill:var(--ink)!important}
 </style>
 <section class="card">
-<div class="tb-head"><h2><span class="sec" aria-hidden="true">F</span>Research themes</h2><span class="m" style="font-size:13px">larger = more works</span></div>
-<p class="m" style="font-size:13px;margin:0">From the publications (A) and open science records (G) of the last 12 months.</p>
+<div class="tb-head"><h2><span class="sec" aria-hidden="true">F</span>Research themes <button type="button" class="inf" data-i="theme" aria-label="How are the research themes made?" aria-expanded="false">i</button></h2><span class="m" style="font-size:13px">larger = more works</span></div>
+<p class="m" style="font-size:13px;margin:0" id="theme-note"></p>
 <div class="cloud" id="cloud"></div>
 </section>
 
@@ -305,6 +305,7 @@ const INFO = {
   i10: () => ['i10-index', 'The number of works that have been cited at least 10 times.'],
   fwci: () => ['FWCI (field-weighted citation impact)', 'Compares a work’s citations with those of other works of the same subfield, year and type. 1.0 is the world average, 2.0 means twice as many citations as average, and 0.5 means half as many. It counts citations from the year of publication and the three years after, so recent works often still show 0.'],
   pct: () => ['Citation percentile', 'Where a work would stand if all works of the same subfield, year and type were lined up from least to most cited. At the 90th percentile, a work is cited more often than about 90 out of 100 comparable works.'],
+  theme: () => ['How the research themes are made', `OpenAlex gives each work several keywords. This page groups related keywords into themes, using fixed rules: “quality indicators” and “nursing care quality”, for example, both belong to “Quality of care”. A work counts once in every theme it touches, so the numbers add up to more than the ${fmt(D.theme_works)} works covered. Larger words mean more works. Keywords that fit no theme are left out unless several works share them.`],
   box: () => ['How to read a box plot', 'The box holds the middle half of the works. The line inside it is the median: half of the works are above it and half below. The thin lines show the usual range, and the dots are works far outside it.']
 };
 const KPI_INFO = { 'Citations': 'cit', 'h-index': 'h', 'i10-index': 'i10' };
@@ -369,6 +370,7 @@ function render(d) {
   ];
   $('kpis').innerHTML = k.map(([l, v, s]) => `<div class="card kpi"><div class="l">${l}${info(l)}</div><div class="v num">${fmt(v)}</div><div class="s">${esc(s)}</div></div>`).join('');
   chart();
+  $('theme-note').textContent = `From ${fmt(d.theme_works)} works of the last ${d.theme_months} months: publications, preprints and Zenodo records.`;
   cloud();
   latest();
   topTable();
@@ -380,7 +382,7 @@ function render(d) {
     'Works, citations, h-index, i10-index and the yearly figures come directly from the OpenAlex author record.',
     `The box plots (C, D) ${d.dist_cutoff ? `cover works published on or before ${esc(d.dist_cutoff)}, so that each has had at least two years to be cited` : 'cover all works with an FWCI'}. Works are grouped by the field of their main topic. Fields with fewer than 10 works have no box of their own but count in “All works”. Whiskers reach up to 1.5 times the box width.`,
     `In the top 10 (E), papers can be filtered by ${esc(d.name.split(' ')[0])}’s place in the author list: first or last author, or co-author (any other position). If the list ends with a study group or consortium, the last named person is treated as the last author.`,
-    'Research themes (F) group the keywords that OpenAlex assigns to the works in A and G. For example, “quality indicators” and “nursing care quality” both belong to “Quality of care”. The grouping rules were written for this page. A work can belong to several themes but counts once in each, and larger words mean more works. Hover over a theme to see its keywords.',
+    `Research themes (F) cover the last ${esc(d.theme_months)} months, longer than the lists in A and G. They are based on OpenAlex keywords; the themes and the grouping rules were defined for this page.`,
     'Citation-based numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.'
   ].map(x => `<li>${x}</li>`).join('');
   document.querySelectorAll('.cut').forEach(p => p.textContent = d.dist_cutoff ? `Works published on or before ${d.dist_cutoff} (2+ years old).` : '');
