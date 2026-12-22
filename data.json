@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21",
+  "generated": "2026-12-22",
   "author_id": "A5070201115",
   "orcid": "0000-0003-2349-7219",
   "name": "Michael Simon",
@@ -7,7 +7,7 @@
   "type_filter": "article|review|book-chapter|book|letter|editorial",
   "totals": {
     "works": 238,
-    "citations": 7224,
+    "citations": 7232,
     "h_index": 41,
     "i10_index": 99
   },
@@ -30,7 +30,7 @@
     {
       "year": 2015,
       "works": 27,
-      "citations": 145
+      "citations": 146
     },
     {
       "year": 2016,
@@ -75,158 +75,401 @@
     {
       "year": 2024,
       "works": 10,
-      "citations": 864
+      "citations": 865
     },
     {
       "year": 2025,
       "works": 20,
-      "citations": 958
+      "citations": 959
     },
     {
       "year": 2026,
       "works": 30,
-      "citations": 1070
+      "citations": 1074
     }
   ],
-  "keywords": [
+  "themes": [
     {
-      "name": "patient safety",
-      "count": 6
+      "name": "Staffing & workload",
+      "count": 21,
+      "terms": [
+        "nurse staffing",
+        "overtime",
+        "registered nurses",
+        "workforce planning",
+        "hospital staffing",
+        "nurse-to-patient ratio",
+        "perceived workload",
+        "patient acuity",
+        "skill mix",
+        "staffing",
+        "staffing flexibility",
+        "capacity utilization",
+        "certified nursing assistants",
+        "flexible staffing",
+        "full-time equivalents",
+        "hospital nursing workforce",
+        "hospital workforce planning",
+        "licensed practical nurses",
+        "long-term care workforce",
+        "NASA-TLX",
+        "nurse overtime",
+        "nursing assistants",
+        "nursing shortage",
+        "nursing workforce policy",
+        "nursing workload",
+        "patient acuity assessment",
+        "patient turnover",
+        "physician shortage",
+        "registered nurse staffing",
+        "shift length",
+        "shift scheduling",
+        "shift work",
+        "staff absence",
+        "staff rostering",
+        "staffing adequacy",
+        "staffing patterns",
+        "staffing policy",
+        "supply and demand imbalance",
+        "temporary nursing staff",
+        "unit size",
+        "work schedules",
+        "workforce shortage",
+        "workload measurement",
+        "workload variation"
+      ]
     },
     {
-      "name": "psychiatric inpatient care",
-      "count": 5
+      "name": "Work environment",
+      "count": 16,
+      "terms": [
+        "job satisfaction",
+        "leadership",
+        "nurse retention",
+        "work environment",
+        "employee turnover",
+        "flexible work arrangements",
+        "job characteristics",
+        "nursing pay",
+        "physician remuneration",
+        "back pain",
+        "burnout",
+        "employee retention",
+        "employee training",
+        "employment decisions",
+        "job attraction",
+        "nurse well-being",
+        "nurses' health",
+        "nurses' perceptions",
+        "nursing leadership",
+        "nursing work environment",
+        "occupational health",
+        "organizational culture",
+        "organizational factors",
+        "organizational learning",
+        "presenteeism",
+        "psychosocial work environment",
+        "role clarity",
+        "role conflict",
+        "social support",
+        "teamwork",
+        "transformational leadership",
+        "turnover intention",
+        "unit managers",
+        "work-life balance",
+        "work-related factors"
+      ]
     },
     {
-      "name": "quality of care",
-      "count": 4
+      "name": "Patient safety",
+      "count": 15,
+      "terms": [
+        "patient safety",
+        "patient safety culture",
+        "safety climate",
+        "client safety",
+        "harm severity",
+        "infection",
+        "patient harm",
+        "patient safety incidents",
+        "pressure ulcers",
+        "resident safety",
+        "teamwork climate",
+        "underreporting bias"
+      ]
     },
     {
-      "name": "Switzerland",
-      "count": 4
+      "name": "Data & digital health",
+      "count": 11,
+      "terms": [
+        "decision support",
+        "e-health",
+        "electronic health records",
+        "routine data",
+        "artificial intelligence decision support",
+        "data leakage",
+        "data quality",
+        "data quality monitoring",
+        "delirium prediction model",
+        "digital health interventions",
+        "gradient boosting",
+        "ground truth",
+        "label quality",
+        "model reliability",
+        "remote symptom monitoring",
+        "routine data analysis",
+        "stress detection",
+        "time series decomposition"
+      ]
     },
     {
-      "name": "Health of the Nation Outcome Scales",
-      "count": 3
+      "name": "Quality of care",
+      "count": 11,
+      "terms": [
+        "quality of care",
+        "quality improvement",
+        "quality indicators",
+        "nursing care quality",
+        "person-centred care",
+        "care quality improvement",
+        "Donabedian structure-process-outcome framework",
+        "hospital performance",
+        "missed nursing care",
+        "quality certification",
+        "quality of care evaluation",
+        "quality practices"
+      ]
     },
     {
-      "name": "home care",
-      "count": 3
+      "name": "Acute care",
+      "count": 9,
+      "terms": [
+        "acute care hospitals",
+        "30-day mortality",
+        "ABCDEF bundle",
+        "acute care",
+        "intensive care unit",
+        "internal medicine units",
+        "length of hospital stay",
+        "medical-surgical units"
+      ]
     },
     {
-      "name": "home care agencies",
-      "count": 3
+      "name": "Implementation science",
+      "count": 8,
+      "terms": [
+        "barriers and facilitators",
+        "behavior change",
+        "co-design",
+        "complex interventions",
+        "design thinking",
+        "feasibility and acceptability",
+        "feedback",
+        "fidelity",
+        "hybrid effectiveness-implementation trial",
+        "implementation",
+        "implementation barriers and facilitators",
+        "implementation gap",
+        "implementation mapping",
+        "implementation outcomes",
+        "implementation strategies",
+        "implementation support",
+        "intervention mapping",
+        "mechanisms of change",
+        "process evaluation",
+        "program theory",
+        "re-implementation",
+        "scale-up",
+        "trainer training"
+      ]
     },
     {
-      "name": "nurse staffing",
-      "count": 3
+      "name": "Long-term care",
+      "count": 8,
+      "terms": [
+        "long-term care",
+        "nursing homes",
+        "long-term care facilities",
+        "older adults",
+        "frail elderly",
+        "geriatric nursing",
+        "geriatrics"
+      ]
     },
     {
-      "name": "quality improvement",
-      "count": 3
+      "name": "Home care",
+      "count": 7,
+      "terms": [
+        "home care",
+        "home care agencies",
+        "home care workers",
+        "home care nursing",
+        "home care managers",
+        "home care patients"
+      ]
     },
     {
-      "name": "quality indicators",
-      "count": 3
+      "name": "Surveys & instruments",
+      "count": 7,
+      "terms": [
+        "French translation",
+        "psychometric validation",
+        "construct validity",
+        "content validity",
+        "Delphi consensus",
+        "discrete choice experiment",
+        "French-language adaptation",
+        "instrument adaptation",
+        "KIDSCREEN-52",
+        "questionnaire development",
+        "Safety Attitudes Questionnaire",
+        "survey instructions"
+      ]
     },
     {
-      "name": "safety climate",
-      "count": 3
+      "name": "Health economics",
+      "count": 6,
+      "terms": [
+        "cost-effectiveness",
+        "health care utilization",
+        "health care costs",
+        "hospital operating costs",
+        "resource allocation",
+        "resource constraints",
+        "tariff structure"
+      ]
     },
     {
-      "name": "workforce planning",
-      "count": 3
+      "name": "New care models",
+      "count": 6,
+      "terms": [
+        "hospital readmission",
+        "advanced practice nurses",
+        "care transitions",
+        "integrated care model",
+        "nurse-led care",
+        "advanced practice nursing",
+        "hospital-to-home transition",
+        "integrated care",
+        "interprofessional care",
+        "interprofessional collaboration",
+        "nurse practitioners",
+        "physician assistants",
+        "professional regulation",
+        "scope of practice",
+        "self-management",
+        "self-management support",
+        "task sharing",
+        "task shifting"
+      ]
     },
     {
-      "name": "acute care hospitals",
-      "count": 2
+      "name": "Psychiatric care",
+      "count": 6,
+      "terms": [
+        "psychiatric inpatient care",
+        "Health of the Nation Outcome Scales",
+        "psychiatric nursing",
+        "aggression",
+        "coercive measures",
+        "de-escalation training",
+        "patient aggression",
+        "psychiatric hospitals",
+        "psychiatric inpatients",
+        "suicide prevention"
+      ]
     },
     {
-      "name": "advance care planning",
-      "count": 2
+      "name": "Emergency care",
+      "count": 5,
+      "terms": [
+        "disaster preparedness",
+        "emergency admissions",
+        "emergency care",
+        "emergency clinicians",
+        "emergency department",
+        "emergency department overcrowding",
+        "emergency department triage",
+        "geriatric emergency care",
+        "triage",
+        "triage accuracy"
+      ]
     },
     {
-      "name": "barriers and facilitators",
-      "count": 2
+      "name": "Patient outcomes",
+      "count": 5,
+      "terms": [
+        "client satisfaction",
+        "discharge outcomes",
+        "family functioning",
+        "psychological well-being",
+        "quality of life",
+        "symptom severity"
+      ]
     },
     {
-      "name": "care transitions",
-      "count": 2
+      "name": "Care needs",
+      "count": 4,
+      "terms": [
+        "care needs",
+        "care complexity",
+        "needs assessment"
+      ]
     },
     {
-      "name": "client satisfaction",
-      "count": 2
+      "name": "Maternity care",
+      "count": 3,
+      "terms": [
+        "midwifery staffing",
+        "obstetric care",
+        "birth outcomes",
+        "intrapartum analgesia",
+        "labour ward",
+        "midwife shortage",
+        "midwifery model of care",
+        "normal delivery",
+        "postpartum care"
+      ]
     },
     {
-      "name": "cost-effectiveness",
-      "count": 2
+      "name": "Palliative care",
+      "count": 3,
+      "terms": [
+        "advance care planning",
+        "bereavement",
+        "palliative care"
+      ]
     },
     {
-      "name": "electronic health records",
-      "count": 2
+      "name": "Statistical methods",
+      "count": 3,
+      "terms": [
+        "causal inference",
+        "directed acyclic graphs",
+        "inverse probability of treatment weighting",
+        "missing data handling",
+        "network analysis",
+        "observational studies",
+        "partial correlation networks",
+        "propensity score matching",
+        "target trial emulation",
+        "treatment effect estimation"
+      ]
     },
     {
-      "name": "French translation",
-      "count": 2
-    },
-    {
-      "name": "health care utilization",
-      "count": 2
-    },
-    {
-      "name": "hospital readmission",
-      "count": 2
-    },
-    {
-      "name": "hospital staffing",
-      "count": 2
-    },
-    {
-      "name": "long-term care",
-      "count": 2
-    },
-    {
-      "name": "long-term care facilities",
-      "count": 2
-    },
-    {
-      "name": "nurse retention",
-      "count": 2
-    },
-    {
-      "name": "nurse-led care",
-      "count": 2
-    },
-    {
-      "name": "nursing care quality",
-      "count": 2
-    },
-    {
-      "name": "overtime",
-      "count": 2
-    },
-    {
-      "name": "patient safety culture",
-      "count": 2
-    },
-    {
-      "name": "psychiatric nursing",
-      "count": 2
-    },
-    {
-      "name": "registered nurses",
-      "count": 2
-    },
-    {
-      "name": "routine data",
-      "count": 2
-    },
-    {
-      "name": "Swiss hospitals",
-      "count": 2
+      "name": "Stem cell transplantation",
+      "count": 2,
+      "terms": [
+        "hematopoietic stem cell transplantation",
+        "post-transplant care",
+        "post-transplant complications",
+        "relapse"
+      ]
     }
   ],
-  "latest_since": "2025-12-21",
+  "theme_months": 24,
+  "theme_works": 44,
+  "latest_since": "2025-12-22",
   "latest": [
     {
       "title": "Presenteeism in Homecare Employees and its Association with Organizational Factors and Quality of Care: A National Multicenter, Cross-Sectional Study",
@@ -431,7 +674,7 @@
       "date": "2026-07-24",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 2.7675,
+      "fwci": 2.7491,
       "cited_by": 1,
       "doi": "10.1016/j.ijnurstu.2026.105646",
       "id": "https://openalex.org/W7170711079",
@@ -464,7 +707,7 @@
       "date": "2026-07-01",
       "venue": "Bone Marrow Transplantation",
       "type": "article",
-      "fwci": 2.7803,
+      "fwci": 2.7491,
       "cited_by": 1,
       "doi": "10.1038/s41409-026-02940-y",
       "id": "https://openalex.org/W7166809612",
@@ -592,7 +835,7 @@
           "me": false
         },
         {
-          "name": "C H Nickel",
+          "name": "Christian Hans Nickel",
           "me": false
         }
       ]
@@ -784,7 +1027,7 @@
       "date": "2026-02-27",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 2.7675,
+      "fwci": 2.7491,
       "cited_by": 1,
       "doi": "10.1016/j.ijnurstu.2026.105393",
       "id": "https://openalex.org/W7131685939",
@@ -949,7 +1192,7 @@
       "id": "https://openalex.org/W7119748218",
       "authors": [
         {
-          "name": "Tânia Isabel Gomes Martins",
+          "name": "Tania Martins",
           "me": false
         },
         {
@@ -976,7 +1219,7 @@
       "date": "2026-01-01",
       "venue": "Health Science Reports",
       "type": "article",
-      "fwci": 5.5234,
+      "fwci": 5.4664,
       "cited_by": 2,
       "doi": "10.1002/hsr2.71748",
       "id": "https://openalex.org/W7121137840",
@@ -986,7 +1229,7 @@
           "me": false
         },
         {
-          "name": "Kornelia Kotkowski",
+          "name": "Kornelia Basinska",
           "me": false
         },
         {
@@ -1389,7 +1632,7 @@
         },
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         },
         {
           "name": "Elena Pizzo",
@@ -1428,8 +1671,8 @@
       "date": "2015-08-23",
       "venue": "BMJ Open",
       "type": "article",
-      "fwci": 43.4908,
-      "cited_by": 627,
+      "fwci": 43.5811,
+      "cited_by": 629,
       "doi": "10.1136/bmjopen-2015-008331",
       "id": "https://openalex.org/W2136580285",
       "authors": [
@@ -1447,7 +1690,7 @@
         },
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         },
         {
           "name": "Linda H. Aiken",
@@ -1462,8 +1705,8 @@
       "date": "2014-09-16",
       "venue": "Medical Care",
       "type": "article",
-      "fwci": 24.4748,
-      "cited_by": 478,
+      "fwci": 24.488,
+      "cited_by": 479,
       "doi": "10.1097/mlr.0000000000000233",
       "id": "https://openalex.org/W2092758688",
       "authors": [
@@ -1477,7 +1720,7 @@
         },
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         },
         {
           "name": "Jane Ball",
@@ -1519,7 +1762,7 @@
       "authors": [
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         },
         {
           "name": "Bernd Hans Müller",
@@ -1538,8 +1781,8 @@
       "date": "2021-01-06",
       "venue": "BMC Health Services Research",
       "type": "article",
-      "fwci": 13.9878,
-      "cited_by": 175,
+      "fwci": 13.9593,
+      "cited_by": 176,
       "doi": "10.1186/s12913-020-05999-5",
       "id": "https://openalex.org/W3093613781",
       "authors": [
@@ -1561,7 +1804,7 @@
         },
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         }
       ],
       "role": "fl"
@@ -1595,7 +1838,7 @@
         },
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         }
       ],
       "role": "fl"
@@ -1625,7 +1868,7 @@
         },
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         },
         {
           "name": "Teresa M. Waters",
@@ -1675,7 +1918,7 @@
         },
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         }
       ],
       "role": "fl"
@@ -1713,7 +1956,7 @@
         },
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         }
       ],
       "role": "fl"
@@ -1724,8 +1967,8 @@
       "date": "2015-09-25",
       "venue": "BMJ Quality & Safety",
       "type": "article",
-      "fwci": 9.276,
-      "cited_by": 180,
+      "fwci": 9.2896,
+      "cited_by": 181,
       "doi": "10.1136/bmjqs-2015-004265",
       "id": "https://openalex.org/W2189133941",
       "authors": [
@@ -1743,7 +1986,7 @@
         },
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         },
         {
           "name": "Janet E. Anderson",
@@ -1805,7 +2048,7 @@
         },
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         },
         {
           "name": "the Match ‐ Study Group",
@@ -1835,7 +2078,7 @@
         },
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         }
       ],
       "role": "fl"
@@ -1846,14 +2089,14 @@
       "date": "2004-10-01",
       "venue": "International Journal of Occupational and Environmental Health",
       "type": "article",
-      "fwci": 8.598,
-      "cited_by": 214,
+      "fwci": 8.5865,
+      "cited_by": 215,
       "doi": "10.1179/oeh.2004.10.4.384",
       "id": "https://openalex.org/W2043179314",
       "authors": [
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         },
         {
           "name": "Angelika Kümmerling",
@@ -1872,14 +2115,14 @@
       "date": "2007-01-11",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 7.9528,
+      "fwci": 7.9489,
       "cited_by": 201,
       "doi": "10.1016/j.ijnurstu.2006.11.003",
       "id": "https://openalex.org/W2116432746",
       "authors": [
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         },
         {
           "name": "Peter Tackenberg",
@@ -1929,7 +2172,7 @@
         },
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         }
       ],
       "role": "fl"
@@ -1940,7 +2183,7 @@
       "date": "2021-06-03",
       "venue": "Springer eBooks",
       "type": "book-chapter",
-      "fwci": 8.1177,
+      "fwci": 7.9519,
       "cited_by": 5,
       "doi": "10.1007/978-3-030-71073-6_4",
       "id": "https://openalex.org/W3166731918",
@@ -1951,7 +2194,7 @@
         },
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         },
         {
           "name": "Walter Sermeus",
@@ -1989,7 +2232,7 @@
         },
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         },
         {
           "name": "René Schwendimann",
@@ -2015,7 +2258,7 @@
         },
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         },
         {
           "name": "Alison Mead Richardson",
@@ -2045,7 +2288,7 @@
         },
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         },
         {
           "name": "Florian Liberatore",
@@ -2079,7 +2322,7 @@
         },
         {
           "name": "Michael Simon",
-          "me": false
+          "me": true
         },
         {
           "name": "Leah L. Zullig",
@@ -2093,13 +2336,13 @@
       "role": "co"
     }
   ],
-  "dist_cutoff": "2024-12-21",
+  "dist_cutoff": "2024-12-22",
   "dist": [
     {
       "name": "All works",
       "fwci": [
-        43.4908,
-        24.4748,
+        43.5811,
+        24.488,
         4.8352,
         21.6405,
         3.6729,
@@ -2107,7 +2350,7 @@
         9.7233,
         9.1428,
         7.4085,
-        6.3679,
+        6.2821,
         3.2664,
         4.0262,
         4.6849,
@@ -2119,15 +2362,15 @@
         3.3059,
         2.8822,
         2.3355,
-        2.865,
+        2.8743,
         2.5146,
         1.9387,
         1.7581,
         1.6717,
         0.3904,
         2.1044,
-        1.592,
-        8.1177,
+        1.5705,
+        7.9519,
         0.4526,
         0.0,
         0.307,
@@ -2135,9 +2378,9 @@
         0.0,
         0.0,
         0.0,
-        4.5271,
-        9.276,
-        13.9878,
+        4.5262,
+        9.2896,
+        13.9593,
         7.0238,
         5.6316,
         7.1172,
@@ -2156,7 +2399,7 @@
         0.9049,
         3.2407,
         2.6035,
-        3.1423,
+        3.1417,
         0.8888,
         3.6976,
         3.0083,
@@ -2204,7 +2447,7 @@
         0.0,
         0.0,
         11.631,
-        7.9528,
+        7.9489,
         5.7406,
         3.9643,
         0.8154,
@@ -2222,7 +2465,7 @@
         2.918,
         1.0844,
         1.0412,
-        1.5568,
+        1.5101,
         0.0,
         0.0,
         0.0,
@@ -2232,7 +2475,7 @@
         0.0,
         0.0,
         0.0,
-        8.598,
+        8.5865,
         3.2788,
         0.5982,
         0.0,
@@ -2256,8 +2499,8 @@
         0.0
       ],
       "pct": [
-        0.9997818,
-        0.99874529,
+        0.99978254,
+        0.99875052,
         0.98484848,
         0.99549,
         0.92256714,
@@ -2265,7 +2508,7 @@
         0.98837469,
         0.98291284,
         0.98123784,
-        0.964,
+        0.96311475,
         0.91759342,
         0.94585153,
         0.95357898,
@@ -2277,15 +2520,15 @@
         0.92242343,
         0.90940486,
         0.87731844,
-        0.89235159,
+        0.89259178,
         0.87982785,
         0.86446737,
         0.83056314,
         0.83346124,
         0.54269175,
         0.83945647,
-        0.864,
-        0.96625767,
+        0.85245902,
+        0.96555324,
         0.65381282,
         0.0,
         0.4495114,
@@ -2294,8 +2537,8 @@
         0.0,
         0.0,
         0.97080803,
-        0.98504002,
-        0.99625892,
+        0.98504265,
+        0.99625091,
         0.97408179,
         0.96109,
         0.97833026,
@@ -2314,7 +2557,7 @@
         0.73152174,
         0.91685529,
         0.89545205,
-        0.92278371,
+        0.92281733,
         0.64992614,
         0.93727752,
         0.90587191,
@@ -2380,7 +2623,7 @@
         0.88147866,
         0.7265596,
         0.71899273,
-        0.77098446,
+        0.76527331,
         0.0,
         0.0,
         0.0,
@@ -2390,7 +2633,7 @@
         0.0,
         0.0,
         0.0,
-        0.96777882,
+        0.9676968,
         0.91872585,
         0.71690044,
         0.0,
@@ -2417,9 +2660,9 @@
     {
       "name": "Medicine",
       "fwci": [
-        4.5271,
-        9.276,
-        13.9878,
+        4.5262,
+        9.2896,
+        13.9593,
         7.0238,
         5.6316,
         7.1172,
@@ -2438,7 +2681,7 @@
         0.9049,
         3.2407,
         2.6035,
-        3.1423,
+        3.1417,
         0.8888,
         3.6976,
         3.0083,
@@ -2488,8 +2731,8 @@
       ],
       "pct": [
         0.97080803,
-        0.98504002,
-        0.99625892,
+        0.98504265,
+        0.99625091,
         0.97408179,
         0.96109,
         0.97833026,
@@ -2508,7 +2751,7 @@
         0.73152174,
         0.91685529,
         0.89545205,
-        0.92278371,
+        0.92281733,
         0.64992614,
         0.93727752,
         0.90587191,
@@ -2560,8 +2803,8 @@
     {
       "name": "Nursing",
       "fwci": [
-        43.4908,
-        24.4748,
+        43.5811,
+        24.488,
         4.8352,
         21.6405,
         3.6729,
@@ -2569,7 +2812,7 @@
         9.7233,
         9.1428,
         7.4085,
-        6.3679,
+        6.2821,
         3.2664,
         4.0262,
         4.6849,
@@ -2581,15 +2824,15 @@
         3.3059,
         2.8822,
         2.3355,
-        2.865,
+        2.8743,
         2.5146,
         1.9387,
         1.7581,
         1.6717,
         0.3904,
         2.1044,
-        1.592,
-        8.1177,
+        1.5705,
+        7.9519,
         0.4526,
         0.0,
         0.307,
@@ -2599,8 +2842,8 @@
         0.0
       ],
       "pct": [
-        0.9997818,
-        0.99874529,
+        0.99978254,
+        0.99875052,
         0.98484848,
         0.99549,
         0.92256714,
@@ -2608,7 +2851,7 @@
         0.98837469,
         0.98291284,
         0.98123784,
-        0.964,
+        0.96311475,
         0.91759342,
         0.94585153,
         0.95357898,
@@ -2620,15 +2863,15 @@
         0.92242343,
         0.90940486,
         0.87731844,
-        0.89235159,
+        0.89259178,
         0.87982785,
         0.86446737,
         0.83056314,
         0.83346124,
         0.54269175,
         0.83945647,
-        0.864,
-        0.96625767,
+        0.85245902,
+        0.96555324,
         0.65381282,
         0.0,
         0.4495114,
@@ -2642,7 +2885,7 @@
       "name": "Health Professions",
       "fwci": [
         11.631,
-        7.9528,
+        7.9489,
         5.7406,
         3.9643,
         0.8154,
@@ -2660,7 +2903,7 @@
         2.918,
         1.0844,
         1.0412,
-        1.5568,
+        1.5101,
         0.0,
         0.0,
         0.0,
@@ -2691,7 +2934,7 @@
         0.88147866,
         0.7265596,
         0.71899273,
-        0.77098446,
+        0.76527331,
         0.0,
         0.0,
         0.0,
