@@ -12,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: test
   cancel-in-progress: false
 
 jobs:
@@ -50,12 +50,8 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+      - run: exit 1   # deliberate failure to test the alert; nothing is published
 
   # If an update fails, open an issue assigned to the repository owner, who is
   # then notified by GitHub. Later failures are added to the same open issue.
