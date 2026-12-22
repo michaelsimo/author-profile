@@ -58,8 +58,9 @@ THEMES = [
     ("Care needs", r"care needs|needs assessment|care complexity"),
     ("Acute care", r"acute care|intensive care|internal medicine|medical-surgical|abcdef|mortality|hospital stay"),
     ("Patient outcomes", r"quality of life|satisfaction|patient experience|patient outcome|discharge outcome|symptom|psychological well-being|family functioning"),
-    ("Switzerland", r"switzerland|swiss"),
 ]
+# Places are not themes: keywords matching this never appear under their own name.
+IGNORED_KEYWORDS = r"switzerland|swiss|germany|austria|sweden|\biran\b|europe|countries"
 # ----------------------------------------------------------------------------
 
 API = "https://api.openalex.org"
@@ -226,8 +227,10 @@ def main():
     for w in theme_pool:
         found = {}
         for kw in w.get("keywords") or []:
-            if name := kw.get("display_name"):
-                found.setdefault(theme_of(name) or name, set()).add(name)
+            name = kw.get("display_name")
+            theme = name and (theme_of(name) or (None if re.search(IGNORED_KEYWORDS, name, re.I) else name))
+            if theme:
+                found.setdefault(theme, set()).add(name)
         for theme, names in found.items():
             works_in[theme] += 1
             terms.setdefault(theme, Counter()).update(names)
