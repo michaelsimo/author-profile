@@ -15,9 +15,13 @@
 :root{color-scheme:light dark;--bg:light-dark(#F2F3F5,#111317);--card:light-dark(#FFFFFF,#1A1D22);--ink:light-dark(#16191D,#E8EAED);--mute:light-dark(#5B6168,#A2A8B0);--line:light-dark(#E6E7EA,#2A2E35);--soft:light-dark(#EEF0F3,#252930);--acc:light-dark(#4338CA,#A5A0F5);--warn-bg:light-dark(#FFF7E8,#2B2416);--warn-line:light-dark(#F1D9A8,#5A4720);--warn-ink:light-dark(#6B4205,#F0CF94)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-accent=ocean]{--acc:light-dark(#2A5CAA,#86ACEB)}:root[data-accent=lagoon]{--acc:light-dark(#0F766E,#5EC9BE)}:root[data-accent=forest]{--acc:light-dark(#2F6B3A,#86C98F)}:root[data-accent=saffron]{--acc:light-dark(#A15C00,#F2B45C)}:root[data-accent=coral]{--acc:light-dark(#C2410C,#FB9A6E)}:root[data-accent=crimson]{--acc:light-dark(#B3261E,#F28B82)}:root[data-accent=raspberry]{--acc:light-dark(#B0225F,#F48FB8)}:root[data-accent=plum]{--acc:light-dark(#7B2D8E,#D49BE3)}:root[data-accent=indigo]{--acc:light-dark(#4338CA,#A5A0F5)}:root[data-accent=midnight]{--acc:light-dark(#1E3A5F,#8FB3DE)}:root[data-accent=espresso]{--acc:light-dark(#6B4226,#D2A47E)}:root[data-accent=slate]{--acc:light-dark(#3F4650,#B8C0CC)}
-/* Two multicolour themes: --m fills, --t the same hues dark enough for text and thin lines; --acc stays one colour for links */
-:root[data-accent=basel]{--acc:light-dark(#00468C,#84B4F2);--m0:light-dark(#D0021B,#FF7A85);--m1:light-dark(#00468C,#84B4F2);--m2:light-dark(#D0021B,#FF7A85);--m3:light-dark(#00468C,#84B4F2);--m4:light-dark(#D0021B,#FF7A85);--m5:light-dark(#00468C,#84B4F2);--t0:light-dark(#D0021B,#FF7A85);--t1:light-dark(#00468C,#84B4F2);--t2:light-dark(#D0021B,#FF7A85);--t3:light-dark(#00468C,#84B4F2);--t4:light-dark(#D0021B,#FF7A85);--t5:light-dark(#00468C,#84B4F2)}
-:root[data-accent=rainbow]{--acc:light-dark(#7A1FA2,#D39BF0);--m0:light-dark(#E40303,#FF6B6B);--m1:light-dark(#FF8C00,#FFA94D);--m2:light-dark(#F5C400,#FFE066);--m3:light-dark(#008026,#69DB7C);--m4:light-dark(#1D5FE0,#74A9FF);--m5:light-dark(#7A1FA2,#D39BF0);--t0:light-dark(#C40D0D,#FF8080);--t1:light-dark(#B34700,#FFA94D);--t2:light-dark(#806000,#FFE066);--t3:light-dark(#007A24,#69DB7C);--t4:light-dark(#1D55CC,#8AB6FF);--t5:light-dark(#7A1FA2,#D39BF0)}
+/* Multicolour themes: --m fills, --t the same hues dark enough for text and thin lines, --edge outlines pale bars; --acc stays one colour for links.
+   Pride uses the eight stripes of Gilbert Baker's 1978 flag */
+:root[data-accent=fcb]{--acc:light-dark(#00468C,#84B4F2);--edge:transparent;--m0:light-dark(#D0021B,#FF7A85);--m1:light-dark(#00468C,#84B4F2);--t0:light-dark(#D0021B,#FF7A85);--t1:light-dark(#00468C,#84B4F2)}
+:root[data-accent=lilien]{--acc:light-dark(#004C99,#84B4F2);--edge:light-dark(#004C99,#84B4F2);--m0:#004C99;--m1:#FFFFFF;--t0:light-dark(#004C99,#84B4F2);--t1:light-dark(#004C99,#84B4F2)}
+:root[data-accent=pride]{--acc:light-dark(#8E008E,#E88FE8);--edge:light-dark(rgb(0 0 0/.3),rgb(255 255 255/.4));--m0:#FF6599;--m1:#FF0000;--m2:#FF8E00;--m3:#FFFF00;--m4:#008E00;--m5:#00C0C0;--m6:#400098;--m7:#8E008E;--t0:light-dark(#C2255C,#FF8FB5);--t1:light-dark(#D00000,#FF8080);--t2:light-dark(#B34700,#FFA94D);--t3:light-dark(#806000,#FFEE58);--t4:light-dark(#007A00,#69DB7C);--t5:light-dark(#007878,#4DD6D6);--t6:light-dark(#400098,#B9A2FF);--t7:light-dark(#8E008E,#E88FE8)}
+.bar i{box-shadow:inset 0 0 0 1px var(--edge,transparent)}
+:root[data-accent=lilien] .sec.alt{background:var(--card)!important;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
 .hd-r{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 @media(max-width:600px){.hd-r{align-items:flex-start}}
 .cpick{position:relative;font-size:13px}
@@ -119,7 +123,7 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
 <button type="button" id="b-wor" aria-pressed="false">Works</button>
 </div>
 <div class="cpick"><button type="button" id="cp-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Colour"><i class="dot" id="cp-dot"></i><span id="cp-name">Indigo</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-<ul id="cp-list" role="listbox" aria-label="Colour" tabindex="-1" hidden><li role="option" id="cp-ocean" data-c="ocean" data-n="Ocean" aria-selected="false"><i class="dot" style="background:light-dark(#2A5CAA,#86ACEB)"></i>Ocean</li><li role="option" id="cp-lagoon" data-c="lagoon" data-n="Lagoon" aria-selected="false"><i class="dot" style="background:light-dark(#0F766E,#5EC9BE)"></i>Lagoon</li><li role="option" id="cp-forest" data-c="forest" data-n="Forest" aria-selected="false"><i class="dot" style="background:light-dark(#2F6B3A,#86C98F)"></i>Forest</li><li role="option" id="cp-saffron" data-c="saffron" data-n="Saffron" aria-selected="false"><i class="dot" style="background:light-dark(#A15C00,#F2B45C)"></i>Saffron</li><li role="option" id="cp-coral" data-c="coral" data-n="Coral" aria-selected="false"><i class="dot" style="background:light-dark(#C2410C,#FB9A6E)"></i>Coral</li><li role="option" id="cp-crimson" data-c="crimson" data-n="Crimson" aria-selected="false"><i class="dot" style="background:light-dark(#B3261E,#F28B82)"></i>Crimson</li><li role="option" id="cp-raspberry" data-c="raspberry" data-n="Raspberry" aria-selected="false"><i class="dot" style="background:light-dark(#B0225F,#F48FB8)"></i>Raspberry</li><li role="option" id="cp-plum" data-c="plum" data-n="Plum" aria-selected="false"><i class="dot" style="background:light-dark(#7B2D8E,#D49BE3)"></i>Plum</li><li role="option" id="cp-indigo" data-c="indigo" data-n="Indigo" aria-selected="false"><i class="dot" style="background:light-dark(#4338CA,#A5A0F5)"></i>Indigo</li><li role="option" id="cp-midnight" data-c="midnight" data-n="Midnight" aria-selected="false"><i class="dot" style="background:light-dark(#1E3A5F,#8FB3DE)"></i>Midnight</li><li role="option" id="cp-espresso" data-c="espresso" data-n="Espresso" aria-selected="false"><i class="dot" style="background:light-dark(#6B4226,#D2A47E)"></i>Espresso</li><li role="option" id="cp-slate" data-c="slate" data-n="Slate" aria-selected="false"><i class="dot" style="background:light-dark(#3F4650,#B8C0CC)"></i>Slate</li><li role="option" id="cp-basel" data-c="basel" data-n="Basel" aria-selected="false"><i class="dot" style="background:linear-gradient(90deg,light-dark(#D0021B,#FF7A85) 50%,light-dark(#00468C,#84B4F2) 50%)"></i>Basel</li><li role="option" id="cp-rainbow" data-c="rainbow" data-n="Rainbow" aria-selected="false"><i class="dot" style="background:linear-gradient(180deg,light-dark(#E40303,#FF6B6B) 0.0% 16.7%,light-dark(#FF8C00,#FFA94D) 16.7% 33.3%,light-dark(#F5C400,#FFE066) 33.3% 50.0%,light-dark(#008026,#69DB7C) 50.0% 66.7%,light-dark(#1D5FE0,#74A9FF) 66.7% 83.3%,light-dark(#7A1FA2,#D39BF0) 83.3% 100.0%)"></i>Rainbow</li></ul></div>
+<ul id="cp-list" role="listbox" aria-label="Colour" tabindex="-1" hidden><li role="option" id="cp-ocean" data-c="ocean" data-n="Ocean" aria-selected="false"><i class="dot" style="background:light-dark(#2A5CAA,#86ACEB)"></i>Ocean</li><li role="option" id="cp-lagoon" data-c="lagoon" data-n="Lagoon" aria-selected="false"><i class="dot" style="background:light-dark(#0F766E,#5EC9BE)"></i>Lagoon</li><li role="option" id="cp-forest" data-c="forest" data-n="Forest" aria-selected="false"><i class="dot" style="background:light-dark(#2F6B3A,#86C98F)"></i>Forest</li><li role="option" id="cp-saffron" data-c="saffron" data-n="Saffron" aria-selected="false"><i class="dot" style="background:light-dark(#A15C00,#F2B45C)"></i>Saffron</li><li role="option" id="cp-coral" data-c="coral" data-n="Coral" aria-selected="false"><i class="dot" style="background:light-dark(#C2410C,#FB9A6E)"></i>Coral</li><li role="option" id="cp-crimson" data-c="crimson" data-n="Crimson" aria-selected="false"><i class="dot" style="background:light-dark(#B3261E,#F28B82)"></i>Crimson</li><li role="option" id="cp-raspberry" data-c="raspberry" data-n="Raspberry" aria-selected="false"><i class="dot" style="background:light-dark(#B0225F,#F48FB8)"></i>Raspberry</li><li role="option" id="cp-plum" data-c="plum" data-n="Plum" aria-selected="false"><i class="dot" style="background:light-dark(#7B2D8E,#D49BE3)"></i>Plum</li><li role="option" id="cp-indigo" data-c="indigo" data-n="Indigo" aria-selected="false"><i class="dot" style="background:light-dark(#4338CA,#A5A0F5)"></i>Indigo</li><li role="option" id="cp-midnight" data-c="midnight" data-n="Midnight" aria-selected="false"><i class="dot" style="background:light-dark(#1E3A5F,#8FB3DE)"></i>Midnight</li><li role="option" id="cp-espresso" data-c="espresso" data-n="Espresso" aria-selected="false"><i class="dot" style="background:light-dark(#6B4226,#D2A47E)"></i>Espresso</li><li role="option" id="cp-slate" data-c="slate" data-n="Slate" aria-selected="false"><i class="dot" style="background:light-dark(#3F4650,#B8C0CC)"></i>Slate</li><li role="option" id="cp-fcb" data-c="fcb" data-n="FCB" aria-selected="false"><i class="dot" style="background:linear-gradient(90deg,light-dark(#D0021B,#FF7A85) 0.0% 50.0%,light-dark(#00468C,#84B4F2) 50.0% 100.0%)"></i>FCB</li><li role="option" id="cp-lilien" data-c="lilien" data-n="Lilien" aria-selected="false"><i class="dot" style="background:linear-gradient(90deg,#004C99 0.0% 50.0%,#FFFFFF 50.0% 100.0%)"></i>Lilien</li><li role="option" id="cp-pride" data-c="pride" data-n="Pride" aria-selected="false"><i class="dot" style="background:linear-gradient(180deg,#FF6599 0.0% 12.5%,#FF0000 12.5% 25.0%,#FF8E00 25.0% 37.5%,#FFFF00 37.5% 50.0%,#008E00 50.0% 62.5%,#00C0C0 62.5% 75.0%,#400098 75.0% 87.5%,#8E008E 87.5% 100.0%)"></i>Pride</li></ul></div>
 </div>
 <script>
 {
@@ -128,7 +132,7 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
   const opts = [...list.querySelectorAll('li')];
   let cur = 0;
   const set = c => {
-    const li = opts.find(o => o.dataset.c === c) || opts[0];
+    const li = opts.find(o => o.dataset.c === c) || opts.find(o => o.dataset.c === 'indigo');
     root.dataset.accent = li.dataset.c;
     opts.forEach(o => o.setAttribute('aria-selected', o === li));
     document.getElementById('cp-name').textContent = li.dataset.n;
@@ -279,13 +283,14 @@ const fw = v => (v == null ? '–' : Number(v).toFixed(2));
 const $ = id => document.getElementById(id);
 let D = null, metric = 'citations';
 
-// Colour of item i of n: one accent, alternating red and blue (Basel), or a rainbow spread over all items
+// Colour of item i of n: one accent, two alternating club colours, or the flag's stripes spread over all items
 const theme = () => document.documentElement.dataset.accent;
-const slot = (i, n) => theme() === 'rainbow' ? (n > 6 ? Math.floor(i * 6 / n) : i % 6) : i % 2;
-const multi = () => theme() === 'basel' || theme() === 'rainbow';
+const SIZE = { fcb: 2, lilien: 2, pride: 8 };
+const slot = (i, n) => SIZE[theme()] === 2 ? i % 2 : Math.floor(i * 8 / n);
+const multi = () => theme() in SIZE;
 const fill = (i, n) => multi() ? `var(--m${slot(i, n)})` : 'var(--acc)';
 const tone = (i, n) => multi() ? `var(--t${slot(i, n)})` : 'var(--acc)';
-function badges() { document.querySelectorAll('.sec').forEach((b, i, all) => { b.style.background = tone(i, all.length); }); }
+function badges() { document.querySelectorAll('.sec').forEach((b, i, all) => { b.style.background = tone(i, all.length); b.classList.toggle('alt', i % 2 === 1); }); }
 badges();
 document.addEventListener('accent', () => { badges(); if (D) { chart(); cloud(); boxes(); } });
 
@@ -397,14 +402,14 @@ function cloud() {
       const rad = step * .16, x = rad * Math.cos(a), y = rad * Math.sin(a) * flat;
       if (Math.abs(x) + hw > W / 2) continue;
       if (placed.some(p => Math.abs(p.x - x) < p.hw + hw && Math.abs(p.y - y) < p.hh + hh)) continue;
-      placed.push({ x, y, hw, hh, size, weight, k, w, c: tone(i % 6, 6) });
+      placed.push({ x, y, hw, hh, size, weight, k, w, c: tone(i % 8, 8) });
       break;
     }
   });
   const y0 = Math.min(...placed.map(p => p.y - p.hh)), y1 = Math.max(...placed.map(p => p.y + p.hh));
   const label = 'Keyword cloud. Most frequent: ' + words.slice(0, 10).map(w => `${w.name} (${w.count})`).join(', ');
   el.innerHTML = `<svg viewBox="${-W / 2} ${y0} ${W} ${y1 - y0}" height="${y1 - y0}" role="img" aria-label="${esc(label)}">` +
-    placed.map(p => `<text x="${p.x.toFixed(1)}" y="${(p.y + p.size * .35).toFixed(1)}" font-size="${p.size.toFixed(1)}" font-weight="${p.weight}" style="fill:${p.c}" fill-opacity="${multi() ? 1 : (.78 + .22 * p.k).toFixed(2)}">${esc(p.w.name)}<title>${esc(p.w.name)}: ${fmt(p.w.count)} works</title></text>`).join('') + '</svg>';
+    placed.map(p => `<text x="${p.x.toFixed(1)}" y="${(p.y + p.size * .35).toFixed(1)}" font-size="${p.size.toFixed(1)}" font-weight="${p.weight}" style="fill:${p.c}" fill-opacity="${multi() && theme() !== 'lilien' ? 1 : (.78 + .22 * p.k).toFixed(2)}">${esc(p.w.name)}<title>${esc(p.w.name)}: ${fmt(p.w.count)} works</title></text>`).join('') + '</svg>';
 }
 let cloudW = 0;
 new ResizeObserver(() => { const w = $('cloud').clientWidth; if (w !== cloudW) { cloudW = w; cloud(); } }).observe($('cloud'));
@@ -511,7 +516,7 @@ function boxplot(svg, key, opt) {
     h += `<text class="lb" x="0" y="${y - 2}">${esc(label)}</text><text x="0" y="${y + 13}">n = ${s.n}</text>`;
     h += `<line x1="${X(s.lo)}" x2="${X(s.q1)}" y1="${y}" y2="${y}" stroke="${col}"/><line x1="${X(s.q3)}" x2="${X(s.hi)}" y1="${y}" y2="${y}" stroke="${col}"/>`;
     h += `<line x1="${X(s.lo)}" x2="${X(s.lo)}" y1="${y - 6}" y2="${y + 6}" stroke="${col}"/><line x1="${X(s.hi)}" x2="${X(s.hi)}" y1="${y - 6}" y2="${y + 6}" stroke="${col}"/>`;
-    h += `<rect x="${X(s.q1)}" y="${y - bh / 2}" width="${Math.max(1, X(s.q3) - X(s.q1))}" height="${bh}" rx="3" fill="${col}" fill-opacity="${i === 0 ? .32 : .18}" stroke="${col}"/>`;
+    h += `<rect x="${X(s.q1)}" y="${y - bh / 2}" width="${Math.max(1, X(s.q3) - X(s.q1))}" height="${bh}" rx="3" fill="${col}" fill-opacity="${theme() === 'lilien' ? (i % 2 ? 0 : .32) : i === 0 ? .32 : .18}" stroke="${col}"/>`;
     h += `<line x1="${X(s.md)}" x2="${X(s.md)}" y1="${y - bh / 2}" y2="${y + bh / 2}" stroke="var(--ink)" stroke-width="2.5"><title>median ${opt.fmt(s.md)}</title></line>`;
     s.out.forEach(v => { h += `<circle cx="${X(v)}" cy="${y}" r="3" fill="none" stroke="var(--mute)"><title>${opt.fmt(v)}</title></circle>`; });
     if (i === 0) h += `<line x1="0" x2="${W}" y1="${y + rowH / 2}" y2="${y + rowH / 2}" stroke="var(--line)"/>`;
