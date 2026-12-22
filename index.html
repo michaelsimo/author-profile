@@ -223,6 +223,17 @@ th[aria-sort=ascending] .sb svg{transform:rotate(180deg)}
 td.dt{white-space:nowrap;font-variant-numeric:tabular-nums}
 .tb-top th:nth-child(1){width:39%}.tb-top th:nth-child(2){width:31%}
 .tb-new th:nth-child(1){width:36%}.tb-new th:nth-child(2){width:31%}
+/* Phones: authors on full width, then date and numbers on one line */
+@media(max-width:600px){
+.tb-new tr,.tb-top tr{display:flex;flex-wrap:wrap;gap:0 8px;padding-block:12px}
+.tb-new td,.tb-top td{display:block;padding:2px 0;font-size:13px;letter-spacing:normal;color:var(--mute)}
+.tb-new td:first-child,.tb-top td:first-child,.stack td.au,.stack td.doi,.stack td[colspan]{flex:0 0 100%}
+.tb-new td::before,.tb-top td::before{float:none;width:auto;margin:0}
+.stack td.au::before,.stack td.dt::before,.stack td.doi::before,.stack td[colspan]::before{display:none}
+.stack td.n{white-space:nowrap;color:var(--ink)}.stack td.n::before{margin-inline-end:4px}
+.stack td.dt{color:var(--ink)}
+.stack td.dt,.stack td.n{font-size:12px;font-variant-numeric:normal}
+}
 </style>
 <style>
 .more{display:flex;justify-content:center;margin-top:14px}
