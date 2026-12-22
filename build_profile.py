@@ -67,7 +67,6 @@ API = "https://api.openalex.org"
 PUB_TYPES = "article|review|book-chapter|book|letter|editorial"
 YEARS_SHOWN = 15
 TOP_TYPES = ("article", "review")  # OpenAlex types in the list of most cited papers
-TOP_YEARS = 10  # that list covers this many years, ending 24 months ago
 SEL = "id,doi,title,display_name,publication_year,publication_date,type,fwci,cited_by_count,primary_location"
 
 
@@ -215,10 +214,11 @@ def main():
 
     # 4. Most cited papers: articles and reviews among the 10% most cited of
     #    their subfield, year and type. All of them are listed; the page orders
-    #    them by date, citations per year, citations or FWCI.
-    top_since = f"{int(cutoff[:4]) - TOP_YEARS}{cutoff[4:]}"
-    eligible = all_works(f"{wf},type:{'|'.join(TOP_TYPES)},from_publication_date:{top_since},to_publication_date:{cutoff}",
+    #    them by date, citations per year, citations or FWCI. Covers everything
+    #    from the first article or review up to the cutoff.
+    eligible = all_works(f"{wf},type:{'|'.join(TOP_TYPES)},to_publication_date:{cutoff}",
                          SEL + ",authorships,citation_normalized_percentile", k)
+    top_since = min((w["publication_date"] for w in eligible), default=cutoff)
     top10pct = [w for w in eligible if (w.get("citation_normalized_percentile") or {}).get("is_in_top_10_percent")]
     top10pct.sort(key=lambda w: w["publication_date"], reverse=True)
     for w in top10pct:

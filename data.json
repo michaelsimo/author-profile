@@ -3352,9 +3352,487 @@
       ],
       "role": "co",
       "per_year": 7.82
+    },
+    {
+      "title": "Nurses’ Shift Length and Overtime Working in 12 European Countries: The Association With Perceived Quality of Care and Patient Safety",
+      "year": 2014,
+      "date": "2014-09-16",
+      "venue": "Medical Care",
+      "type": "article",
+      "fwci": 24.488,
+      "cited_by": 479,
+      "doi": "10.1097/mlr.0000000000000233",
+      "id": "https://openalex.org/W2092758688",
+      "authors": [
+        {
+          "name": "Peter Griffiths",
+          "me": false
+        },
+        {
+          "name": "Chiara Dall’Ora",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Jane Ball",
+          "me": false
+        },
+        {
+          "name": "Rikard Lindqvist",
+          "me": false
+        },
+        {
+          "name": "Anne Marie Rafferty",
+          "me": false
+        },
+        {
+          "name": "Lisette Schoonhoven",
+          "me": false
+        },
+        {
+          "name": "Carol Tishelman",
+          "me": false
+        },
+        {
+          "name": "Linda H. Aiken",
+          "me": false
+        }
+      ],
+      "role": "co",
+      "per_year": 39.05
+    },
+    {
+      "title": "Reliability and Validity of the NDNQI® Injury Falls Measure",
+      "year": 2014,
+      "date": "2014-07-13",
+      "venue": "Western Journal of Nursing Research",
+      "type": "article",
+      "fwci": 3.9643,
+      "cited_by": 59,
+      "doi": "10.1177/0193945914542851",
+      "id": "https://openalex.org/W2120266824",
+      "authors": [
+        {
+          "name": "Lili Garrard",
+          "me": false
+        },
+        {
+          "name": "Diane K. Boyle",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Nancy E. Dunton",
+          "me": false
+        },
+        {
+          "name": "Byron J. Gajewski",
+          "me": false
+        }
+      ],
+      "role": "co",
+      "per_year": 4.74
+    },
+    {
+      "title": "Is a larger specialist nurse workforce in cancer care associated with better patient experience? Cross-sectional study",
+      "year": 2013,
+      "date": "2013-04-01",
+      "venue": "Journal of Health Services Research & Policy",
+      "type": "article",
+      "fwci": 6.9023,
+      "cited_by": 52,
+      "doi": "10.1177/1355819612473451",
+      "id": "https://openalex.org/W2064519295",
+      "authors": [
+        {
+          "name": "Peter Griffiths",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Alison Mead Richardson",
+          "me": false
+        },
+        {
+          "name": "Jessica L. Corner",
+          "me": false
+        }
+      ],
+      "role": "co",
+      "per_year": 3.79
+    },
+    {
+      "title": "Falls Among Adult Patients Hospitalized in the United States: Prevalence and Trends",
+      "year": 2012,
+      "date": "2012-11-09",
+      "venue": "Journal of Patient Safety",
+      "type": "article",
+      "fwci": 11.631,
+      "cited_by": 334,
+      "doi": "10.1097/pts.0b013e3182699b64",
+      "id": "https://openalex.org/W2019750641",
+      "authors": [
+        {
+          "name": "Erin D. Bouldin",
+          "me": false
+        },
+        {
+          "name": "Elena M. Andresen",
+          "me": false
+        },
+        {
+          "name": "Nancy E. Dunton",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Teresa M. Waters",
+          "me": false
+        },
+        {
+          "name": "Minzhao Liu",
+          "me": false
+        },
+        {
+          "name": "Michael J. Daniels",
+          "me": false
+        },
+        {
+          "name": "Lorraine C. Mion",
+          "me": false
+        },
+        {
+          "name": "Ronald I. Shorr",
+          "me": false
+        }
+      ],
+      "role": "co",
+      "per_year": 23.66
+    },
+    {
+      "title": "Routine development of objectively derived search strategies",
+      "year": 2012,
+      "date": "2012-02-29",
+      "venue": "Systematic Reviews",
+      "type": "article",
+      "fwci": 2.6797,
+      "cited_by": 117,
+      "doi": "10.1186/2046-4053-1-19",
+      "id": "https://openalex.org/W2149557260",
+      "authors": [
+        {
+          "name": "Elke Hausner",
+          "me": false
+        },
+        {
+          "name": "Siw Waffenschmidt",
+          "me": false
+        },
+        {
+          "name": "Thomas E. Kaiser",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "role": "fl",
+      "per_year": 7.9
+    },
+    {
+      "title": "Midnight census revisited: Reliability of patient day measurements in US hospital units",
+      "year": 2010,
+      "date": "2010-08-03",
+      "venue": "International Journal of Nursing Studies",
+      "type": "article",
+      "fwci": 4.3281,
+      "cited_by": 35,
+      "doi": "10.1016/j.ijnurstu.2010.07.002",
+      "id": "https://openalex.org/W2030713016",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Eugene Yankovskyy",
+          "me": false
+        },
+        {
+          "name": "Susan Klaus",
+          "me": false
+        },
+        {
+          "name": "Byron J. Gajewski",
+          "me": false
+        },
+        {
+          "name": "Nancy E. Dunton",
+          "me": false
+        }
+      ],
+      "role": "fl",
+      "per_year": 2.14
+    },
+    {
+      "title": "Leaving the organization or the profession – a multilevel analysis of nurses’ intentions",
+      "year": 2010,
+      "date": "2010-02-09",
+      "venue": "Journal of Advanced Nursing",
+      "type": "article",
+      "fwci": 21.6405,
+      "cited_by": 226,
+      "doi": "10.1111/j.1365-2648.2009.05204.x",
+      "id": "https://openalex.org/W2156769591",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Bernd Hans Müller",
+          "me": false
+        },
+        {
+          "name": "Hans Martin Hasselhorn",
+          "me": false
+        }
+      ],
+      "role": "fl",
+      "per_year": 13.4
+    },
+    {
+      "title": "Back or neck-pain-related disability of nursing staff in hospitals, nursing homes and home care in seven countries—results from the European NEXT-Study",
+      "year": 2007,
+      "date": "2007-01-11",
+      "venue": "International Journal of Nursing Studies",
+      "type": "article",
+      "fwci": 7.9489,
+      "cited_by": 201,
+      "doi": "10.1016/j.ijnurstu.2006.11.003",
+      "id": "https://openalex.org/W2116432746",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Peter Tackenberg",
+          "me": false
+        },
+        {
+          "name": "Albert Nienhaus",
+          "me": false
+        },
+        {
+          "name": "Madeleine R. Estryn-Behar",
+          "me": false
+        },
+        {
+          "name": "Paul Maurice Conway",
+          "me": false
+        },
+        {
+          "name": "Hans Martin Hasselhorn",
+          "me": false
+        }
+      ],
+      "role": "fl",
+      "per_year": 10.08
+    },
+    {
+      "title": "Nurses' health, age and the wish to leave the profession--findings from the European NEXT-Study.",
+      "year": 2006,
+      "date": "2006-03-01",
+      "venue": "PubMed",
+      "type": "article",
+      "fwci": 4.8893,
+      "cited_by": 40,
+      "doi": "",
+      "id": "https://openalex.org/W109200012",
+      "authors": [
+        {
+          "name": "Hans Martin Hasselhorn",
+          "me": false
+        },
+        {
+          "name": "Peter Tackenberg",
+          "me": false
+        },
+        {
+          "name": "Angelika Kuemmerling",
+          "me": false
+        },
+        {
+          "name": "J Wittenberg",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Paul Maurice Conway",
+          "me": false
+        },
+        {
+          "name": "Pier Alberto Bertazzi",
+          "me": false
+        },
+        {
+          "name": "Beate Beermann",
+          "me": false
+        },
+        {
+          "name": "Andreas Büscher",
+          "me": false
+        },
+        {
+          "name": "Donatella Camerino",
+          "me": false
+        },
+        {
+          "name": "J.F. Caillard",
+          "me": false
+        },
+        {
+          "name": "William D’Hoore",
+          "me": false
+        },
+        {
+          "name": "Madeleine R. Estryn-Behar",
+          "me": false
+        },
+        {
+          "name": "Marina Fontenla",
+          "me": false
+        },
+        {
+          "name": "Dinah J. Gould",
+          "me": false
+        },
+        {
+          "name": "Beate van der Heijden",
+          "me": false
+        },
+        {
+          "name": "Malin Josephson",
+          "me": false
+        },
+        {
+          "name": "Philippe Kiss",
+          "me": false
+        },
+        {
+          "name": "M Kovárová",
+          "me": false
+        },
+        {
+          "name": "Karl Kuhn",
+          "me": false
+        },
+        {
+          "name": "Marjukka Laine",
+          "me": false
+        },
+        {
+          "name": "Olivier Le Nézet",
+          "me": false
+        },
+        {
+          "name": "Per Christian Lindberg",
+          "me": false
+        },
+        {
+          "name": "Halszka Ogińska",
+          "me": false
+        },
+        {
+          "name": "Janusz Pokorski",
+          "me": false
+        },
+        {
+          "name": "Joanna Pokorska",
+          "me": false
+        },
+        {
+          "name": "P. Radkiewicz",
+          "me": false
+        },
+        {
+          "name": "M Rimarcik",
+          "me": false
+        },
+        {
+          "name": "Esther van der Schoot",
+          "me": false
+        },
+        {
+          "name": "Stephanie Stelzig",
+          "me": false
+        },
+        {
+          "name": "Sabine Stordeur",
+          "me": false
+        },
+        {
+          "name": "G Wickstroem",
+          "me": false
+        },
+        {
+          "name": "Maria Widerszal‐Bazyl",
+          "me": false
+        },
+        {
+          "name": "Bernd Hans Mueller",
+          "me": false
+        }
+      ],
+      "role": "co",
+      "per_year": 1.92
+    },
+    {
+      "title": "Work-Home Conflict in the European Nursing Profession",
+      "year": 2004,
+      "date": "2004-10-01",
+      "venue": "International Journal of Occupational and Environmental Health",
+      "type": "article",
+      "fwci": 8.5865,
+      "cited_by": 215,
+      "doi": "10.1179/oeh.2004.10.4.384",
+      "id": "https://openalex.org/W2043179314",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Angelika Kümmerling",
+          "me": false
+        },
+        {
+          "name": "Hans Martin Hasselhorn",
+          "me": false
+        }
+      ],
+      "role": "fl",
+      "per_year": 9.67
     }
   ],
-  "top_since": "2014-12-22",
+  "top_since": "2004-10-01",
   "dist_cutoff": "2024-12-22",
   "dist": [
     {
