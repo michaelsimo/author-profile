@@ -217,6 +217,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 th[aria-sort=ascending] .sb svg{transform:rotate(180deg)}
 .au{font-size:13px;line-height:1.45;color:var(--mute)}.au b{color:var(--ink);font-weight:600}
 td.dt{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tb-top th:nth-child(1){width:44%}.tb-top th:nth-child(2){width:36%}
 .tb-new th:nth-child(1){width:38%}.tb-new th:nth-child(2){width:34%}
 </style>
 <style>
@@ -233,12 +234,12 @@ th.n .sb{justify-content:flex-end}
 <option value="fl">First or last author</option>
 <option value="co">Co-author</option>
 </select></label><span class="m" style="font-size:13px" id="note-top"></span></div></div>
-<table class="stack" data-t="top"><thead><tr>
+<table class="stack tb-top" data-t="top"><thead><tr>
 <th data-k="title"><button type="button" class="sb">Publication</button></th>
+<th data-k="author"><button type="button" class="sb">Authors</button></th>
 <th class="n" data-k="year"><button type="button" class="sb">Year</button></th>
 <th class="n" data-k="fwci"><button type="button" class="sb">FWCI</button></th>
-<th class="n" data-k="cited"><button type="button" class="sb">Cited</button></th>
-<th>DOI</th></tr></thead><tbody id="t-fwci"></tbody></table>
+<th class="n" data-k="cited"><button type="button" class="sb">Cited</button></th></tr></thead><tbody id="t-fwci"></tbody></table>
 <p class="m" style="font-size:12px;margin:10px 0 0">FWCI 1.0 = world average for works of the same subfield, year and type.</p>
 </section>
 
@@ -478,7 +479,7 @@ function topTable() {
   const st = S.top, role = $('role').value;
   const pool = D.top_fwci.filter(w => role === 'all' || w.role === role)
     .sort((a, b) => (b.fwci ?? -1) - (a.fwci ?? -1)).slice(0, 10);
-  $('t-fwci').innerHTML = sorted(pool, st).map(w => `<tr>${pubCell(w)}<td class="n">${esc(w.year)}</td><td class="n">${fw(w.fwci)}</td><td class="n">${fmt(w.cited_by)}</td>${doiCell(w)}</tr>`).join('');
+  $('t-fwci').innerHTML = sorted(pool, st).map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="n">${esc(w.year)}</td><td class="n">${fw(w.fwci)}</td><td class="n">${fmt(w.cited_by)}</td></tr>`).join('');
   $('note-top').textContent = note(st);
   marks('top');
 }

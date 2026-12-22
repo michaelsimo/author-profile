@@ -205,7 +205,7 @@ def main():
         "latest_since": since,
         "latest": [work_row(w, me_ids) for w in latest],
         "open_science": [work_row(w, me_ids) for w in open_sci],
-        "top_fwci": [dict(work_row(w), role=w["_role"]) for w in best],
+        "top_fwci": [dict(work_row(w, me_ids), role=w["_role"]) for w in best],
         "dist_cutoff": cutoff,
         "dist": dist,
     }
