@@ -96,6 +96,7 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
 <th data-k="title"><button type="button" class="sb">Publication</button></th>
 <th data-k="author"><button type="button" class="sb">Authors</button></th>
 <th data-k="date"><button type="button" class="sb">Date</button></th>
+<th class="n" data-k="cited"><button type="button" class="sb">Cited</button></th>
 <th>DOI</th></tr></thead><tbody id="t-new"></tbody></table>
 <div class="more" id="more-new" hidden><button type="button" id="b-more" aria-expanded="false"></button></div>
 </section>
@@ -221,7 +222,7 @@ th[aria-sort=ascending] .sb svg{transform:rotate(180deg)}
 .au{font-size:13px;line-height:1.45;color:var(--mute)}.au b{color:var(--ink);font-weight:600}
 td.dt{white-space:nowrap;font-variant-numeric:tabular-nums}
 .tb-top th:nth-child(1){width:44%}.tb-top th:nth-child(2){width:36%}
-.tb-new th:nth-child(1){width:38%}.tb-new th:nth-child(2){width:34%}
+.tb-new th:nth-child(1){width:36%}.tb-new th:nth-child(2){width:31%}
 </style>
 <style>
 .more{display:flex;justify-content:center;margin-top:14px}
@@ -463,7 +464,7 @@ const doiCell = w => { const { doi, href } = link(w); return `<td class="doi">${
 const LIMIT = 3;
 function latest() {
   const st = S.new, all = sorted(D.latest, st), list = st.all ? all : all.slice(0, LIMIT);
-  $('t-new').innerHTML = list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td>${doiCell(w)}</tr>`).join('');
+  $('t-new').innerHTML = list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td><td class="n">${fmt(w.cited_by)}</td>${doiCell(w)}</tr>`).join('');
   const n = D.latest.length;
   $('new-title').textContent = `Latest Publications (${n} in the last 12 months)`;
   $('note-new').textContent = (n > LIMIT && !st.all ? `showing ${LIMIT} of ${n} · ` : '') + note(st);
