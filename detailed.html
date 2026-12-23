@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Simon – Detailed analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<!-- "use:NAME" is replaced by build_profile.py with the part of index.html marked "shared:NAME" -->
+<!--use:base-->
+<!--use:header-->
+<!--use:controls-->
+<!--use:tables-->
+<style>
+.filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 14px;margin:16px 0 14px}
+.filters.few{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}
+.f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:500;color:var(--mute)}
+.f select,.f input{width:100%;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:500 13px Inter,sans-serif;text-overflow:ellipsis}
+.f select{cursor:pointer}
+.f select.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.f select:focus-visible,.f input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.f .two{display:flex;align-items:center;gap:6px}.f .two select{flex:1;padding:0 6px}
+.sum{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;min-height:40px;padding:4px 0 8px;font-size:14px}
+.txt{min-height:36px;padding:0 4px;border:0;background:none;color:var(--acc);font:500 13px Inter,sans-serif;cursor:pointer}
+.txt:hover{text-decoration:underline}
+.txt[hidden]{display:none}
+#filters .wide{grid-column:span 2}
+@media(max-width:1000px){.filters,.filters.few{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .f.wide,#filters .wide{grid-column:1/-1}}
+@media(max-width:600px){.filters{grid-auto-flow:dense}.filters .f.full{grid-column:1/-1}.f select,.f input{font-size:16px}}
+
+/* Line chart: six fixed series colours, checked for colour-blind readers in light and dark; grey lines give the context */
+:root{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--ctx:light-dark(#CFD3D8,#3D434C)}
+.lc-tools{display:flex;flex-wrap:wrap;gap:10px 16px;margin:4px 0 12px}
+#plot{position:relative}
+#plot svg{display:block;width:100%;touch-action:pan-y}
+#plot text{font:12px Inter,sans-serif;fill:var(--mute);font-variant-numeric:tabular-nums}
+#plot text.lb{fill:var(--ink);font-weight:500;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+#tt{position:absolute;z-index:5;pointer-events:none;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);box-shadow:0 6px 20px rgba(0,0,0,.16);font-size:13px;white-space:nowrap}
+#tt[hidden]{display:none}
+#tt b{display:block;margin-bottom:3px;font-weight:600}
+#tt div{display:flex;align-items:center;gap:7px}
+#tt strong{min-width:26px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.key{display:inline-block;flex:none;width:16px;height:3px;border-radius:2px;background:var(--ctx)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13px}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg[hidden]{display:none}
+.plist{margin:0;padding:0;list-style:none}
+.plist label,.plist-h{display:grid;grid-template-columns:20px 16px minmax(0,1fr) 60px 60px;gap:10px;align-items:center;padding:9px 6px;font-size:14px}
+.plist label{border-top:1px solid var(--line);cursor:pointer}
+.plist label:hover{background:var(--soft)}
+.plist small{display:block;color:var(--mute);font-size:13px}
+.plist .n,.plist-h span{text-align:right;font-variant-numeric:tabular-nums}
+.plist-h{margin-top:16px;padding-block:0 6px;font-size:12px;color:var(--mute)}
+.plist input{width:16px;height:16px;margin:0;accent-color:var(--acc)}
+.nums{margin-top:16px;font-size:13px}
+.nums summary{cursor:pointer;color:var(--acc)}
+.nums div{overflow-x:auto}
+.nums table{width:auto;margin-top:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.nums td,.nums th{padding:4px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+.nums th:first-child{text-align:left}
+@media(max-width:600px){.plist label,.plist-h{grid-template-columns:18px 14px minmax(0,1fr) 34px 30px;gap:7px;padding-inline:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hd">
+<div>
+<div class="eyebrow"><a href="./">← Author profile</a></div>
+<h1>Detailed analysis</h1>
+<div class="m" style="font-size:15px"><span id="name"></span>, Institute of Nursing Science, Department Public Health, <span id="inst"></span></div>
+</div>
+<div class="hd-r">
+<!--use:picker-->
+</div>
+</header>
+<!--use:pickerjs-->
+
+<section class="card">
+<h2><span class="sec" aria-hidden="true">A</span><span id="all-title">All publications</span></h2>
+<div class="filters" id="filters">
+<label class="f wide">Search<input type="search" id="f-q" placeholder="Title, author or journal"></label>
+<label class="f">Type<select id="f-type"></select></label>
+<label class="f">Author position<select id="f-position"></select></label>
+<label class="f">Affiliation<select id="f-aff"></select></label>
+<label class="f full">Journal or source<select id="f-venue"></select></label>
+<label class="f">Research theme<select id="f-theme"></select></label>
+<div class="f full" role="group" aria-label="Year of publication">Year of publication<span class="two"><select id="f-from" aria-label="From year"></select>–<select id="f-to" aria-label="To year"></select></span></div>
+<label class="f">Access<select id="f-access"></select></label>
+<label class="f">Citation impact<select id="f-impact"></select></label>
+</div>
+<div class="sum"><span id="sum" role="status"></span><button type="button" class="txt" id="reset" hidden>Reset filters</button></div>
+<div class="tb-head"><span class="sel"><label class="sel"><span class="m">Rank by</span> <select id="rank">
+<option value="date" selected>Date</option>
+<option value="rate">Citations per year</option>
+<option value="cited">Total citations</option>
+<option value="fwci">FWCI</option>
+</select></label><button type="button" class="inf" data-i="rank" aria-label="How do the rankings differ?" aria-expanded="false">i</button></span><span class="m" style="font-size:13px" id="note-all"></span></div>
+<table class="stack tb-top" data-t="all"><thead><tr>
+<th data-k="title"><button type="button" class="sb">Publication</button></th>
+<th data-k="author"><button type="button" class="sb">Authors</button></th>
+<th data-k="date"><button type="button" class="sb">Date</button></th>
+<th class="n" data-k="rate"><button type="button" class="sb">Per year</button></th>
+<th class="n" data-k="cited"><button type="button" class="sb">Cited</button></th>
+<th class="n" data-k="fwci"><button type="button" class="sb">FWCI</button></th></tr></thead><tbody id="t-all"></tbody></table>
+<div class="more" id="more-all" hidden><button type="button" id="b-all" aria-expanded="false"></button></div>
+<p class="m" style="font-size:12px;margin:10px 0 0">Per year = citations divided by the years since publication. FWCI 1.0 = world average for works of the same subfield, year and type.</p>
+</section>
+
+<section class="card">
+<h2><span class="sec" aria-hidden="true">B</span>Citations over time</h2>
+<p class="m" style="font-size:13px;margin:4px 0 0">Tick up to six publications in the list below the chart to compare them. Grey lines: the other most cited publications that match the filters, up to 40.</p>
+<div class="filters few">
+<label class="f wide">Search<input type="search" id="c-q" placeholder="Title, author or journal"></label>
+<label class="f full">Author position<select id="c-position"></select></label>
+<div class="f full" role="group" aria-label="Year of publication">Year of publication<span class="two"><select id="c-from" aria-label="From year"></select>–<select id="c-to" aria-label="To year"></select></span></div>
+</div>
+<div class="lc-tools">
+<div class="seg" id="lc-m" role="group" aria-label="Count"><button type="button" data-v="year" aria-pressed="true">Per year</button><button type="button" data-v="cum" aria-pressed="false">Total so far</button></div>
+<div class="seg" id="lc-x" role="group" aria-label="Time axis"><button type="button" data-v="cal" aria-pressed="true">Calendar year</button><button type="button" data-v="age" aria-pressed="false">Years since publication</button></div>
+</div>
+<div id="plot"><svg id="lc" role="img" aria-label="Line chart of citations per publication"></svg><div id="tt" hidden></div></div>
+<div class="lg" id="lc-legend" hidden></div>
+<p class="m" style="font-size:12px;margin:8px 0 0" id="lc-note"></p>
+<div class="sum" style="padding-bottom:0"><span class="m" id="lc-msg" role="status"></span><button type="button" class="txt" id="lc-reset" hidden>Reset filters</button></div>
+<div class="plist-h" aria-hidden="true"><i></i><i></i><i></i><span>Total</span><span id="lc-year"></span></div>
+<ul class="plist" id="lc-list"></ul>
+<div class="more" id="more-lc" hidden><button type="button" id="b-lc" aria-expanded="false"></button></div>
+<details class="nums"><summary>Show the numbers as a table</summary><div><table id="lc-tab"></table></div></details>
+</section>
+
+<section class="card">
+<h2><span class="sec" aria-hidden="true">C</span>About the data</h2>
+<ul class="m" style="font-size:14px;margin:12px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px" id="about"></ul>
+</section>
+
+<footer class="m" style="font-size:12px;text-align:center" id="foot"></footer>
+</div>
+
+<div id="tip" role="tooltip" hidden></div>
+<script id="profile-data" type="application/json">/*DATA*/</script>
+<script>
+{
+/*use:basics*/
+/*use:theme*/
+document.addEventListener('accent', badges);
+const D = JSON.parse($('profile-data').textContent);
+D.totals = null;  // the info icons of this page need no totals
+const INFO = {
+  rank: () => ['How the rankings differ', 'Date: newest first. Citations per year: all citations so far, divided by the years since publication. Total citations: favours older publications. FWCI: compares a publication with others of the same subfield, year and type; 1.0 is the world average. The ranking changes only the order, not which publications are listed.']
+};
+/*use:tip*/
+/*use:sorting*/
+
+// ---- Filters. Each field of a filter state has a test; an empty value lets everything pass
+const NONE = '(none)', MISSING = 'Not given in OpenAlex';
+const TEST = {
+  q: (w, v) => v.toLowerCase().split(/\s+/).every(p => w.text.includes(p)),
+  type: (w, v) => v === 'ar' ? w.type === 'article' || w.type === 'review' : w.type === v,
+  position: (w, v) => v === 'fl' ? w.position !== 'co' : w.position === v,
+  aff: (w, v) => v === NONE ? !w.affiliations.length : w.affiliations.includes(v),
+  venue: (w, v) => v === NONE ? !w.venue : w.venue === v,
+  theme: (w, v) => w.themes.includes(v),
+  from: (w, v) => w.year >= +v,
+  to: (w, v) => w.year <= +v,
+  access: (w, v) => w.open === (v === 'open'),
+  impact: (w, v) => v === 'top' ? w.top10 : (w.fwci ?? -1) > 1
+};
+const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+D.works.forEach(w => { w.text = (t => t + ' ' + plain(t))([w.title, w.venue, ...w.authors.map(a => a.name)].join(' ').toLowerCase()); });
+const passes = (w, f, skip) => Object.keys(f).every(k => k === skip || !f[k] || TEST[k](w, f[k]));
+
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, ' ');
+const tally = f => { const c = new Map(); D.works.forEach(w => f(w).forEach(v => c.set(v, (c.get(v) || 0) + 1))); return [...c].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(x => x[0]); };
+const same = l => l.map(v => [v, v]);
+const years = [...new Set(D.works.map(w => w.year))].sort((a, b) => b - a);
+const POSITIONS = [['', 'All positions'], ['fl', 'First or last author'], ['first', 'First author'], ['last', 'Last author'], ['co', 'Co-author']];
+const venues = journal => same(tally(w => w.venue && w.journal === journal ? [w.venue] : []));
+// field: options as [value, label], or [group label, options] with an array in second place
+const OPTIONS = {
+  type: [['', 'All types'], ['ar', 'Articles and reviews'], ...tally(w => [w.type]).map(t => [t, cap(t)])],
+  position: POSITIONS,
+  aff: [['', 'All affiliations'], ...same(tally(w => w.affiliations)), [NONE, MISSING]],
+  venue: [['', 'All journals and sources'], ['Journals', venues(true)], ['Repositories, books and other', venues(false)], [NONE, MISSING]],
+  theme: [['', 'All themes'], ...same(tally(w => w.themes))],
+  from: [['', 'First'], ...years.slice().reverse().map(y => [String(y), y])],
+  to: [['', 'Latest'], ...years.map(y => [String(y), y])],
+  access: [['', 'Open and closed'], ['open', 'Open access'], ['closed', 'Not open access']],
+  impact: [['', 'All publications'], ['top', 'Top 10% of their field'], ['above', 'Above world average (FWCI over 1)']]
+};
+const optionHtml = o => Array.isArray(o[1]) ? `<optgroup label="${esc(o[0])}">${o[1].map(optionHtml).join('')}</optgroup>` : `<option value="${esc(o[0])}">${esc(o[1])}</option>`;
+
+// Connects the inputs named prefix-field to a filter state and calls changed() after each change
+function filterSet(prefix, fields, base, resetBtn, changed) {
+  const f = {};
+  const el = k => $(`${prefix}-${k}`);
+  const update = () => {
+    for (const k of fields) if (k !== 'q' && k !== 'from' && k !== 'to') {
+      const rest = base.filter(w => passes(w, f, k));
+      for (const o of el(k).options) {  // how many publications each choice would leave
+        o.dataset.name ??= o.textContent;
+        if (!o.value) continue;
+        const n = rest.filter(w => TEST[k](w, o.value)).length;
+        o.textContent = `${o.dataset.name} (${n})`;
+        o.disabled = !n && o.value !== f[k];
+      }
+    }
+    for (const k of fields) if (k !== 'q') el(k).classList.toggle('on', !!f[k]);
+    resetBtn.hidden = !fields.some(k => f[k]);
+  };
+  for (const k of fields) {
+    f[k] = '';
+    if (k !== 'q') el(k).innerHTML = OPTIONS[k].map(optionHtml).join('');
+    el(k).value = '';
+    el(k).addEventListener(k === 'q' ? 'input' : 'change', () => {
+      f[k] = el(k).value.trim();
+      // a year range the wrong way round moves its other end along
+      if (f.from && f.to && +f.from > +f.to) { const o = k === 'from' ? 'to' : 'from'; f[o] = f[k]; el(o).value = f[k]; }
+      update(); changed();
+    });
+  }
+  resetBtn.addEventListener('click', () => { fields.forEach(k => { f[k] = ''; el(k).value = ''; }); update(); changed(); el(fields[0]).focus(); });
+  update();
+  return { list: () => base.filter(w => passes(w, f)), active: () => fields.some(k => f[k]), state: f };
+}
+const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
+
+// ---- A: all publications
+const S = { all: { k: 'date', dir: -1, all: false } }, FIRST = 10;
+const A = filterSet('f', ['q', 'type', 'position', 'aff', 'venue', 'theme', 'from', 'to', 'access', 'impact'], D.works, $('reset'), () => { S.all.all = false; table(); });
+function table() {
+  const st = S.all, all = sorted(A.list(), st), n = all.length, list = st.all ? all : all.slice(0, FIRST);
+  $('t-all').innerHTML = n ? list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td><td class="n">${w.per_year == null ? '–' : w.per_year.toFixed(1)}</td><td class="n">${fmt(w.cited_by)}</td><td class="n">${fw(w.fwci)}</td></tr>`).join('')
+    : '<tr><td colspan="6" class="m">No publication matches these filters.</td></tr>';
+  const cites = all.reduce((s, w) => s + (w.cited_by || 0), 0);
+  $('sum').innerHTML = `<b>${A.active() ? `${fmt(n)} of ${plural(D.works.length, 'publication', 'publications')}` : plural(n, 'publication', 'publications')}</b>, cited ${plural(cites, 'time', 'times')} in total`;
+  $('note-all').textContent = (n > FIRST && !st.all ? `showing ${FIRST} of ${fmt(n)} · ` : '') + note(st);
+  $('rank').value = NUM[st.k] ? st.k : '';  // empty while sorted by title or author
+  $('more-all').hidden = n <= FIRST;
+  $('b-all').textContent = st.all ? `Show only the first ${FIRST}` : `Show all ${fmt(n)} publications`;
+  $('b-all').setAttribute('aria-expanded', st.all);
+  marks('all');
+}
+document.querySelectorAll('table[data-t=all] .sb').forEach(b => b.addEventListener('click', () => {
+  const k = b.parentElement.dataset.k, st = S.all;
+  if (k === st.k) st.dir = -st.dir; else { st.k = k; st.dir = NUM[k] ? -1 : 1; }
+  table();
+}));
+$('rank').addEventListener('change', () => { S.all.k = $('rank').value; S.all.dir = -1; table(); });
+$('b-all').addEventListener('click', () => { S.all.all = !S.all.all; table(); });
+
+// ---- B: citations over time
+{
+  const NOW = +D.generated.slice(0, 4), FROM = D.counts_from, MAX = 6, START = 5, SHOWN = 10, CONTEXT = 40;
+  const cited = D.works.filter(w => w.cited_by > 0);  // most cited first
+  const by = new Map(cited.map(w => [w.id, w]));
+  const view = { m: 'year', x: 'cal', all: false };
+  let sel = new Map(), picked = false, geo = null;  // sel: work ID -> colour 1 to 6
+  const svgEl = (tag, attrs = {}, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+  const ctx = document.createElement('canvas').getContext('2d');
+  const textW = t => { ctx.font = '500 12px Inter, sans-serif'; return ctx.measureText(t).width + 4; };
+  const C = filterSet('c', ['q', 'position', 'from', 'to'], cited, $('lc-reset'), () => { view.all = false; choose(); list(); draw(); });
+
+  // Start with the most cited ones. Own picks stay as long as they match the filters
+  function choose() {
+    const match = C.list(), ids = new Set(match.map(w => w.id));
+    if (picked) sel.forEach((c, id) => { if (!ids.has(id)) sel.delete(id); });
+    if (!picked || !sel.size) { picked = false; sel = new Map(match.slice(0, START).map((w, i) => [w.id, i + 1])); }
+  }
+  function points(w) {
+    const age = view.x === 'age', out = [], counted = Object.keys(w.by_year).map(Number);
+    // Some works are cited before their official year: by calendar year the line
+    // then starts earlier; by age those citations count in the year of publication
+    let sum = w.before, early = age ? counted.filter(y => y < w.year).reduce((s, y) => s + w.by_year[y], 0) : 0;
+    for (let y = Math.max(FROM, age ? w.year : Math.min(w.year, ...counted)); y <= NOW; y++) {
+      const n = (w.by_year[y] || 0) + early;
+      early = 0;
+      sum += n;
+      out.push({ k: age ? y - w.year : y, v: view.m === 'year' ? n : sum });
+    }
+    return out;
+  }
+  const nice = max => { const raw = max / 5, e = 10 ** Math.floor(Math.log10(raw || 1)); return [1, 2, 2.5, 5, 10].map(f => f * e).find(s => s >= raw && s >= 1 && s % 1 === 0) || 1; };
+
+  function draw() {
+    const W = $('plot').clientWidth, svg = $('lc');
+    if (!W) return;
+    hide();
+    const small = W < 560, H = small ? 300 : 400, T = 14, B = 30, L = 40, gap = view.x === 'cal' ? 20 : 12;
+    const on = [...sel].map(([id, c]) => ({ w: by.get(id), c, d: points(by.get(id)) }));
+    const context = C.list().slice(0, CONTEXT).filter(w => !sel.has(w.id)).map(points);
+    const every = [...on.map(o => o.d), ...context].flat();
+    svg.replaceChildren();
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.style.height = H + 'px';
+    $('lc-tab').replaceChildren();
+    $('lc-legend').hidden = !small;
+    $('lc-legend').innerHTML = on.map(o => `<span><i class="key" style="background:var(--s${o.c})"></i>${esc(o.w.label)}</span>`).join('');
+    geo = null;
+    if (!every.length) { svg.append(svgEl('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle' }, 'No cited publication matches these filters.')); $('lc-note').textContent = ''; return; }
+    const R = small ? 18 : Math.max(40, ...on.map(o => textW(o.w.label))) + gap + 8;
+    const ks = every.map(p => p.k), x1 = Math.max(...ks), x0 = Math.min(...ks, x1 - 1);
+    const top = Math.max(4, ...every.map(p => p.v)), step = nice(top), y1 = Math.ceil(top / step) * step;
+    const X = k => L + (k - x0) / (x1 - x0) * (W - L - R), Y = v => H - B - v / y1 * (H - T - B);
+    for (let v = 0; v <= y1; v += step) svg.append(svgEl('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: 'var(--line)' }), svgEl('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end' }, fmt(v)));
+    const every_n = Math.ceil((x1 - x0) / ((W - L - R) / 48));
+    for (let k = x1; k >= x0; k -= every_n) svg.append(svgEl('text', { x: X(k), y: H - 9, 'text-anchor': 'middle' }, k));
+    const path = d => d.map((p, i) => (i ? 'L' : 'M') + X(p.k).toFixed(1) + ' ' + Y(p.v).toFixed(1)).join('');
+    for (const d of context) svg.append(svgEl('path', { d: path(d), fill: 'none', stroke: 'var(--ctx)', 'stroke-width': 1 }));
+    for (const o of on) {
+      const line = { fill: 'none', stroke: `var(--s${o.c})`, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, end = o.d[o.d.length - 1];
+      if (o.d.length > 2) svg.append(svgEl('path', { ...line, d: path(o.d.slice(0, -1)) }));
+      if (o.d.length > 1) svg.append(svgEl('path', { ...line, d: path(o.d.slice(-2)), 'stroke-dasharray': '2 5' }));  // the running year
+      o.ex = X(end.k); o.ey = Y(end.v);
+      svg.append(svgEl('circle', { cx: o.ex, cy: o.ey, r: 4, fill: `var(--s${o.c})`, stroke: 'var(--card)', 'stroke-width': 2 }));
+    }
+    // Names: on phones as a legend below, otherwise at the line ends, moved apart where they would overlap
+    const ends = small ? [] : on.slice().sort((a, b) => a.ey - b.ey);
+    ends.forEach((o, i) => { o.ly = o.ey; for (const p of ends.slice(0, i)) if (Math.abs(p.ex - o.ex) < 130 && o.ly < p.ly + 16) o.ly = p.ly + 16; });
+    for (let i = ends.length - 1, max = H - B; i >= 0; i--) if (ends[i].ly > max) { ends[i].ly = max; max -= 16; }
+    for (const o of ends) {
+      const lx = o.ex + gap;
+      if (view.x === 'cal' || Math.abs(o.ly - o.ey) > 3) svg.append(svgEl('path', { d: `M${o.ex + 6} ${o.ey}L${lx - 4} ${o.ly}`, stroke: `var(--s${o.c})`, 'stroke-width': 1, fill: 'none', opacity: .7 }));
+      svg.append(svgEl('text', { x: lx, y: o.ly + 4, class: 'lb' }, o.w.label));
+    }
+    svg.append(svgEl('line', { id: 'cross', y1: T, y2: H - B, stroke: 'var(--mute)', visibility: 'hidden' }));
+    geo = { X, x0, x1, on, W, H };
+    $('lc-note').textContent = (view.x === 'cal' ? `${NOW} is still running (dotted). ` : `0 is the year of publication. The dotted part ends in ${NOW}, which is still running. `)
+      + (view.m === 'year' ? `OpenAlex gives yearly counts from ${FROM} on.` : `Citations before ${FROM} are included in the starting value.`);
+    const span = [];
+    for (let k = x0; k <= x1; k++) span.push(k);
+    $('lc-tab').innerHTML = `<tr><th>${view.x === 'cal' ? 'Year' : 'Years since publication'}</th>${span.map(k => `<th>${k}</th>`).join('')}</tr>`
+      + on.map(o => `<tr><th>${esc(o.w.label)}</th>${span.map(k => `<td>${o.d.find(p => p.k === k)?.v ?? ''}</td>`).join('')}</tr>`).join('');
+  }
+
+  function list() {
+    const match = C.list(), n = match.length, shown = view.all ? match : match.slice(0, SHOWN);
+    const mark = id => sel.has(id) ? `var(--s${sel.get(id)})` : 'var(--ctx)';
+    $('lc-list').innerHTML = shown.map(w => `<li><label><input type="checkbox" value="${esc(w.id)}"${sel.has(w.id) ? ' checked' : ''}><span class="key" style="background:${mark(w.id)}"></span><span>${esc(w.title)}<small>${esc(w.label)}${w.venue ? ', ' + esc(w.venue) : ''}</small></span><span class="n">${fmt(w.cited_by)}</span><span class="n">${fmt(w.by_year[NOW] || 0)}</span></label></li>`).join('');
+    say();
+    $('more-lc').hidden = n <= SHOWN;
+    $('b-lc').textContent = view.all ? `Show only the first ${SHOWN}` : `Show all ${fmt(n)} publications`;
+    $('b-lc').setAttribute('aria-expanded', view.all);
+  }
+  const say = text => { $('lc-msg').textContent = text || `${plural(C.list().length, 'publication', 'publications')} with at least one citation, most cited first`; };
+  $('lc-list').addEventListener('change', e => {
+    const box = e.target, id = box.value;
+    say();
+    if (box.checked) {
+      const free = [1, 2, 3, 4, 5, 6].find(c => ![...sel.values()].includes(c));
+      if (!free) { box.checked = false; say(`${MAX} publications are shown already. Untick one first.`); return; }
+      sel.set(id, free);
+    } else sel.delete(id);
+    picked = true;
+    box.nextElementSibling.style.background = sel.has(id) ? `var(--s${sel.get(id)})` : 'var(--ctx)';
+    draw();
+  });
+  for (const k of ['m', 'x']) $('lc-' + k).addEventListener('click', e => {
+    const v = e.target.dataset.v;
+    if (!v) return;
+    view[k] = v;
+    for (const b of $('lc-' + k).children) b.setAttribute('aria-pressed', b.dataset.v === v);
+    draw();
+  });
+  $('b-lc').addEventListener('click', () => { view.all = !view.all; list(); });
+
+  function hide() { $('tt').hidden = true; const c = $('cross'); if (c) c.setAttribute('visibility', 'hidden'); }
+  function hover(e) {
+    if (!geo) return;
+    const g = geo, px = e.clientX - $('lc').getBoundingClientRect().left;
+    const k = Math.max(g.x0, Math.min(g.x1, Math.round(g.x0 + (px - g.X(g.x0)) / (g.X(g.x1) - g.X(g.x0)) * (g.x1 - g.x0))));
+    const rows = g.on.map(o => ({ o, p: o.d.find(p => p.k === k) })).filter(r => r.p).sort((a, b) => b.p.v - a.p.v);
+    if (!rows.length) return hide();
+    const c = $('cross'), t = $('tt');
+    c.setAttribute('x1', g.X(k)); c.setAttribute('x2', g.X(k)); c.setAttribute('visibility', 'visible');
+    const head = view.x === 'cal' ? k + (k === NOW ? ' so far' : '') : k === 0 ? 'Year of publication' : `${k} ${k === 1 ? 'year' : 'years'} after publication`;
+    t.innerHTML = `<b>${head}</b>` + rows.map(r => `<div><span class="key" style="background:var(--s${r.o.c})"></span><strong>${fmt(r.p.v)}</strong><span>${esc(r.o.w.label)}</span></div>`).join('');
+    t.hidden = false;
+    const w = t.offsetWidth, left = g.X(k) + 14;
+    t.style.left = Math.max(0, left + w > g.W ? g.X(k) - w - 14 : left) + 'px';
+    t.style.top = (g.W < 560 ? g.H : 14) + 'px';  // on phones below the chart, not under the finger
+  }
+  $('lc').addEventListener('pointermove', hover);
+  $('lc').addEventListener('pointerdown', hover);
+  $('lc').addEventListener('pointerleave', hide);
+  let width = 0;
+  new ResizeObserver(() => { const w = $('plot').clientWidth; if (w !== width) { width = w; draw(); } }).observe($('plot'));
+  if (document.fonts) document.fonts.ready.then(draw);
+  $('lc-year').textContent = NOW;
+  choose();
+  list();
+}
+
+$('name').textContent = D.name;
+$('inst').textContent = D.institution;
+document.title = D.name + ' – Detailed analysis';
+const first = esc(D.name.split(' ')[0]);
+$('about').innerHTML = [
+  `This page covers every work that OpenAlex, an open index of research, lists under the author record <a href="https://openalex.org/${esc(D.author_id)}">${esc(D.author_id)}</a>, including preprints, datasets and other items. The type of each work is the one OpenAlex assigns. It does not say which study design was used. The number of works can differ slightly from the one on the profile page, which OpenAlex counts separately in the author record.`,
+  `Affiliation: the institutions that OpenAlex recognised in ${first}’s address on the publication. A publication can have several. Where the address is missing or was not recognised, it is listed under “${MISSING}”.`,
+  `Author position: ${first}’s place in the author list. Co-author means any place between first and last. A sole author counts as first author. If the list ends with a study group or consortium, the last named person is treated as the last author.`,
+  'Top 10% of their field: among the 10% most cited works of the same subfield, year and type, as calculated by OpenAlex. This list also includes recent publications and all types, so it can differ from the most cited papers on the profile page.',
+  'Research themes are based on OpenAlex keywords, grouped by the same rules as on the profile page. A publication can have several themes, or none.',
+  'Open access means that OpenAlex found a free version, at the journal or in a repository.',
+  `Citations over time (B) covers publications with at least one citation. OpenAlex counts a citation in the year in which the citing work was published.`,
+  'Citation-based numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.'
+].map(x => `<li>${x}</li>`).join('');
+$('foot').textContent = `Data: OpenAlex (CC0) · retrieved ${D.generated}`;
+table();
+}
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an OpenAlex author profile (data.json + self-contained profile.html) from one OpenAlex author record.
+"""Build an OpenAlex author profile (two self-contained web pages) from one OpenAlex author record.
 
 Usage:
     export OPENALEX_API_KEY=your_key        # free key: https://openalex.org/settings/api
@@ -9,8 +9,13 @@ The settings below say which OpenAlex author record to use. Only works in that
 record are counted. Command-line flag --author overrides it.
 
 Writes, next to this script (or into --out):
-    data.json      the data the page reads
-    profile.html   index.html with the data embedded (one file, upload anywhere)
+    data.json               the data the profile page reads
+    profile.html            index.html with the data embedded; publish it as index.html
+    detailed-analysis.html  detailed.html with its data embedded: all publications
+                            with filters, and citations over time
+
+Colours, tables and other parts that both pages use live in index.html between
+"shared:NAME" and "end:NAME"; detailed.html takes them from there with "use:NAME".
 
 Needs only the Python standard library. The API key is used here only and is
 never written to the output.
@@ -127,16 +132,23 @@ def theme_of(keyword):
     return next((name for name, pattern in THEMES if re.search(pattern, keyword, re.I)), None)
 
 
-def author_role(w, me):
-    """'fl' if the author is first or last (a study group listed after them is ignored), else 'co'."""
+def author_position(w, me):
+    """'first', 'last' (a study group listed after them is ignored) or 'co'. A sole author is 'first'."""
     au = w.get("authorships") or []
     idx = [i for i, x in enumerate(au) if (x.get("author") or {}).get("id") == me]
     if not idx:
         return "co"
     i = idx[0]
-    if i == 0 or all(GROUP.search((x.get("author") or {}).get("display_name") or "") for x in au[i + 1:]):
-        return "fl"
+    if i == 0:
+        return "first"
+    if all(GROUP.search((x.get("author") or {}).get("display_name") or "") for x in au[i + 1:]):
+        return "last"
     return "co"
+
+
+def author_role(w, me):
+    """'fl' if the author is first or last, else 'co'."""
+    return "co" if author_position(w, me) == "co" else "fl"
 
 
 def per_year(w):
@@ -153,6 +165,79 @@ def all_works(flt, select, key):
         out += res["results"]
         cursor = res["meta"].get("next_cursor") if res["results"] else None
     return out
+
+
+def complete_authors(w, key):
+    """Lists stop at 100 authors; the single record has them all."""
+    if len(w["authorships"]) >= 100:
+        w["authorships"] = get(f"works/{short_id(w['id'])}", {"select": "authorships"}, key)["authorships"]
+
+
+PARTICLES = {"de", "van", "der", "von", "den", "dos", "da"}
+
+
+def short_labels(works):
+    """Work ID -> "Surname Year" of the first author; a, b, c ... where several works share a label."""
+    labels = {}
+    for w in works:
+        names = [(x.get("author") or {}).get("display_name") or "" for x in w["authorships"][:1]]
+        parts = (names[0] if names else "").split() or ["Unknown"]
+        i = len(parts) - 1
+        while i > 1 and parts[i - 1].lower() in PARTICLES:
+            i -= 1
+        labels[w["id"]] = f"{' '.join(parts[i:])} {w['publication_year']}"
+    total, seen = Counter(labels.values()), Counter()
+    for wid, label in labels.items():
+        if total[label] > 1:
+            n, suffix = seen[label], ""
+            seen[label] += 1
+            while n >= 0:
+                suffix = chr(97 + n % 26) + suffix
+                n = n // 26 - 1
+            labels[wid] = label + suffix
+    return labels
+
+
+def detailed_rows(works, me):
+    """One row per work for the detailed page: what the tables show plus what the filters need."""
+    rows = []
+    works = sorted(works, key=lambda w: w.get("cited_by_count") or 0, reverse=True)
+    labels = short_labels(works)
+    for w in works:
+        src = (w.get("primary_location") or {}).get("source") or {}
+        own = [x for x in w["authorships"] if (x.get("author") or {}).get("id") == me]
+        years = {c["year"]: c["cited_by_count"] for c in w.get("counts_by_year") or [] if c["cited_by_count"]}
+        cited = w.get("cited_by_count") or 0
+        rows.append(dict(
+            work_row(w, {me}),
+            label=labels[w["id"]],
+            position=author_position(w, me),
+            per_year=round(per_year(w), 2) if w.get("publication_date") else None,
+            affiliations=sorted({i["display_name"] for x in own for i in x.get("institutions") or []}),
+            journal=src.get("type") == "journal",
+            themes=sorted({t for t in (theme_of(kw["display_name"]) for kw in w.get("keywords") or []) if t}),
+            open=bool((w.get("open_access") or {}).get("is_oa")),
+            top10=bool((w.get("citation_normalized_percentile") or {}).get("is_in_top_10_percent")),
+            by_year=years,
+            before=max(0, cited - sum(years.values())),  # older than OpenAlex's yearly counts
+        ))
+    return rows
+
+
+def with_shared(page, source):
+    """Fill "use:NAME" in page with the part of source marked "shared:NAME" ... "end:NAME"."""
+    def part(m):
+        found = re.search(rf"(?:<!--|/\*)shared:{m[1]}(?:-->|\*/)(.*?)(?:<!--|/\*)end:{m[1]}(?:-->|\*/)", source, re.S)
+        if not found:
+            sys.exit(f"index.html has no shared part named {m[1]}")
+        return found[1]
+    return re.sub(r"(?:<!--|/\*)use:(\w+)(?:-->|\*/)", part, page)
+
+
+def write_page(path, html, data):
+    blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(html.replace("/*DATA*/", blob, 1))
 
 
 def main():
@@ -222,8 +307,7 @@ def main():
     top10pct = [w for w in eligible if (w.get("citation_normalized_percentile") or {}).get("is_in_top_10_percent")]
     top10pct.sort(key=lambda w: w["publication_date"], reverse=True)
     for w in top10pct:
-        if len(w["authorships"]) >= 100:  # lists stop at 100 authors; the single record has them all
-            w["authorships"] = get(f"works/{short_id(w['id'])}", {"select": "authorships"}, k)["authorships"]
+        complete_authors(w, k)
 
     # 5. Themes for the word cloud, from the same kinds of works as the two lists
     #    above (publications, preprints, Zenodo items) but over THEME_MONTHS months.
@@ -270,19 +354,26 @@ def main():
         "dist": dist,
     }
 
+    # 6. The detailed page: every work in the record
+    everything = all_works(wf, SEL + ",authorships,citation_normalized_percentile,open_access,keywords,counts_by_year", k)
+    for w in everything:
+        complete_authors(w, k)
+    works = detailed_rows(everything, rec["id"])
+    detailed = {**{x: data[x] for x in ("generated", "author_id", "orcid", "name", "institution")},
+                "counts_from": min((y for w in works for y in w["by_year"]), default=today.year), "works": works}
+
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "data.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
-    tpl = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
-    if os.path.exists(tpl):
-        html = open(tpl, encoding="utf-8").read()
-        blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-        with open(os.path.join(a.out, "profile.html"), "w", encoding="utf-8") as f:
-            f.write(html.replace("/*DATA*/", blob, 1))
-        print(f"Wrote data.json and profile.html to {a.out}")
-    else:
-        print(f"Wrote data.json to {a.out} (index.html not found, so no profile.html)")
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(here, "index.html"), encoding="utf-8") as f:
+        profile = f.read()
+    with open(os.path.join(here, "detailed.html"), encoding="utf-8") as f:
+        detail = with_shared(f.read(), profile)
+    write_page(os.path.join(a.out, "profile.html"), profile, data)
+    write_page(os.path.join(a.out, "detailed-analysis.html"), detail, detailed)
+    print(f"Wrote data.json, profile.html and detailed-analysis.html to {a.out}")
     t = data["totals"]
     print(f"{aid} · {t['works']} works · {t['citations']} citations · h={t['h_index']} · i10={t['i10_index']}")
 

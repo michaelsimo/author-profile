@@ -6,6 +6,7 @@
 <title>Michael Simon – Publications</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<!--shared:base-->
 <style>
 /* VOICE: calm analytics view of one researcher's output, newspaper-desk clarity
    IDEA: a research-office dashboard, figures first, references with DOIs below
@@ -59,15 +60,20 @@ h2{margin:0;font-size:16px;font-weight:600}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);white-space:normal}.stack td.n{text-align:start}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<!--end:base-->
 </head>
 <body>
 <div class="wrap">
 
+<!--shared:header-->
 <style>
 .hd{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
 .eyebrow{font-size:13px;font-weight:500;color:var(--mute)}
+.go{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:500;font-size:14px}
+.go:hover{border-color:var(--acc);text-decoration:none}
 h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,2.6vw,28px);line-height:1.15;font-weight:600;text-wrap:balance}
 </style>
+<!--end:header-->
 <header class="hd">
 <div>
 <div class="eyebrow">Author profile · OpenAlex</div>
@@ -77,6 +83,7 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
 </div>
 <div class="hd-r">
 <div class="m" style="font-size:13px">OpenAlex record <a id="rec" href="https://openalex.org/A5070201115">A5070201115</a></div>
+<a class="go" href="detailed-analysis.html">Detailed analysis →</a>
 </div>
 </header>
 
@@ -101,6 +108,7 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
 <div class="more" id="more-new" hidden><button type="button" id="b-more" aria-expanded="false"></button></div>
 </section>
 
+<!--shared:controls-->
 <style>
 .row{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
 .chart-card{flex:2 1 560px}
@@ -117,6 +125,7 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
 .yrs{display:flex;gap:6px;margin-top:6px}.yrs span{flex:1;text-align:center;font-size:11px;color:var(--mute)}
 @media(max-width:520px){.bar b{display:none}.yrs span:nth-child(even){visibility:hidden}}
 </style>
+<!--end:controls-->
 <div class="row">
 <section class="card chart-card">
 <div class="ch-top">
@@ -126,9 +135,10 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
 <button type="button" id="b-cit" aria-pressed="true">Citations</button>
 <button type="button" id="b-wor" aria-pressed="false">Works</button>
 </div>
-<div class="cpick"><button type="button" id="cp-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Colour"><i class="dot" id="cp-dot"></i><span id="cp-name">Ocean</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-<ul id="cp-list" role="listbox" aria-label="Colour" tabindex="-1" hidden><li role="option" id="cp-ocean" data-c="ocean" data-n="Ocean" aria-selected="false"><i class="dot" style="background:light-dark(#2A5CAA,#86ACEB)"></i>Ocean</li><li role="option" id="cp-lagoon" data-c="lagoon" data-n="Lagoon" aria-selected="false"><i class="dot" style="background:light-dark(#0F766E,#5EC9BE)"></i>Lagoon</li><li role="option" id="cp-midnight" data-c="midnight" data-n="Midnight" aria-selected="false"><i class="dot" style="background:light-dark(#1E3A5F,#8FB3DE)"></i>Midnight</li><li role="option" id="cp-espresso" data-c="espresso" data-n="Espresso" aria-selected="false"><i class="dot" style="background:light-dark(#6B4226,#D2A47E)"></i>Espresso</li><li role="option" id="cp-plum" data-c="plum" data-n="Plum" aria-selected="false"><i class="dot" style="background:light-dark(#7B2D8E,#D49BE3)"></i>Plum</li><li role="option" id="cp-unibas-mint" data-c="unibas-mint" data-n="UNIBAS mint" aria-selected="false"><i class="dot" style="background:#A5D7D2"></i>UNIBAS mint</li><li role="option" id="cp-unibas-red" data-c="unibas-red" data-n="UNIBAS red" aria-selected="false"><i class="dot" style="background:#D20537"></i>UNIBAS red</li><li role="option" id="cp-fcb" data-c="fcb" data-n="FCB" aria-selected="false"><i class="dot" style="background:linear-gradient(90deg,light-dark(#D0021B,#FF7A85) 0.0% 50.0%,light-dark(#00468C,#84B4F2) 50.0% 100.0%)"></i>FCB</li><li role="option" id="cp-lilien" data-c="lilien" data-n="Lilien" aria-selected="false"><i class="dot" style="background:linear-gradient(90deg,#004C99 0.0% 50.0%,#FFFFFF 50.0% 100.0%)"></i>Lilien</li><li role="option" id="cp-pride" data-c="pride" data-n="Pride" aria-selected="false"><i class="dot" style="background:linear-gradient(180deg,#FF6599 0.0% 12.5%,#FF0000 12.5% 25.0%,#FF8E00 25.0% 37.5%,#FFFF00 37.5% 50.0%,#008E00 50.0% 62.5%,#00C0C0 62.5% 75.0%,#400098 75.0% 87.5%,#8E008E 87.5% 100.0%)"></i>Pride</li></ul></div>
+<!--shared:picker--><div class="cpick"><button type="button" id="cp-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Colour"><i class="dot" id="cp-dot"></i><span id="cp-name">Ocean</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<ul id="cp-list" role="listbox" aria-label="Colour" tabindex="-1" hidden><li role="option" id="cp-ocean" data-c="ocean" data-n="Ocean" aria-selected="false"><i class="dot" style="background:light-dark(#2A5CAA,#86ACEB)"></i>Ocean</li><li role="option" id="cp-lagoon" data-c="lagoon" data-n="Lagoon" aria-selected="false"><i class="dot" style="background:light-dark(#0F766E,#5EC9BE)"></i>Lagoon</li><li role="option" id="cp-midnight" data-c="midnight" data-n="Midnight" aria-selected="false"><i class="dot" style="background:light-dark(#1E3A5F,#8FB3DE)"></i>Midnight</li><li role="option" id="cp-espresso" data-c="espresso" data-n="Espresso" aria-selected="false"><i class="dot" style="background:light-dark(#6B4226,#D2A47E)"></i>Espresso</li><li role="option" id="cp-plum" data-c="plum" data-n="Plum" aria-selected="false"><i class="dot" style="background:light-dark(#7B2D8E,#D49BE3)"></i>Plum</li><li role="option" id="cp-unibas-mint" data-c="unibas-mint" data-n="UNIBAS mint" aria-selected="false"><i class="dot" style="background:#A5D7D2"></i>UNIBAS mint</li><li role="option" id="cp-unibas-red" data-c="unibas-red" data-n="UNIBAS red" aria-selected="false"><i class="dot" style="background:#D20537"></i>UNIBAS red</li><li role="option" id="cp-fcb" data-c="fcb" data-n="FCB" aria-selected="false"><i class="dot" style="background:linear-gradient(90deg,light-dark(#D0021B,#FF7A85) 0.0% 50.0%,light-dark(#00468C,#84B4F2) 50.0% 100.0%)"></i>FCB</li><li role="option" id="cp-lilien" data-c="lilien" data-n="Lilien" aria-selected="false"><i class="dot" style="background:linear-gradient(90deg,#004C99 0.0% 50.0%,#FFFFFF 50.0% 100.0%)"></i>Lilien</li><li role="option" id="cp-pride" data-c="pride" data-n="Pride" aria-selected="false"><i class="dot" style="background:linear-gradient(180deg,#FF6599 0.0% 12.5%,#FF0000 12.5% 25.0%,#FF8E00 25.0% 37.5%,#FFFF00 37.5% 50.0%,#008E00 50.0% 62.5%,#00C0C0 62.5% 75.0%,#400098 75.0% 87.5%,#8E008E 87.5% 100.0%)"></i>Pride</li></ul></div><!--end:picker-->
 </div>
+<!--shared:pickerjs-->
 <script>
 {
   const KEY = 'profile-accent', root = document.documentElement;
@@ -164,6 +174,7 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
   set(saved);
 }
 </script>
+<!--end:pickerjs-->
 </div>
 <div class="m" id="chtitle" style="font-size:13px;font-weight:500;margin:-6px 0 10px">Citations per year</div>
 <div class="bars" id="bars" role="img" aria-label="Bar chart by year"></div>
@@ -198,6 +209,7 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
 </section>
 </div>
 
+<!--shared:tables-->
 <style>
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:8px}
@@ -241,7 +253,7 @@ td.dt{white-space:nowrap;font-variant-numeric:tabular-nums}
 .more button:hover{border-color:var(--acc);color:var(--acc)}
 th.n .sb{justify-content:flex-end}
 </style>
-
+<!--end:tables-->
 <section class="card">
 <div class="tb-head"><h2><span class="sec" aria-hidden="true">E</span><span id="top-title">Most cited papers (top 10% of their field)</span> <button type="button" class="inf" data-i="one" aria-label="How are the most cited papers chosen?" aria-expanded="false">i</button></h2>
 <div class="tb-tools"><label class="sel"><span class="m">Show</span> <select id="role">
@@ -263,7 +275,7 @@ th.n .sb{justify-content:flex-end}
 <th class="n" data-k="cited"><button type="button" class="sb">Cited</button></th>
 <th class="n" data-k="fwci"><button type="button" class="sb">FWCI</button></th></tr></thead><tbody id="t-top"></tbody></table>
 <div class="more" id="more-top" hidden><button type="button" id="b-top" aria-expanded="false"></button></div>
-<p class="m" style="font-size:12px;margin:10px 0 0">Per year = citations divided by the years since publication. FWCI 1.0 = world average for works of the same subfield, year and type.</p>
+<p class="m" style="font-size:12px;margin:10px 0 0">Per year = citations divided by the years since publication. FWCI 1.0 = world average for works of the same subfield, year and type. All publications, with more filters: <a href="detailed-analysis.html">Detailed analysis</a>.</p>
 </section>
 
 
@@ -301,12 +313,15 @@ th.n .sb{justify-content:flex-end}
 <script id="profile-data" type="application/json">/*DATA*/</script>
 <script>
 {
+/*shared:basics*/
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => (n == null ? '–' : Number(n).toLocaleString('en-US'));
 const fw = v => (v == null ? '–' : Number(v).toFixed(2));
 const $ = id => document.getElementById(id);
+/*end:basics*/
 let D = null, metric = 'citations';
 
+/*shared:theme*/
 // Colour of item i of n: one accent, two alternating colours, or the flag's stripes spread over all items
 const theme = () => document.documentElement.dataset.accent;
 const SIZE = { fcb: 2, lilien: 2, pride: 8 };
@@ -316,6 +331,7 @@ const fill = (i, n) => multi() ? `var(--m${slot(i, n)})` : 'var(--m0,var(--acc))
 const tone = (i, n) => multi() ? `var(--t${slot(i, n)})` : 'var(--acc)';
 function badges() { document.querySelectorAll('.sec').forEach((b, i, all) => { b.style.background = tone(i, all.length); b.classList.toggle('alt', i % 2 === 1); }); }
 badges();
+/*end:theme*/
 document.addEventListener('accent', () => { badges(); if (D) { chart(); cloud(); boxes(); } });
 
 // ---- Info icons: hover, focus or tap shows a short explanation
@@ -332,6 +348,7 @@ const INFO = {
 };
 const KPI_INFO = { 'Citations': 'cit', 'h-index': 'h', 'i10-index': 'i10' };
 const info = l => KPI_INFO[l] ? ` <button type="button" class="inf" data-i="${KPI_INFO[l]}" aria-label="What is ${l === 'Citations' ? 'a citation' : 'the ' + l}?" aria-expanded="false">i</button>` : '';
+/*shared:tip*/
 {
   const tip = $('tip');
   let cur = null, timer = 0, since = 0;
@@ -359,7 +376,7 @@ const info = l => KPI_INFO[l] ? ` <button type="button" class="inf" data-i="${KP
   document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
   addEventListener('resize', hide);
 }
-
+/*end:tip*/
 function chart() {
   const ys = D.by_year;
   const vals = ys.map(y => y[metric] || 0);
@@ -446,9 +463,9 @@ new ResizeObserver(() => { const w = $('cloud').clientWidth; if (w !== cloudW) {
 if (document.fonts) document.fonts.ready.then(cloud);
 
 // ---- Sortable tables (latest 12 months, most cited papers, open science)
+/*shared:sorting*/
 const ARROW = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 document.querySelectorAll('th[data-k] .sb').forEach(b => b.insertAdjacentHTML('beforeend', ' ' + ARROW));
-const S = { new: { k: 'date', dir: -1, all: false }, top: { k: 'date', dir: -1, all: false }, os: { k: 'date', dir: -1 } };
 const NUM = { date: 1, year: 1, fwci: 1, cited: 1, rate: 1 };
 const LAB = { title: 'title', author: 'first author', date: 'date', year: 'year', fwci: 'FWCI', cited: 'citations', rate: 'citations per year' };
 const surname = a => (a && a.name ? a.name.trim().split(/\s+/).pop() : '').toLowerCase();
@@ -484,6 +501,8 @@ function pubCell(w) {
   return `<td><a class="ti" href="${esc(href)}">${esc(w.title)}</a>${tag}<div class="ven">${esc(w.venue || '')}</div></td>`;
 }
 const doiCell = w => { const { doi, href } = link(w); return `<td class="doi">${doi ? `<a href="${esc(href)}">${esc(doi)}</a>` : '–'}</td>`; };
+/*end:sorting*/
+const S = { new: { k: 'date', dir: -1, all: false }, top: { k: 'date', dir: -1, all: false }, os: { k: 'date', dir: -1 } };
 const LIMIT = 3, TOP = 10;
 function latest() {
   const st = S.new, all = sorted(D.latest, st), list = st.all ? all : all.slice(0, LIMIT);

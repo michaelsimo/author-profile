@@ -1,11 +1,13 @@
 # Author profile
 
-A one-page author profile built from OpenAlex data for author record
+An author profile built from OpenAlex data for author record
 [A5070201115](https://openalex.org/A5070201115).
 
-- `index.html` is the page template, `build_profile.py` fills it with data.
-- `.github/workflows/update-profile.yml` rebuilds the page every
-  Monday and publishes it with GitHub Pages. Use **Actions → Update author
+- `index.html` (profile) and `detailed.html` (detailed analysis: all publications
+  with filters, citations over time) are the page templates; `build_profile.py`
+  fills them with data. Parts both pages use are kept in `index.html` only.
+- `.github/workflows/update-profile.yml` rebuilds both pages every
+  Monday and publishes them with GitHub Pages. Use **Actions → Update author
   profile → Run workflow** to refresh it by hand.
 - The OpenAlex API key is stored as the repository secret `OPENALEX_API_KEY`.
 
