@@ -83,9 +83,9 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
 </div>
 <div class="hd-r">
 <div class="m" style="font-size:13px">OpenAlex record <a id="rec" href="https://openalex.org/A5070201115">A5070201115</a></div>
-<a class="go" href="detailed-analysis.html">Detailed analysis →</a>
 </div>
 </header>
+<div style="text-align:center"><a class="go" href="detailed-analysis.html">Detailed analysis →</a></div>
 
 
 <style>
@@ -466,11 +466,11 @@ if (document.fonts) document.fonts.ready.then(cloud);
 /*shared:sorting*/
 const ARROW = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 document.querySelectorAll('th[data-k] .sb').forEach(b => b.insertAdjacentHTML('beforeend', ' ' + ARROW));
-const NUM = { date: 1, year: 1, fwci: 1, cited: 1, rate: 1 };
-const LAB = { title: 'title', author: 'first author', date: 'date', year: 'year', fwci: 'FWCI', cited: 'citations', rate: 'citations per year' };
+const NUM = { date: 1, year: 1, fwci: 1, cited: 1, rate: 1, now: 1 };
+const LAB = { title: 'title', author: 'first author', date: 'date', year: 'year', fwci: 'FWCI', cited: 'citations', rate: 'citations per year', now: 'citations this year' };
 const surname = a => (a && a.name ? a.name.trim().split(/\s+/).pop() : '').toLowerCase();
 const keyOf = (w, k) => k === 'title' ? (w.title || '').toLowerCase() : k === 'author' ? surname((w.authors || [])[0])
-  : k === 'date' ? (w.date || String(w.year)) : k === 'year' ? (w.year || 0) : k === 'fwci' ? (w.fwci ?? -1) : k === 'rate' ? (w.per_year ?? -1) : (w.cited_by ?? -1);
+  : k === 'date' ? (w.date || String(w.year)) : k === 'year' ? (w.year || 0) : k === 'fwci' ? (w.fwci ?? -1) : k === 'rate' ? (w.per_year ?? -1) : k === 'now' ? (w.now ?? 0) : (w.cited_by ?? -1);
 function sorted(list, st) {
   return list.slice().sort((a, b) => { const x = keyOf(a, st.k), y = keyOf(b, st.k); return (x < y ? -1 : x > y ? 1 : 0) * st.dir; });
 }

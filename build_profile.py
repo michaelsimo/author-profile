@@ -216,7 +216,6 @@ def detailed_rows(works, me):
             affiliations=sorted({i["display_name"] for x in own for i in x.get("institutions") or []}),
             journal=src.get("type") == "journal",
             themes=sorted({t for t in (theme_of(kw["display_name"]) for kw in w.get("keywords") or []) if t}),
-            open=bool((w.get("open_access") or {}).get("is_oa")),
             top10=bool((w.get("citation_normalized_percentile") or {}).get("is_in_top_10_percent")),
             by_year=years,
             before=max(0, cited - sum(years.values())),  # older than OpenAlex's yearly counts
@@ -355,7 +354,7 @@ def main():
     }
 
     # 6. The detailed page: every work in the record
-    everything = all_works(wf, SEL + ",authorships,citation_normalized_percentile,open_access,keywords,counts_by_year", k)
+    everything = all_works(wf, SEL + ",authorships,citation_normalized_percentile,keywords,counts_by_year", k)
     for w in everything:
         complete_authors(w, k)
     works = detailed_rows(everything, rec["id"])

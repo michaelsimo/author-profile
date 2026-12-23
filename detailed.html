@@ -12,21 +12,21 @@
 <!--use:controls-->
 <!--use:tables-->
 <style>
-.filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 14px;margin:16px 0 14px}
-.filters.few{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px;margin:16px 0 14px}
+.filters.few{grid-template-columns:repeat(3,minmax(0,1fr))}
 .f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:500;color:var(--mute)}
-.f select,.f input{width:100%;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:500 13px Inter,sans-serif;text-overflow:ellipsis}
+.f select{width:100%;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:500 13px Inter,sans-serif;text-overflow:ellipsis}
 .f select{cursor:pointer}
 .f select.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
-.f select:focus-visible,.f input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.f select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .f .two{display:flex;align-items:center;gap:6px}.f .two select{flex:1;padding:0 6px}
 .sum{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;min-height:40px;padding:4px 0 8px;font-size:14px}
 .txt{min-height:36px;padding:0 4px;border:0;background:none;color:var(--acc);font:500 13px Inter,sans-serif;cursor:pointer}
 .txt:hover{text-decoration:underline}
 .txt[hidden]{display:none}
-#filters .wide{grid-column:span 2}
-@media(max-width:1000px){.filters,.filters.few{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .f.wide,#filters .wide{grid-column:1/-1}}
-@media(max-width:600px){.filters{grid-auto-flow:dense}.filters .f.full{grid-column:1/-1}.f select,.f input{font-size:16px}}
+.f.wide{grid-column:span 2}
+@media(max-width:1000px){.filters,.filters.few{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.filters{grid-auto-flow:dense}.filters .f.full{grid-column:1/-1}.f select{font-size:16px}}
 
 /* Line chart: six fixed series colours, checked for colour-blind readers in light and dark; grey lines give the context */
 :root{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--ctx:light-dark(#CFD3D8,#3D434C)}
@@ -44,21 +44,22 @@
 .lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13px}
 .lg span{display:inline-flex;align-items:center;gap:6px}
 .lg[hidden]{display:none}
-.plist{margin:0;padding:0;list-style:none}
-.plist label,.plist-h{display:grid;grid-template-columns:20px 16px minmax(0,1fr) 60px 60px;gap:10px;align-items:center;padding:9px 6px;font-size:14px}
-.plist label{border-top:1px solid var(--line);cursor:pointer}
-.plist label:hover{background:var(--soft)}
-.plist small{display:block;color:var(--mute);font-size:13px}
-.plist .n,.plist-h span{text-align:right;font-variant-numeric:tabular-nums}
-.plist-h{margin-top:16px;padding-block:0 6px;font-size:12px;color:var(--mute)}
-.plist input{width:16px;height:16px;margin:0;accent-color:var(--acc)}
+.pick{display:grid;grid-template-columns:18px 16px minmax(0,1fr);gap:10px;align-items:start;cursor:pointer}
+.pick input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--acc)}
+.pick .key{margin-top:9px}
+.pick .ven{display:block}
 .nums{margin-top:16px;font-size:13px}
 .nums summary{cursor:pointer;color:var(--acc)}
 .nums div{overflow-x:auto}
 .nums table{width:auto;margin-top:8px;font-size:13px;font-variant-numeric:tabular-nums}
 .nums td,.nums th{padding:4px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
 .nums th:first-child{text-align:left}
-@media(max-width:600px){.plist label,.plist-h{grid-template-columns:18px 14px minmax(0,1fr) 34px 30px;gap:7px;padding-inline:0}}
+@media(max-width:600px){
+.tb-cit tr{display:flex;flex-wrap:wrap;gap:0 8px;padding-block:12px}
+.tb-cit td{display:block;padding:2px 0;font-size:13px;color:var(--mute)}
+.tb-cit td:first-child{flex:0 0 100%}
+.tb-cit td::before{float:none;width:auto;margin:0}
+}
 </style>
 </head>
 <body>
@@ -79,15 +80,13 @@
 <section class="card">
 <h2><span class="sec" aria-hidden="true">A</span><span id="all-title">All publications</span></h2>
 <div class="filters" id="filters">
-<label class="f wide">Search<input type="search" id="f-q" placeholder="Title, author or journal"></label>
 <label class="f">Type<select id="f-type"></select></label>
 <label class="f">Author position<select id="f-position"></select></label>
 <label class="f">Affiliation<select id="f-aff"></select></label>
-<label class="f full">Journal or source<select id="f-venue"></select></label>
 <label class="f">Research theme<select id="f-theme"></select></label>
+<label class="f wide full">Journal or source<select id="f-venue"></select></label>
 <div class="f full" role="group" aria-label="Year of publication">Year of publication<span class="two"><select id="f-from" aria-label="From year"></select>–<select id="f-to" aria-label="To year"></select></span></div>
-<label class="f">Access<select id="f-access"></select></label>
-<label class="f">Citation impact<select id="f-impact"></select></label>
+<label class="f full">Citation impact<select id="f-impact"></select></label>
 </div>
 <div class="sum"><span id="sum" role="status"></span><button type="button" class="txt" id="reset" hidden>Reset filters</button></div>
 <div class="tb-head"><span class="sel"><label class="sel"><span class="m">Rank by</span> <select id="rank">
@@ -109,10 +108,10 @@
 
 <section class="card">
 <h2><span class="sec" aria-hidden="true">B</span>Citations over time</h2>
-<p class="m" style="font-size:13px;margin:4px 0 0">Tick up to six publications in the list below the chart to compare them. Grey lines: the other most cited publications that match the filters, up to 40.</p>
+<p class="m" style="font-size:13px;margin:4px 0 0">Tick up to six publications in the table below the chart to compare them. Grey lines: the other most cited publications that match the filters, up to 40.</p>
 <div class="filters few">
-<label class="f wide">Search<input type="search" id="c-q" placeholder="Title, author or journal"></label>
-<label class="f full">Author position<select id="c-position"></select></label>
+<label class="f">Type<select id="c-type"></select></label>
+<label class="f">Author position<select id="c-position"></select></label>
 <div class="f full" role="group" aria-label="Year of publication">Year of publication<span class="two"><select id="c-from" aria-label="From year"></select>–<select id="c-to" aria-label="To year"></select></span></div>
 </div>
 <div class="lc-tools">
@@ -122,9 +121,19 @@
 <div id="plot"><svg id="lc" role="img" aria-label="Line chart of citations per publication"></svg><div id="tt" hidden></div></div>
 <div class="lg" id="lc-legend" hidden></div>
 <p class="m" style="font-size:12px;margin:8px 0 0" id="lc-note"></p>
-<div class="sum" style="padding-bottom:0"><span class="m" id="lc-msg" role="status"></span><button type="button" class="txt" id="lc-reset" hidden>Reset filters</button></div>
-<div class="plist-h" aria-hidden="true"><i></i><i></i><i></i><span>Total</span><span id="lc-year"></span></div>
-<ul class="plist" id="lc-list"></ul>
+<div class="sum"><span id="lc-msg" role="status"></span><button type="button" class="txt" id="lc-reset" hidden>Reset filters</button></div>
+<div class="tb-head"><span class="sel"><label class="sel"><span class="m">Rank by</span> <select id="lc-rank">
+<option value="cited" selected>Total citations</option>
+<option value="rate">Citations per year</option>
+<option value="now">Citations this year</option>
+<option value="fwci">FWCI</option>
+</select></label><button type="button" class="inf" data-i="rank" aria-label="How do the rankings differ?" aria-expanded="false">i</button></span><span class="m" style="font-size:13px" id="note-cit"></span></div>
+<table class="stack tb-cit" data-t="cit"><thead><tr>
+<th data-k="title"><button type="button" class="sb">Publication</button></th>
+<th class="n" data-k="rate"><button type="button" class="sb">Per year</button></th>
+<th class="n" data-k="now"><button type="button" class="sb" id="lc-year"></button></th>
+<th class="n" data-k="cited"><button type="button" class="sb">Cited</button></th>
+<th class="n" data-k="fwci"><button type="button" class="sb">FWCI</button></th></tr></thead><tbody id="lc-list"></tbody></table>
 <div class="more" id="more-lc" hidden><button type="button" id="b-lc" aria-expanded="false"></button></div>
 <details class="nums"><summary>Show the numbers as a table</summary><div><table id="lc-tab"></table></div></details>
 </section>
@@ -155,7 +164,6 @@ const INFO = {
 // ---- Filters. Each field of a filter state has a test; an empty value lets everything pass
 const NONE = '(none)', MISSING = 'Not given in OpenAlex';
 const TEST = {
-  q: (w, v) => v.toLowerCase().split(/\s+/).every(p => w.text.includes(p)),
   type: (w, v) => v === 'ar' ? w.type === 'article' || w.type === 'review' : w.type === v,
   position: (w, v) => v === 'fl' ? w.position !== 'co' : w.position === v,
   aff: (w, v) => v === NONE ? !w.affiliations.length : w.affiliations.includes(v),
@@ -163,11 +171,8 @@ const TEST = {
   theme: (w, v) => w.themes.includes(v),
   from: (w, v) => w.year >= +v,
   to: (w, v) => w.year <= +v,
-  access: (w, v) => w.open === (v === 'open'),
   impact: (w, v) => v === 'top' ? w.top10 : (w.fwci ?? -1) > 1
 };
-const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-D.works.forEach(w => { w.text = (t => t + ' ' + plain(t))([w.title, w.venue, ...w.authors.map(a => a.name)].join(' ').toLowerCase()); });
 const passes = (w, f, skip) => Object.keys(f).every(k => k === skip || !f[k] || TEST[k](w, f[k]));
 
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, ' ');
@@ -185,17 +190,17 @@ const OPTIONS = {
   theme: [['', 'All themes'], ...same(tally(w => w.themes))],
   from: [['', 'First'], ...years.slice().reverse().map(y => [String(y), y])],
   to: [['', 'Latest'], ...years.map(y => [String(y), y])],
-  access: [['', 'Open and closed'], ['open', 'Open access'], ['closed', 'Not open access']],
   impact: [['', 'All publications'], ['top', 'Top 10% of their field'], ['above', 'Above world average (FWCI over 1)']]
 };
 const optionHtml = o => Array.isArray(o[1]) ? `<optgroup label="${esc(o[0])}">${o[1].map(optionHtml).join('')}</optgroup>` : `<option value="${esc(o[0])}">${esc(o[1])}</option>`;
 
-// Connects the inputs named prefix-field to a filter state and calls changed() after each change
-function filterSet(prefix, fields, base, resetBtn, changed) {
+// Connects the menus named prefix-field to a filter state and calls changed() after each change.
+// initial: the choices made at the start and after a reset
+function filterSet(prefix, fields, base, resetBtn, changed, initial = {}) {
   const f = {};
   const el = k => $(`${prefix}-${k}`);
   const update = () => {
-    for (const k of fields) if (k !== 'q' && k !== 'from' && k !== 'to') {
+    for (const k of fields) if (k !== 'from' && k !== 'to') {
       const rest = base.filter(w => passes(w, f, k));
       for (const o of el(k).options) {  // how many publications each choice would leave
         o.dataset.name ??= o.textContent;
@@ -205,29 +210,29 @@ function filterSet(prefix, fields, base, resetBtn, changed) {
         o.disabled = !n && o.value !== f[k];
       }
     }
-    for (const k of fields) if (k !== 'q') el(k).classList.toggle('on', !!f[k]);
-    resetBtn.hidden = !fields.some(k => f[k]);
+    for (const k of fields) el(k).classList.toggle('on', !!f[k]);
+    resetBtn.hidden = !fields.some(k => f[k] !== (initial[k] || ''));
   };
   for (const k of fields) {
-    f[k] = '';
-    if (k !== 'q') el(k).innerHTML = OPTIONS[k].map(optionHtml).join('');
-    el(k).value = '';
-    el(k).addEventListener(k === 'q' ? 'input' : 'change', () => {
-      f[k] = el(k).value.trim();
+    f[k] = initial[k] || '';
+    el(k).innerHTML = OPTIONS[k].map(optionHtml).join('');
+    el(k).value = f[k];
+    el(k).addEventListener('change', () => {
+      f[k] = el(k).value;
       // a year range the wrong way round moves its other end along
       if (f.from && f.to && +f.from > +f.to) { const o = k === 'from' ? 'to' : 'from'; f[o] = f[k]; el(o).value = f[k]; }
       update(); changed();
     });
   }
-  resetBtn.addEventListener('click', () => { fields.forEach(k => { f[k] = ''; el(k).value = ''; }); update(); changed(); el(fields[0]).focus(); });
+  resetBtn.addEventListener('click', () => { fields.forEach(k => { f[k] = initial[k] || ''; el(k).value = f[k]; }); update(); changed(); el(fields[0]).focus(); });
   update();
   return { list: () => base.filter(w => passes(w, f)), active: () => fields.some(k => f[k]), state: f };
 }
 const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
 
 // ---- A: all publications
-const S = { all: { k: 'date', dir: -1, all: false } }, FIRST = 10;
-const A = filterSet('f', ['q', 'type', 'position', 'aff', 'venue', 'theme', 'from', 'to', 'access', 'impact'], D.works, $('reset'), () => { S.all.all = false; table(); });
+const S = { all: { k: 'date', dir: -1, all: false }, cit: { k: 'cited', dir: -1, all: false } }, FIRST = 10;
+const A = filterSet('f', ['type', 'position', 'aff', 'venue', 'theme', 'from', 'to', 'impact'], D.works, $('reset'), () => { S.all.all = false; table(); }, { type: 'ar' });
 function table() {
   const st = S.all, all = sorted(A.list(), st), n = all.length, list = st.all ? all : all.slice(0, FIRST);
   $('t-all').innerHTML = n ? list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td><td class="n">${w.per_year == null ? '–' : w.per_year.toFixed(1)}</td><td class="n">${fmt(w.cited_by)}</td><td class="n">${fw(w.fwci)}</td></tr>`).join('')
@@ -241,25 +246,27 @@ function table() {
   $('b-all').setAttribute('aria-expanded', st.all);
   marks('all');
 }
-document.querySelectorAll('table[data-t=all] .sb').forEach(b => b.addEventListener('click', () => {
-  const k = b.parentElement.dataset.k, st = S.all;
+const sortable = (t, changed) => document.querySelectorAll(`table[data-t=${t}] .sb`).forEach(b => b.addEventListener('click', () => {
+  const k = b.parentElement.dataset.k, st = S[t];
   if (k === st.k) st.dir = -st.dir; else { st.k = k; st.dir = NUM[k] ? -1 : 1; }
-  table();
+  changed();
 }));
+sortable('all', table);
 $('rank').addEventListener('change', () => { S.all.k = $('rank').value; S.all.dir = -1; table(); });
 $('b-all').addEventListener('click', () => { S.all.all = !S.all.all; table(); });
 
 // ---- B: citations over time
 {
-  const NOW = +D.generated.slice(0, 4), FROM = D.counts_from, MAX = 6, START = 5, SHOWN = 10, CONTEXT = 40;
+  const NOW = +D.generated.slice(0, 4), FROM = D.counts_from, MAX = 6, START = 5, CONTEXT = 40;
   const cited = D.works.filter(w => w.cited_by > 0);  // most cited first
+  cited.forEach(w => { w.now = w.by_year[NOW] || 0; });
   const by = new Map(cited.map(w => [w.id, w]));
-  const view = { m: 'year', x: 'cal', all: false };
+  const view = { m: 'year', x: 'cal' };
   let sel = new Map(), picked = false, geo = null;  // sel: work ID -> colour 1 to 6
   const svgEl = (tag, attrs = {}, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
   const ctx = document.createElement('canvas').getContext('2d');
   const textW = t => { ctx.font = '500 12px Inter, sans-serif'; return ctx.measureText(t).width + 4; };
-  const C = filterSet('c', ['q', 'position', 'from', 'to'], cited, $('lc-reset'), () => { view.all = false; choose(); list(); draw(); });
+  const C = filterSet('c', ['type', 'position', 'from', 'to'], cited, $('lc-reset'), () => { S.cit.all = false; choose(); list(); draw(); }, { type: 'ar' });
 
   // Start with the most cited ones. Own picks stay as long as they match the filters
   function choose() {
@@ -334,15 +341,18 @@ $('b-all').addEventListener('click', () => { S.all.all = !S.all.all; table(); })
   }
 
   function list() {
-    const match = C.list(), n = match.length, shown = view.all ? match : match.slice(0, SHOWN);
+    const st = S.cit, match = sorted(C.list(), st), n = match.length, shown = st.all ? match : match.slice(0, FIRST);
     const mark = id => sel.has(id) ? `var(--s${sel.get(id)})` : 'var(--ctx)';
-    $('lc-list').innerHTML = shown.map(w => `<li><label><input type="checkbox" value="${esc(w.id)}"${sel.has(w.id) ? ' checked' : ''}><span class="key" style="background:${mark(w.id)}"></span><span>${esc(w.title)}<small>${esc(w.label)}${w.venue ? ', ' + esc(w.venue) : ''}</small></span><span class="n">${fmt(w.cited_by)}</span><span class="n">${fmt(w.by_year[NOW] || 0)}</span></label></li>`).join('');
+    $('lc-list').innerHTML = shown.map(w => `<tr><td><label class="pick"><input type="checkbox" value="${esc(w.id)}"${sel.has(w.id) ? ' checked' : ''}><span class="key" style="background:${mark(w.id)}"></span><span><span class="ti">${esc(w.title)}</span><span class="ven">${esc(w.label)}${w.venue ? ', ' + esc(w.venue) : ''}</span></span></label></td><td class="n">${w.per_year == null ? '–' : w.per_year.toFixed(1)}</td><td class="n">${fmt(w.now)}</td><td class="n">${fmt(w.cited_by)}</td><td class="n">${fw(w.fwci)}</td></tr>`).join('');
     say();
-    $('more-lc').hidden = n <= SHOWN;
-    $('b-lc').textContent = view.all ? `Show only the first ${SHOWN}` : `Show all ${fmt(n)} publications`;
-    $('b-lc').setAttribute('aria-expanded', view.all);
+    $('note-cit').textContent = (n > FIRST && !st.all ? `showing ${FIRST} of ${fmt(n)} · ` : '') + note(st);
+    $('lc-rank').value = NUM[st.k] ? st.k : '';
+    $('more-lc').hidden = n <= FIRST;
+    $('b-lc').textContent = st.all ? `Show only the first ${FIRST}` : `Show all ${fmt(n)} publications`;
+    $('b-lc').setAttribute('aria-expanded', st.all);
+    marks('cit');
   }
-  const say = text => { $('lc-msg').textContent = text || `${plural(C.list().length, 'publication', 'publications')} with at least one citation, most cited first`; };
+  const say = text => { $('lc-msg').textContent = text || `${plural(C.list().length, 'publication', 'publications')} with at least one citation`; };
   $('lc-list').addEventListener('change', e => {
     const box = e.target, id = box.value;
     say();
@@ -362,7 +372,8 @@ $('b-all').addEventListener('click', () => { S.all.all = !S.all.all; table(); })
     for (const b of $('lc-' + k).children) b.setAttribute('aria-pressed', b.dataset.v === v);
     draw();
   });
-  $('b-lc').addEventListener('click', () => { view.all = !view.all; list(); });
+  $('b-lc').addEventListener('click', () => { S.cit.all = !S.cit.all; list(); });
+  $('lc-rank').addEventListener('change', () => { S.cit.k = $('lc-rank').value; S.cit.dir = -1; list(); });
 
   function hide() { $('tt').hidden = true; const c = $('cross'); if (c) c.setAttribute('visibility', 'hidden'); }
   function hover(e) {
@@ -386,7 +397,8 @@ $('b-all').addEventListener('click', () => { S.all.all = !S.all.all; table(); })
   let width = 0;
   new ResizeObserver(() => { const w = $('plot').clientWidth; if (w !== width) { width = w; draw(); } }).observe($('plot'));
   if (document.fonts) document.fonts.ready.then(draw);
-  $('lc-year').textContent = NOW;
+  sortable('cit', list);
+  $('lc-year').prepend(NOW);
   choose();
   list();
 }
@@ -401,7 +413,6 @@ $('about').innerHTML = [
   `Author position: ${first}’s place in the author list. Co-author means any place between first and last. A sole author counts as first author. If the list ends with a study group or consortium, the last named person is treated as the last author.`,
   'Top 10% of their field: among the 10% most cited works of the same subfield, year and type, as calculated by OpenAlex. This list also includes recent publications and all types, so it can differ from the most cited papers on the profile page.',
   'Research themes are based on OpenAlex keywords, grouped by the same rules as on the profile page. A publication can have several themes, or none.',
-  'Open access means that OpenAlex found a free version, at the journal or in a repository.',
   `Citations over time (B) covers publications with at least one citation. OpenAlex counts a citation in the year in which the citing work was published.`,
   'Citation-based numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.'
 ].map(x => `<li>${x}</li>`).join('');
