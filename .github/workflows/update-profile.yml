@@ -2,7 +2,7 @@ name: Update author profile
 
 on:
   schedule:
-    - cron: "0 6 1,15 * *"   # 06:00 Zurich time on the 1st and 15th of every month
+    - cron: "30 6 * * 1"   # Mondays, 06:30 Zurich time
       timezone: "Europe/Zurich"
   workflow_dispatch:       # "Run workflow" button for a manual refresh
 
