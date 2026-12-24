@@ -138,7 +138,7 @@
 <div class="row">
 <section class="card bp">
 <h2><span class="sec" aria-hidden="true">C</span>FWCI by field <button type="button" class="inf" data-i="fwci" aria-label="What is FWCI?" aria-expanded="false">i</button></h2>
-<p>Field-weighted citation impact per work. Dashed line: world average (1.0). Log scale.</p>
+<p>Field-weighted citation impact per paper. Dashed line: world average (1.0). Log scale.</p>
 <p id="cut"></p>
 <p>How to read a box plot <button type="button" class="inf" data-i="box" aria-label="How to read a box plot" aria-expanded="false">i</button></p>
 <div class="bpfig"><svg id="bp-fwci" role="img" aria-label="Box plots of FWCI by field"></svg></div>
@@ -425,7 +425,7 @@ function boxes() {
 }
 document.addEventListener('accent', boxes);
 new ResizeObserver(boxes).observe($('bp-fwci').parentElement);
-$('cut').textContent = `Works published on or before ${D.dist_cutoff} (2+ years old).`;
+$('cut').textContent = `Articles and reviews published on or before ${D.dist_cutoff} (2+ years old).`;
 
 $('name').textContent = D.name;
 $('inst').textContent = D.institution;
@@ -439,7 +439,7 @@ notes([
   'Top 10% of their field: among the 10% most cited works of the same subfield, year and type, as calculated by OpenAlex. This list also includes recent publications and all types, so it can differ from the most cited papers on the profile page.',
   'Research themes are based on OpenAlex keywords, grouped by the same rules as on the profile page. A publication can have several themes, or none.',
   `Citations over time (B) covers publications with at least one citation. OpenAlex counts a citation in the year in which the citing work was published.`,
-  `The box plot of FWCI by field (C) covers works published on or before ${esc(D.dist_cutoff)}, so that each has had at least two years to be cited. The filters in A and B do not change it. Works are grouped by the field of their main topic. Fields with fewer than 10 works have no box of their own but count in “All works”. Whiskers reach up to 1.5 times the box width.`,
+  `The box plot of FWCI by field (C) covers articles and reviews published on or before ${esc(D.dist_cutoff)}, so that each has had at least two years to be cited. The filters in A and B do not change it. Papers are grouped by the field of their main topic. Fields with fewer than 10 papers have no box of their own but count in “All papers”. Whiskers reach up to 1.5 times the box width.`,
   'Citation-based numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.'
 ]);
 $('foot').textContent = `Data: OpenAlex (CC0) · retrieved ${D.generated}`;

@@ -162,7 +162,7 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
 <div class="row">
 <section class="card bp">
 <h2><span class="sec" aria-hidden="true">C</span>Citation percentile by field <button type="button" class="inf" data-i="pct" aria-label="What is the citation percentile?" aria-expanded="false">i</button></h2>
-<p>Each work’s citation rank among works of the same subfield and year. Dashed line: 75th percentile.</p>
+<p>Each paper’s citation rank among works of the same subfield and year. Dashed line: 75th percentile.</p>
 <p class="cut"></p>
 <p>How to read a box plot <button type="button" class="inf" data-i="box" aria-label="How to read a box plot" aria-expanded="false">i</button></p>
 <div class="bpfig"><svg id="bp-pct" role="img" aria-label="Box plots of citation percentile by field"></svg></div>
@@ -433,14 +433,14 @@ function render(d) {
     `This page shows the works OpenAlex, an open index of research, lists under the author record <a href="https://openalex.org/${esc(d.author_id)}">${esc(d.author_id)}</a>. Works missing from that record are not shown.`,
     `Latest publications (A) include these types: ${esc(d.type_filter.split('|').map(t => t.replace('-', ' ')).join(', '))}. Preprints and items on Zenodo appear under Open Science (F) instead of A. Key figures and the yearly chart cover works of every type.`,
     'Works, citations, h-index, i10-index and the yearly figures come directly from the OpenAlex author record.',
-    `The box plot (C) ${d.dist_cutoff ? `covers works published on or before ${esc(d.dist_cutoff)}, so that each has had at least two years to be cited` : 'covers all works with an FWCI'}. Works are grouped by the field of their main topic. Fields with fewer than 10 works have no box of their own but count in “All works”. Whiskers reach up to 1.5 times the box width.`,
+    `The box plot (C) ${d.dist_cutoff ? `covers articles and reviews published on or before ${esc(d.dist_cutoff)}, so that each has had at least two years to be cited` : 'covers all articles and reviews with an FWCI'}. Papers are grouped by the field of their main topic. Fields with fewer than 10 papers have no box of their own but count in “All papers”. Whiskers reach up to 1.5 times the box width.`,
     `The most cited papers (D) are articles and reviews among the 10% most cited works of their subfield, year and type, as calculated by OpenAlex. They cover the time from the first article or review in the OpenAlex record (${esc(d.top_since)}) to ${esc(d.dist_cutoff)}, so that each has had at least 24 months to be cited. Reviews are compared with other reviews, which are often highly cited, so a review can have many citations and still not be listed. Book chapters, editorials and other types are left out.`,
     'The “Rank by” menu in D changes only the order, not which papers are listed. Citations per year are all citations so far, divided by the years since publication; they do not take the field or the type of paper into account. FWCI does, but it counts citations only up to three years after the year of publication, so papers with a lasting impact can rank higher by citations than by FWCI.',
     `The “Show” menu in D filters the papers by ${esc(d.name.split(' ')[0])}’s place in the author list: first or last author, or co-author (any other position). If the list ends with a study group or consortium, the last named person is treated as the last author.`,
     `Research themes (E) cover the last ${esc(d.theme_months)} months, longer than the lists in A and F. They are based on OpenAlex keywords; the themes and the grouping rules were defined for this page.`,
     'Citation-based numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.'
   ]);
-  document.querySelectorAll('.cut').forEach(p => p.textContent = d.dist_cutoff ? `Works published on or before ${d.dist_cutoff} (2+ years old).` : '');
+  document.querySelectorAll('.cut').forEach(p => p.textContent = d.dist_cutoff ? `Articles and reviews published on or before ${d.dist_cutoff} (2+ years old).` : '');
   $('foot').textContent = `Data: OpenAlex (CC0) · retrieved ${d.generated}`;
 }
 

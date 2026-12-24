@@ -71,7 +71,7 @@ IGNORED_KEYWORDS = r"switzerland|swiss|germany|austria|sweden|\biran\b|europe|co
 API = "https://api.openalex.org"
 PUB_TYPES = "article|review|book-chapter|book|letter|editorial"
 YEARS_SHOWN = 15
-TOP_TYPES = ("article", "review")  # OpenAlex types in the list of most cited papers
+TOP_TYPES = ("article", "review")  # OpenAlex types in the box plots and the list of most cited papers
 SEL = "id,doi,title,display_name,publication_year,publication_date,type,fwci,cited_by_count,primary_location"
 
 
@@ -279,12 +279,12 @@ def main():
     latest = [w for w in recent if not is_os(w) and w.get("type") in PUB_TYPES.split("|")]
 
     # 3. FWCI and citation percentile per work, by field (one box plot on each page).
-    #    Only works at least two years old, so citations have had time to accrue.
+    #    Only articles and reviews at least two years old, so citations have had time to accrue.
     try:
         cutoff = today.replace(year=today.year - 2).isoformat()
     except ValueError:  # 29 February
         cutoff = (today - dt.timedelta(days=730)).isoformat()
-    pool = all_works(f"{wf},to_publication_date:{cutoff}", "id,fwci,citation_normalized_percentile,primary_topic", k)
+    pool = all_works(f"{wf},type:{'|'.join(TOP_TYPES)},to_publication_date:{cutoff}", "id,fwci,citation_normalized_percentile,primary_topic", k)
     byf = {}
     for w in pool:
         if w.get("fwci") is None:
@@ -293,7 +293,7 @@ def main():
         pct = (w.get("citation_normalized_percentile") or {}).get("value")
         byf.setdefault(f, []).append((w["fwci"], pct))
     big = [f for f, v in sorted(byf.items(), key=lambda x: -len(x[1])) if len(v) >= MIN_FIELD_WORKS][:4]
-    groups = [("All works", [x for v in byf.values() for x in v])] + [(f, byf[f]) for f in big]
+    groups = [("All papers", [x for v in byf.values() for x in v])] + [(f, byf[f]) for f in big]
     dist = [{"name": n, "pct": [x[1] for x in v]} for n, v in groups]
     dist_fwci = [{"name": n, "fwci": [x[0] for x in v]} for n, v in groups]  # shown on the detailed page
 
