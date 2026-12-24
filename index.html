@@ -82,14 +82,15 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
 <header class="hd">
 <div>
 <div class="eyebrow">Author profile · OpenAlex</div>
-<h1><span id="name">Michael Simon</span> <button type="button" class="inf" data-i="me" aria-label="About Michael Simon" aria-expanded="false">i</button></h1>
+<h1><span id="name">Michael Simon</span></h1>
 <div class="m" style="font-size:15px">Institute of Nursing Science, Department Public Health, <span id="inst">University of Basel</span></div>
-<div class="m" style="font-size:14px;margin-top:2px"><a id="orcid" href="https://orcid.org/0000-0003-2349-7219">ORCID 0000-0003-2349-7219</a></div>
+<div class="m" style="font-size:14px;margin-top:2px"><a id="orcid" href="https://orcid.org/0000-0003-2349-7219">ORCID 0000-0003-2349-7219</a> · <a href="https://nursing.unibas.ch/de/personen/michael-simon/">Contact</a></div>
 </div>
 <div class="hd-r">
 <div class="m" style="font-size:13px">OpenAlex record <a id="rec" href="https://openalex.org/A5070201115">A5070201115</a></div>
 </div>
 </header>
+<p style="margin:0;max-width:80ch">I am a nurse and health services researcher studying nurse staffing across care settings, from acute care hospitals to long-term care and mental health care, to improve outcomes for patients and nurses. <button type="button" class="inf" data-i="me" aria-label="More about my work" aria-expanded="false">i</button></p>
 
 
 <style>
@@ -339,7 +340,7 @@ document.addEventListener('accent', () => { badges(); if (D) { chart(); cloud();
 
 // ---- Info icons: hover, focus or tap shows a short explanation
 const INFO = {
-  me: () => ['About me', 'I am a nurse and health services researcher studying nurse staffing across care settings, from acute care hospitals to long-term care and mental health care, to improve outcomes for patients and nurses. My group analyses routine data and develops interventions, using advanced quantitative, qualitative and mixed methods.'],
+  me: () => ['How my group works', 'My group analyses routine data and develops interventions, using advanced quantitative, qualitative and mixed methods.'],
   cit: () => ['Citations', 'A citation is counted each time another work lists one of these works in its references.'],
   h: t => ['h-index', `Combines how much someone has published with how often it is cited. An h-index of ${fmt(t.h_index)} means that ${fmt(t.h_index)} works have each been cited at least ${fmt(t.h_index)} times.`],
   i10: () => ['i10-index', 'The number of works that have been cited at least 10 times.'],

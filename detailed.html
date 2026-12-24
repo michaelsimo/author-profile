@@ -101,6 +101,7 @@
 <th class="n" data-k="fwci"><button type="button" class="sb">FWCI</button></th></tr></thead><tbody id="t-all"></tbody></table>
 <div class="more" id="more-all" hidden><button type="button" id="b-all" aria-expanded="false"></button></div>
 <p class="m" style="font-size:12px;margin:10px 0 0">Per year = citations divided by the years since publication. FWCI 1.0 = world average for works of the same subfield, year and type.</p>
+<p class="m young" style="font-size:12px;margin:4px 0 0"></p>
 </section>
 
 <section class="card">
@@ -132,6 +133,7 @@
 <th class="n" data-k="cited"><button type="button" class="sb">Cited</button></th>
 <th class="n" data-k="fwci"><button type="button" class="sb">FWCI</button></th></tr></thead><tbody id="lc-list"></tbody></table>
 <div class="more" id="more-lc" hidden><button type="button" id="b-lc" aria-expanded="false"></button></div>
+<p class="m young" style="font-size:12px;margin:10px 0 0"></p>
 <details class="nums"><summary>Show the numbers as a table</summary><div><table id="lc-tab"></table></div></details>
 </section>
 
@@ -164,6 +166,10 @@
 /*use:theme*/
 document.addEventListener('accent', badges);
 const D = JSON.parse($('profile-data').textContent);
+// FWCI says little about papers less than two years old, so they show a dash with a footnote
+D.works.forEach(w => { if (w.fwci != null && (w.date || '') > D.dist_cutoff) { w.fwci = null; w.young = true; } });
+const fwciCell = w => `<td class="n">${w.young ? '–*' : fw(w.fwci)}</td>`;
+document.querySelectorAll('.young').forEach(p => { p.textContent = '* Less than two years old: the paper has not had enough time to be cited, so its FWCI would be misleading, often 0.'; });
 D.totals = null;  // the info icons of this page need no totals
 const INFO = {
   rank: () => ['How the rankings differ', 'Date: newest first. Citations per year: all citations so far, divided by the years since publication. Total citations: favours older publications. FWCI: compares a publication with others of the same subfield, year and type; 1.0 is the world average. The ranking changes only the order, not which publications are listed.'],
@@ -247,7 +253,7 @@ const S = { all: { k: 'date', dir: -1, all: false }, cit: { k: 'cited', dir: -1,
 const A = filterSet('f', ['type', 'position', 'aff', 'venue', 'theme', 'from', 'to', 'impact'], D.works, $('reset'), () => { S.all.all = false; table(); }, { type: 'ar' });
 function table() {
   const st = S.all, all = sorted(A.list(), st), n = all.length, list = st.all ? all : all.slice(0, FIRST);
-  $('t-all').innerHTML = n ? list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td><td class="n">${w.per_year == null ? '–' : w.per_year.toFixed(1)}</td><td class="n">${fmt(w.cited_by)}</td><td class="n">${fw(w.fwci)}</td></tr>`).join('')
+  $('t-all').innerHTML = n ? list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td><td class="n">${w.per_year == null ? '–' : w.per_year.toFixed(1)}</td><td class="n">${fmt(w.cited_by)}</td>${fwciCell(w)}</tr>`).join('')
     : '<tr><td colspan="6" class="m">No publication matches these filters.</td></tr>';
   const cites = all.reduce((s, w) => s + (w.cited_by || 0), 0);
   $('sum').innerHTML = `<b>${A.active() ? `${fmt(n)} of ${plural(D.works.length, 'publication', 'publications')}` : plural(n, 'publication', 'publications')}</b>, cited ${plural(cites, 'time', 'times')} in total`;
@@ -355,7 +361,7 @@ $('b-all').addEventListener('click', () => { S.all.all = !S.all.all; table(); })
   function list() {
     const st = S.cit, match = sorted(C.list(), st), n = match.length, shown = st.all ? match : match.slice(0, FIRST);
     const mark = id => sel.has(id) ? `var(--s${sel.get(id)})` : 'var(--ctx)';
-    $('lc-list').innerHTML = shown.map(w => `<tr><td><label class="pick"><input type="checkbox" value="${esc(w.id)}"${sel.has(w.id) ? ' checked' : ''}><span class="key" style="background:${mark(w.id)}"></span><span><span class="ti">${esc(w.title)}</span><span class="ven">${esc(w.label)}${w.venue ? ', ' + esc(w.venue) : ''}</span></span></label></td><td class="n">${w.per_year == null ? '–' : w.per_year.toFixed(1)}</td><td class="n">${fmt(w.now)}</td><td class="n">${fmt(w.cited_by)}</td><td class="n">${fw(w.fwci)}</td></tr>`).join('');
+    $('lc-list').innerHTML = shown.map(w => `<tr><td><label class="pick"><input type="checkbox" value="${esc(w.id)}"${sel.has(w.id) ? ' checked' : ''}><span class="key" style="background:${mark(w.id)}"></span><span><span class="ti">${esc(w.title)}</span><span class="ven">${esc(w.label)}${w.venue ? ', ' + esc(w.venue) : ''}</span></span></label></td><td class="n">${w.per_year == null ? '–' : w.per_year.toFixed(1)}</td><td class="n">${fmt(w.now)}</td><td class="n">${fmt(w.cited_by)}</td>${fwciCell(w)}</tr>`).join('');
     say();
     $('note-cit').textContent = (n > FIRST && !st.all ? `showing ${FIRST} of ${fmt(n)} · ` : '') + note(st);
     $('lc-rank').value = NUM[st.k] ? st.k : '';
