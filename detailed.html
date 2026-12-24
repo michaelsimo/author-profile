@@ -72,6 +72,9 @@
 <h1>Detailed analysis</h1>
 <div class="m" style="font-size:15px"><span id="name"></span>, Institute of Nursing Science, Department Public Health, <span id="inst"></span></div>
 </div>
+<div class="hd-r">
+<div class="m" style="font-size:13px" id="updated"></div>
+</div>
 </header>
 
 <div class="row">
@@ -452,6 +455,7 @@ notes([
   `The box plot of FWCI by field (A) covers articles and reviews published on or before ${esc(D.dist_cutoff)}, so that each has had at least two years to be cited. The filters in B and C do not change it. Papers are grouped by the field of their main topic. Fields with fewer than 10 papers have no box of their own but count in “All papers”. Whiskers reach up to 1.5 times the box width.`,
   'Citation-based numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.'
 ]);
+$('updated').textContent = 'Data updated ' + longDate(D.generated);
 $('foot').textContent = `Data: OpenAlex (CC0) · retrieved ${D.generated}`;
 table();
 }

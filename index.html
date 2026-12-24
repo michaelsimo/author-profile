@@ -88,6 +88,7 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
 </div>
 <div class="hd-r">
 <div class="m" style="font-size:13px">OpenAlex record <a id="rec" href="https://openalex.org/A5070201115">A5070201115</a></div>
+<div class="m" style="font-size:13px" id="updated"></div>
 </div>
 </header>
 
@@ -324,6 +325,7 @@ th.n .sb{justify-content:flex-end}
 /*shared:basics*/
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => (n == null ? '–' : Number(n).toLocaleString('en-US'));
+const longDate = iso => new Date(iso + 'T00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const fw = v => (v == null ? '–' : Number(v).toFixed(2));
 const $ = id => document.getElementById(id);
 /*end:basics*/
@@ -445,6 +447,7 @@ function render(d) {
     'Citation-based numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.'
   ]);
   document.querySelectorAll('.cut').forEach(p => p.textContent = d.dist_cutoff ? `Includes only articles and reviews, published on or before ${d.dist_cutoff} (2+ years old).` : '');
+  $('updated').textContent = 'Data updated ' + longDate(d.generated);
   $('foot').textContent = `Data: OpenAlex (CC0) · retrieved ${d.generated}`;
 }
 
