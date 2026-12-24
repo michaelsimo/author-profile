@@ -258,8 +258,9 @@ function table() {
   const st = S.all, all = sorted(A.list(), st), n = all.length, list = st.all ? all : all.slice(0, FIRST);
   $('t-all').innerHTML = n ? list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td>${rateCells.rate(w)}<td class="n">${fmt(w.cited_by)}</td>${rateCells.fwci(w)}</tr>`).join('')
     : '<tr><td colspan="6" class="m">No publication matches these filters.</td></tr>';
-  const cites = all.reduce((s, w) => s + (w.cited_by || 0), 0);
-  $('sum').innerHTML = `<b>${A.active() ? `${fmt(n)} of ${plural(D.works.length, 'publication', 'publications')}` : plural(n, 'publication', 'publications')}</b>, cited ${plural(cites, 'time', 'times')} in total`;
+  const times = l => plural(l.reduce((s, w) => s + (w.cited_by || 0), 0), 'time', 'times');
+  const what = A.state.type === 'ar' && n !== 1 ? `${fmt(n)} articles and reviews` : plural(n, 'publication', 'publications');
+  $('sum').innerHTML = `${plural(D.works.length, 'publication', 'publications')}, cited ${times(D.works)}.` + (A.active() ? ` <b>Shown: ${what}, cited ${times(all)}.</b>` : '');
   $('note-all').textContent = (n > FIRST && !st.all ? `showing ${FIRST} of ${fmt(n)} · ` : '') + note(st);
   $('rank').value = NUM[st.k] ? st.k : '';  // empty while sorted by title or author
   $('more-all').hidden = n <= FIRST;
@@ -442,7 +443,7 @@ document.title = D.name + ' – Detailed analysis';
 const first = esc(D.name.split(' ')[0]);
 /*use:notes*/
 notes([
-  `This page covers every work that OpenAlex, an open index of research, lists under the author record <a href="https://openalex.org/${esc(D.author_id)}">${esc(D.author_id)}</a>, including preprints, datasets and other items. The type of each work is the one OpenAlex assigns. It does not say which study design was used. The number of works can differ slightly from the one on the profile page, which OpenAlex counts separately in the author record.`,
+  `This page covers every work that OpenAlex, an open index of research, lists under the author record <a href="https://openalex.org/${esc(D.author_id)}">${esc(D.author_id)}</a>, including preprints, datasets and other items. The type of each work is the one OpenAlex assigns. It does not say which study design was used.`,
   `Affiliation: the institutions that OpenAlex recognised in ${first}’s address on the publication. A publication can have several. Where the address is missing or was not recognised, it is listed under “${MISSING}”.`,
   `Author position: ${first}’s place in the author list. Co-author means any place between first and last. A sole author counts as first author. If the list ends with a study group or consortium, the last named person is treated as the last author.`,
   'Top 10% of their field: among the 10% most cited works of the same subfield, year and type, as calculated by OpenAlex. This list also includes recent publications and all types, so it can differ from the most cited papers on the profile page.',

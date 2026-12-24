@@ -158,10 +158,15 @@ def per_year(w):
 
 
 def all_works(flt, select, key):
-    """Every work matching flt, using cursor paging (needs an API key past the first page)."""
+    """Every work matching flt, using cursor paging (needs an API key past the first page).
+
+    include_xpac adds works from repositories that OpenAlex leaves out of its lists
+    by default, although the author record counts their citations.
+    """
     out, cursor = [], "*"
     while cursor:
-        res = get("works", {"filter": flt, "per_page": 200, "cursor": cursor, "select": select}, key)
+        res = get("works", {"filter": flt, "per_page": 200, "cursor": cursor, "select": select,
+                            "include_xpac": "true"}, key)
         out += res["results"]
         cursor = res["meta"].get("next_cursor") if res["results"] else None
     return out
@@ -359,6 +364,11 @@ def main():
     for w in everything:
         complete_authors(w, k)
     works = detailed_rows(everything, rec["id"])
+    # Both pages count works and citations from this list, so that their totals agree
+    data["totals"].update(works=len(works), citations=sum(w["cited_by"] or 0 for w in works))
+    per_year_works = Counter(w["year"] for w in works)
+    for y in by_year:
+        y["works"] = per_year_works[y["year"]]
     detailed = {**{x: data[x] for x in ("generated", "author_id", "orcid", "name", "institution")},
                 "counts_from": min((y for w in works for y in w["by_year"]), default=today.year), "dist_cutoff": cutoff, "dist": dist_fwci, "works": works}
 
