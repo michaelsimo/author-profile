@@ -11,6 +11,7 @@
 <!--use:header-->
 <!--use:controls-->
 <!--use:tables-->
+<!--use:boxstyle-->
 <style>
 .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px;margin:16px 0 14px}
 .filters.few{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -71,11 +72,7 @@
 <h1>Detailed analysis</h1>
 <div class="m" style="font-size:15px"><span id="name"></span>, Institute of Nursing Science, Department Public Health, <span id="inst"></span></div>
 </div>
-<div class="hd-r">
-<!--use:picker-->
-</div>
 </header>
-<!--use:pickerjs-->
 
 <section class="card">
 <h2><span class="sec" aria-hidden="true">A</span><span id="all-title">All publications</span></h2>
@@ -138,12 +135,25 @@
 <details class="nums"><summary>Show the numbers as a table</summary><div><table id="lc-tab"></table></div></details>
 </section>
 
+<div class="row">
+<section class="card bp">
+<h2><span class="sec" aria-hidden="true">C</span>FWCI by field <button type="button" class="inf" data-i="fwci" aria-label="What is FWCI?" aria-expanded="false">i</button></h2>
+<p>Field-weighted citation impact per work. Dashed line: world average (1.0). Log scale.</p>
+<p id="cut"></p>
+<p>How to read a box plot <button type="button" class="inf" data-i="box" aria-label="How to read a box plot" aria-expanded="false">i</button></p>
+<div class="bpfig"><svg id="bp-fwci" role="img" aria-label="Box plots of FWCI by field"></svg></div>
+</section>
+</div>
+
 <section class="card">
-<h2><span class="sec" aria-hidden="true">C</span>About the data</h2>
-<ul class="m" style="font-size:14px;margin:12px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px" id="about"></ul>
+<h2><span class="sec" aria-hidden="true">D</span>About the data</h2>
+<ul class="notes" id="about"></ul>
+<details class="fold"><summary>More about the data</summary><ul class="notes" id="about-more"></ul></details>
 </section>
 
-<footer class="m" style="font-size:12px;text-align:center" id="foot"></footer>
+<footer class="foot"><span id="foot">Data: OpenAlex (CC0)</span>
+<!--use:picker--></footer>
+<!--use:pickerjs-->
 </div>
 
 <div id="tip" role="tooltip" hidden></div>
@@ -156,7 +166,9 @@ document.addEventListener('accent', badges);
 const D = JSON.parse($('profile-data').textContent);
 D.totals = null;  // the info icons of this page need no totals
 const INFO = {
-  rank: () => ['How the rankings differ', 'Date: newest first. Citations per year: all citations so far, divided by the years since publication. Total citations: favours older publications. FWCI: compares a publication with others of the same subfield, year and type; 1.0 is the world average. The ranking changes only the order, not which publications are listed.']
+  rank: () => ['How the rankings differ', 'Date: newest first. Citations per year: all citations so far, divided by the years since publication. Total citations: favours older publications. FWCI: compares a publication with others of the same subfield, year and type; 1.0 is the world average. The ranking changes only the order, not which publications are listed.'],
+  fwci: () => ['FWCI (field-weighted citation impact)', 'Compares a work’s citations with those of other works of the same subfield, year and type. 1.0 is the world average, 2.0 means twice as many citations as average, and 0.5 means half as many. It counts citations from the year of publication and the three years after, so recent works often still show 0.'],
+  /*use:boxinfo*/
 };
 /*use:tip*/
 /*use:sorting*/
@@ -403,19 +415,33 @@ $('b-all').addEventListener('click', () => { S.all.all = !S.all.all; table(); })
   list();
 }
 
+// ---- C: FWCI by field
+/*use:boxplot*/
+function boxes() {
+  const fmax = Math.max(1, ...D.dist[0].fwci.filter(x => x != null));
+  const cap = [2, 5, 10, 20, 50, 100, 200, 500].find(t => t >= fmax) || fmax;
+  boxplot($('bp-fwci'), 'fwci', { map: v => v, tf: v => Math.log10(1 + v), min: 0, max: cap, ref: 1,
+    ticks: [0, 1, 2, 5, 10, 20, 50, 100, 200, 500].filter(t => t <= cap), narrowTicks: [0, 1, 5, 20, 100, 500], fmt: v => v.toFixed(2) });
+}
+document.addEventListener('accent', boxes);
+new ResizeObserver(boxes).observe($('bp-fwci').parentElement);
+$('cut').textContent = `Works published on or before ${D.dist_cutoff} (2+ years old).`;
+
 $('name').textContent = D.name;
 $('inst').textContent = D.institution;
 document.title = D.name + ' – Detailed analysis';
 const first = esc(D.name.split(' ')[0]);
-$('about').innerHTML = [
+/*use:notes*/
+notes([
   `This page covers every work that OpenAlex, an open index of research, lists under the author record <a href="https://openalex.org/${esc(D.author_id)}">${esc(D.author_id)}</a>, including preprints, datasets and other items. The type of each work is the one OpenAlex assigns. It does not say which study design was used. The number of works can differ slightly from the one on the profile page, which OpenAlex counts separately in the author record.`,
   `Affiliation: the institutions that OpenAlex recognised in ${first}’s address on the publication. A publication can have several. Where the address is missing or was not recognised, it is listed under “${MISSING}”.`,
   `Author position: ${first}’s place in the author list. Co-author means any place between first and last. A sole author counts as first author. If the list ends with a study group or consortium, the last named person is treated as the last author.`,
   'Top 10% of their field: among the 10% most cited works of the same subfield, year and type, as calculated by OpenAlex. This list also includes recent publications and all types, so it can differ from the most cited papers on the profile page.',
   'Research themes are based on OpenAlex keywords, grouped by the same rules as on the profile page. A publication can have several themes, or none.',
   `Citations over time (B) covers publications with at least one citation. OpenAlex counts a citation in the year in which the citing work was published.`,
+  `The box plot of FWCI by field (C) covers works published on or before ${esc(D.dist_cutoff)}, so that each has had at least two years to be cited. The filters in A and B do not change it. Works are grouped by the field of their main topic. Fields with fewer than 10 works have no box of their own but count in “All works”. Whiskers reach up to 1.5 times the box width.`,
   'Citation-based numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.'
-].map(x => `<li>${x}</li>`).join('');
+]);
 $('foot').textContent = `Data: OpenAlex (CC0) · retrieved ${D.generated}`;
 table();
 }

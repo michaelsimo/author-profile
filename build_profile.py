@@ -278,7 +278,7 @@ def main():
     open_sci = [w for w in recent if is_os(w)]
     latest = [w for w in recent if not is_os(w) and w.get("type") in PUB_TYPES.split("|")]
 
-    # 3. FWCI and citation percentile per work, by field (box plots).
+    # 3. FWCI and citation percentile per work, by field (one box plot on each page).
     #    Only works at least two years old, so citations have had time to accrue.
     try:
         cutoff = today.replace(year=today.year - 2).isoformat()
@@ -294,7 +294,8 @@ def main():
         byf.setdefault(f, []).append((w["fwci"], pct))
     big = [f for f, v in sorted(byf.items(), key=lambda x: -len(x[1])) if len(v) >= MIN_FIELD_WORKS][:4]
     groups = [("All works", [x for v in byf.values() for x in v])] + [(f, byf[f]) for f in big]
-    dist = [{"name": n, "fwci": [x[0] for x in v], "pct": [x[1] for x in v]} for n, v in groups]
+    dist = [{"name": n, "pct": [x[1] for x in v]} for n, v in groups]
+    dist_fwci = [{"name": n, "fwci": [x[0] for x in v]} for n, v in groups]  # shown on the detailed page
 
     # 4. Most cited papers: articles and reviews among the 10% most cited of
     #    their subfield, year and type. All of them are listed; the page orders
@@ -359,7 +360,7 @@ def main():
         complete_authors(w, k)
     works = detailed_rows(everything, rec["id"])
     detailed = {**{x: data[x] for x in ("generated", "author_id", "orcid", "name", "institution")},
-                "counts_from": min((y for w in works for y in w["by_year"]), default=today.year), "works": works}
+                "counts_from": min((y for w in works for y in w["by_year"]), default=today.year), "dist_cutoff": cutoff, "dist": dist_fwci, "works": works}
 
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "data.json"), "w", encoding="utf-8") as f:

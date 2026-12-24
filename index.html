@@ -7,12 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <!--shared:base-->
+<script>/* The saved colour, before anything is drawn */ let accent; try { accent = localStorage.getItem('profile-accent'); } catch (e) {} document.documentElement.dataset.accent = accent || 'ocean';</script>
 <style>
 /* VOICE: calm analytics view of one researcher's output, newspaper-desk clarity
    IDEA: a research-office dashboard, figures first, references with DOIs below
    PICTURE: the citations/works-per-year bar chart, with a theme cloud further down
    COLOUR and TYPE: cool grey ground, white panels, one blue; Space Grotesk figures, Inter text
-   LAYOUT: header, four key figures, latest table, chart, two box plots, top table, theme cloud, open science, data notes; info icons explain the metrics */
+   LAYOUT: header, latest table, chart with key figures, box plot, top table, theme cloud, open science, data notes; info icons explain the metrics */
 :root{color-scheme:light dark;--bg:light-dark(#F2F3F5,#111317);--card:light-dark(#FFFFFF,#1A1D22);--ink:light-dark(#16191D,#E8EAED);--mute:light-dark(#5B6168,#A2A8B0);--line:light-dark(#E6E7EA,#2A2E35);--soft:light-dark(#EEF0F3,#252930);--acc:light-dark(#2A5CAA,#86ACEB);--warn-bg:light-dark(#FFF7E8,#2B2416);--warn-line:light-dark(#F1D9A8,#5A4720);--warn-ink:light-dark(#6B4205,#F0CF94)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-accent=ocean]{--acc:light-dark(#2A5CAA,#86ACEB)}:root[data-accent=lagoon]{--acc:light-dark(#0F766E,#5EC9BE)}:root[data-accent=plum]{--acc:light-dark(#7B2D8E,#D49BE3)}:root[data-accent=midnight]{--acc:light-dark(#1E3A5F,#8FB3DE)}:root[data-accent=espresso]{--acc:light-dark(#6B4226,#D2A47E)}
@@ -34,13 +35,17 @@
 #cp-btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 10px 0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer}
 #cp-btn:hover{border-color:var(--acc)}
 #cp-btn svg{opacity:.55;transition:transform .15s}#cp-btn[aria-expanded=true] svg{transform:rotate(180deg)}
-#cp-list{position:absolute;right:0;top:calc(100% + 6px);z-index:10;margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.14);display:grid;grid-template-columns:repeat(2,minmax(max-content,1fr));gap:2px;min-width:260px}
+#cp-list{position:absolute;right:0;bottom:calc(100% + 6px);z-index:10;margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.14);display:grid;grid-template-columns:repeat(2,minmax(max-content,1fr));gap:2px;min-width:260px}
 #cp-list[hidden]{display:none}
 #cp-list li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--ink);white-space:nowrap}
 #cp-list li:hover,#cp-list li.on{background:var(--soft)}
 #cp-list li[aria-selected=true]{font-weight:600}
 #cp-list li[aria-selected=true]::after{content:'✓';margin-left:auto;color:var(--acc)}
-@media(max-width:600px){#cp-list{left:0;right:auto}}
+.fold{margin-top:10px;font-size:14px}
+.fold summary{width:max-content;max-width:100%;padding:6px 0;color:var(--acc);font-weight:500;cursor:pointer}
+.fold summary:hover{text-decoration:underline}
+.notes{display:flex;flex-direction:column;gap:6px;margin:12px 0 0;padding-left:18px;color:var(--mute);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:center;color:var(--mute);font-size:12px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
@@ -77,7 +82,7 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
 <header class="hd">
 <div>
 <div class="eyebrow">Author profile · OpenAlex</div>
-<h1 id="name">Michael Simon</h1>
+<h1><span id="name">Michael Simon</span> <button type="button" class="inf" data-i="me" aria-label="About Michael Simon" aria-expanded="false">i</button></h1>
 <div class="m" style="font-size:15px">Institute of Nursing Science, Department Public Health, <span id="inst">University of Basel</span></div>
 <div class="m" style="font-size:14px;margin-top:2px"><a id="orcid" href="https://orcid.org/0000-0003-2349-7219">ORCID 0000-0003-2349-7219</a></div>
 </div>
@@ -134,46 +139,7 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
 <button type="button" id="b-cit" aria-pressed="true">Citations</button>
 <button type="button" id="b-wor" aria-pressed="false">Works</button>
 </div>
-<!--shared:picker--><div class="cpick"><button type="button" id="cp-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Colour"><i class="dot" id="cp-dot"></i><span id="cp-name">Ocean</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-<ul id="cp-list" role="listbox" aria-label="Colour" tabindex="-1" hidden><li role="option" id="cp-ocean" data-c="ocean" data-n="Ocean" aria-selected="false"><i class="dot" style="background:light-dark(#2A5CAA,#86ACEB)"></i>Ocean</li><li role="option" id="cp-lagoon" data-c="lagoon" data-n="Lagoon" aria-selected="false"><i class="dot" style="background:light-dark(#0F766E,#5EC9BE)"></i>Lagoon</li><li role="option" id="cp-midnight" data-c="midnight" data-n="Midnight" aria-selected="false"><i class="dot" style="background:light-dark(#1E3A5F,#8FB3DE)"></i>Midnight</li><li role="option" id="cp-espresso" data-c="espresso" data-n="Espresso" aria-selected="false"><i class="dot" style="background:light-dark(#6B4226,#D2A47E)"></i>Espresso</li><li role="option" id="cp-plum" data-c="plum" data-n="Plum" aria-selected="false"><i class="dot" style="background:light-dark(#7B2D8E,#D49BE3)"></i>Plum</li><li role="option" id="cp-unibas-mint" data-c="unibas-mint" data-n="UNIBAS mint" aria-selected="false"><i class="dot" style="background:#A5D7D2"></i>UNIBAS mint</li><li role="option" id="cp-unibas-red" data-c="unibas-red" data-n="UNIBAS red" aria-selected="false"><i class="dot" style="background:#D20537"></i>UNIBAS red</li><li role="option" id="cp-fcb" data-c="fcb" data-n="FCB" aria-selected="false"><i class="dot" style="background:linear-gradient(90deg,light-dark(#D0021B,#FF7A85) 0.0% 50.0%,light-dark(#00468C,#84B4F2) 50.0% 100.0%)"></i>FCB</li><li role="option" id="cp-lilien" data-c="lilien" data-n="Lilien" aria-selected="false"><i class="dot" style="background:linear-gradient(90deg,#004C99 0.0% 50.0%,#FFFFFF 50.0% 100.0%)"></i>Lilien</li><li role="option" id="cp-pride" data-c="pride" data-n="Pride" aria-selected="false"><i class="dot" style="background:linear-gradient(180deg,#FF6599 0.0% 12.5%,#FF0000 12.5% 25.0%,#FF8E00 25.0% 37.5%,#FFFF00 37.5% 50.0%,#008E00 50.0% 62.5%,#00C0C0 62.5% 75.0%,#400098 75.0% 87.5%,#8E008E 87.5% 100.0%)"></i>Pride</li></ul></div><!--end:picker-->
 </div>
-<!--shared:pickerjs-->
-<script>
-{
-  const KEY = 'profile-accent', root = document.documentElement;
-  const btn = document.getElementById('cp-btn'), list = document.getElementById('cp-list');
-  const opts = [...list.querySelectorAll('li')];
-  let cur = 0;
-  const set = c => {
-    const li = opts.find(o => o.dataset.c === c) || opts[0];
-    root.dataset.accent = li.dataset.c;
-    opts.forEach(o => o.setAttribute('aria-selected', o === li));
-    document.getElementById('cp-name').textContent = li.dataset.n;
-    document.getElementById('cp-dot').setAttribute('style', li.querySelector('.dot').getAttribute('style'));
-    try { localStorage.setItem(KEY, li.dataset.c); } catch (e) {}
-    document.dispatchEvent(new Event('accent'));
-  };
-  const focus = i => { cur = (i + opts.length) % opts.length; opts.forEach((o, j) => o.classList.toggle('on', j === cur)); list.setAttribute('aria-activedescendant', opts[cur].id); };
-  const open = () => { list.hidden = false; list.style.transform = ''; const r = list.getBoundingClientRect(), W = document.documentElement.clientWidth, dx = Math.max(12 - r.left, Math.min(0, W - 12 - r.right)); if (dx) list.style.transform = `translateX(${dx}px)`; btn.setAttribute('aria-expanded', 'true'); focus(Math.max(0, opts.findIndex(o => o.getAttribute('aria-selected') === 'true'))); list.focus(); };
-  const close = () => { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
-  btn.addEventListener('click', () => list.hidden ? open() : close());
-  opts.forEach((o, i) => { o.addEventListener('click', () => { set(o.dataset.c); close(); btn.focus(); }); o.addEventListener('mousemove', () => focus(i)); });
-  list.addEventListener('keydown', e => {
-    const cols = 2;
-    if (e.key === 'ArrowDown') focus(cur + cols); else if (e.key === 'ArrowUp') focus(cur - cols);
-    else if (e.key === 'ArrowRight') focus(cur + 1); else if (e.key === 'ArrowLeft') focus(cur - 1);
-    else if (e.key === 'Enter' || e.key === ' ') { set(opts[cur].dataset.c); close(); btn.focus(); }
-    else if (e.key === 'Escape' || e.key === 'Tab') { close(); if (e.key === 'Escape') btn.focus(); return; }
-    else return;
-    e.preventDefault();
-  });
-  document.addEventListener('click', e => { if (!e.target.closest('.cpick')) close(); });
-  let saved = 'ocean';
-  try { saved = localStorage.getItem(KEY) || 'ocean'; } catch (e) {}
-  set(saved);
-}
-</script>
-<!--end:pickerjs-->
 </div>
 <div class="m" id="chtitle" style="font-size:13px;font-weight:500;margin:-6px 0 10px">Citations per year</div>
 <div class="bars" id="bars" role="img" aria-label="Bar chart by year"></div>
@@ -183,6 +149,7 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
 </section>
 </div>
 
+<!--shared:boxstyle-->
 <style>
 .bp{flex:1 1 440px;min-width:0}
 .bp p{margin:4px 0 0;font-size:13px;color:var(--mute)}
@@ -191,16 +158,10 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
 .bpfig text{font:12px Inter,sans-serif;fill:var(--mute)}
 .bpfig .lb{fill:var(--ink);font-weight:500}
 </style>
+<!--end:boxstyle-->
 <div class="row">
 <section class="card bp">
-<h2><span class="sec" aria-hidden="true">C</span>FWCI by field <button type="button" class="inf" data-i="fwci" aria-label="What is FWCI?" aria-expanded="false">i</button></h2>
-<p>Field-weighted citation impact per work. Dashed line: world average (1.0). Log scale.</p>
-<p class="cut"></p>
-<p>How to read a box plot <button type="button" class="inf" data-i="box" aria-label="How to read a box plot" aria-expanded="false">i</button></p>
-<div class="bpfig"><svg id="bp-fwci" role="img" aria-label="Box plots of FWCI by field"></svg></div>
-</section>
-<section class="card bp">
-<h2><span class="sec" aria-hidden="true">D</span>Citation percentile by field <button type="button" class="inf" data-i="pct" aria-label="What is the citation percentile?" aria-expanded="false">i</button></h2>
+<h2><span class="sec" aria-hidden="true">C</span>Citation percentile by field <button type="button" class="inf" data-i="pct" aria-label="What is the citation percentile?" aria-expanded="false">i</button></h2>
 <p>Each work’s citation rank among works of the same subfield and year. Dashed line: 75th percentile.</p>
 <p class="cut"></p>
 <p>How to read a box plot <button type="button" class="inf" data-i="box" aria-label="How to read a box plot" aria-expanded="false">i</button></p>
@@ -254,7 +215,7 @@ th.n .sb{justify-content:flex-end}
 </style>
 <!--end:tables-->
 <section class="card">
-<div class="tb-head"><h2><span class="sec" aria-hidden="true">E</span><span id="top-title">Most cited papers (top 10% of their field)</span> <button type="button" class="inf" data-i="one" aria-label="How are the most cited papers chosen?" aria-expanded="false">i</button></h2>
+<div class="tb-head"><h2><span class="sec" aria-hidden="true">D</span><span id="top-title">Most cited papers (top 10% of their field)</span> <button type="button" class="inf" data-i="one" aria-label="How are the most cited papers chosen?" aria-expanded="false">i</button></h2>
 <div class="tb-tools"><label class="sel"><span class="m">Show</span> <select id="role">
 <option value="fl" selected>First or last author</option>
 <option value="all">All papers</option>
@@ -285,13 +246,13 @@ th.n .sb{justify-content:flex-end}
 .cloud text:hover{fill:var(--ink)!important}
 </style>
 <section class="card">
-<div class="tb-head"><h2><span class="sec" aria-hidden="true">F</span>Research themes <button type="button" class="inf" data-i="theme" aria-label="How are the research themes made?" aria-expanded="false">i</button></h2><span class="m" style="font-size:13px">larger = more works</span></div>
+<div class="tb-head"><h2><span class="sec" aria-hidden="true">E</span>Research themes <button type="button" class="inf" data-i="theme" aria-label="How are the research themes made?" aria-expanded="false">i</button></h2><span class="m" style="font-size:13px">larger = more works</span></div>
 <p class="m" style="font-size:13px;margin:0" id="theme-note"></p>
 <div class="cloud" id="cloud"></div>
 </section>
 
 <section class="card">
-<div class="tb-head"><h2><span class="sec" aria-hidden="true">G</span><span id="os-title">Open Science</span></h2><span class="m" style="font-size:13px" id="note-os"></span></div>
+<div class="tb-head"><h2><span class="sec" aria-hidden="true">F</span><span id="os-title">Open Science</span></h2><span class="m" style="font-size:13px" id="note-os"></span></div>
 <p class="m" style="font-size:13px;margin:0 0 6px">Preprints from all sources, plus protocols, instruments, data and software shared on Zenodo, from the last 12 months.</p>
 <table class="stack tb-new" data-t="os"><thead><tr>
 <th data-k="title"><button type="button" class="sb">Publication</button></th>
@@ -301,13 +262,54 @@ th.n .sb{justify-content:flex-end}
 </section>
 
 <section class="card">
-<h2><span class="sec" aria-hidden="true">H</span>About the data</h2>
-<ul class="m" style="font-size:14px;margin:12px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px" id="about"></ul>
+<h2><span class="sec" aria-hidden="true">G</span>About the data</h2>
+<ul class="notes" id="about"></ul>
+<details class="fold"><summary>More about the data</summary><ul class="notes" id="about-more"></ul></details>
 </section>
 
 <div style="text-align:center"><a class="go" href="detailed-analysis.html">Detailed analysis →</a></div>
 
-<footer class="m" style="font-size:12px;text-align:center" id="foot">Data: OpenAlex (CC0)</footer>
+<footer class="foot"><span id="foot">Data: OpenAlex (CC0)</span>
+<!--shared:picker--><div class="cpick"><button type="button" id="cp-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Colour"><i class="dot" id="cp-dot"></i><span id="cp-name">Ocean</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<ul id="cp-list" role="listbox" aria-label="Colour" tabindex="-1" hidden><li role="option" id="cp-ocean" data-c="ocean" data-n="Ocean" aria-selected="false"><i class="dot" style="background:light-dark(#2A5CAA,#86ACEB)"></i>Ocean</li><li role="option" id="cp-lagoon" data-c="lagoon" data-n="Lagoon" aria-selected="false"><i class="dot" style="background:light-dark(#0F766E,#5EC9BE)"></i>Lagoon</li><li role="option" id="cp-midnight" data-c="midnight" data-n="Midnight" aria-selected="false"><i class="dot" style="background:light-dark(#1E3A5F,#8FB3DE)"></i>Midnight</li><li role="option" id="cp-espresso" data-c="espresso" data-n="Espresso" aria-selected="false"><i class="dot" style="background:light-dark(#6B4226,#D2A47E)"></i>Espresso</li><li role="option" id="cp-plum" data-c="plum" data-n="Plum" aria-selected="false"><i class="dot" style="background:light-dark(#7B2D8E,#D49BE3)"></i>Plum</li><li role="option" id="cp-unibas-mint" data-c="unibas-mint" data-n="UNIBAS mint" aria-selected="false"><i class="dot" style="background:#A5D7D2"></i>UNIBAS mint</li><li role="option" id="cp-unibas-red" data-c="unibas-red" data-n="UNIBAS red" aria-selected="false"><i class="dot" style="background:#D20537"></i>UNIBAS red</li><li role="option" id="cp-fcb" data-c="fcb" data-n="FCB" aria-selected="false"><i class="dot" style="background:linear-gradient(90deg,light-dark(#D0021B,#FF7A85) 0.0% 50.0%,light-dark(#00468C,#84B4F2) 50.0% 100.0%)"></i>FCB</li><li role="option" id="cp-lilien" data-c="lilien" data-n="Lilien" aria-selected="false"><i class="dot" style="background:linear-gradient(90deg,#004C99 0.0% 50.0%,#FFFFFF 50.0% 100.0%)"></i>Lilien</li><li role="option" id="cp-pride" data-c="pride" data-n="Pride" aria-selected="false"><i class="dot" style="background:linear-gradient(180deg,#FF6599 0.0% 12.5%,#FF0000 12.5% 25.0%,#FF8E00 25.0% 37.5%,#FFFF00 37.5% 50.0%,#008E00 50.0% 62.5%,#00C0C0 62.5% 75.0%,#400098 75.0% 87.5%,#8E008E 87.5% 100.0%)"></i>Pride</li></ul></div><!--end:picker-->
+</footer>
+<!--shared:pickerjs-->
+<script>
+{
+  const KEY = 'profile-accent', root = document.documentElement;
+  const btn = document.getElementById('cp-btn'), list = document.getElementById('cp-list');
+  const opts = [...list.querySelectorAll('li')];
+  let cur = 0;
+  const set = c => {
+    const li = opts.find(o => o.dataset.c === c) || opts[0];
+    root.dataset.accent = li.dataset.c;
+    opts.forEach(o => o.setAttribute('aria-selected', o === li));
+    document.getElementById('cp-name').textContent = li.dataset.n;
+    document.getElementById('cp-dot').setAttribute('style', li.querySelector('.dot').getAttribute('style'));
+    try { localStorage.setItem(KEY, li.dataset.c); } catch (e) {}
+    document.dispatchEvent(new Event('accent'));
+  };
+  const focus = i => { cur = (i + opts.length) % opts.length; opts.forEach((o, j) => o.classList.toggle('on', j === cur)); list.setAttribute('aria-activedescendant', opts[cur].id); };
+  const open = () => { list.hidden = false; list.style.transform = ''; const r = list.getBoundingClientRect(), W = document.documentElement.clientWidth, dx = Math.max(12 - r.left, Math.min(0, W - 12 - r.right)); if (dx) list.style.transform = `translateX(${dx}px)`; btn.setAttribute('aria-expanded', 'true'); focus(Math.max(0, opts.findIndex(o => o.getAttribute('aria-selected') === 'true'))); list.focus(); };
+  const close = () => { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  btn.addEventListener('click', () => list.hidden ? open() : close());
+  opts.forEach((o, i) => { o.addEventListener('click', () => { set(o.dataset.c); close(); btn.focus(); }); o.addEventListener('mousemove', () => focus(i)); });
+  list.addEventListener('keydown', e => {
+    const cols = 2;
+    if (e.key === 'ArrowDown') focus(cur + cols); else if (e.key === 'ArrowUp') focus(cur - cols);
+    else if (e.key === 'ArrowRight') focus(cur + 1); else if (e.key === 'ArrowLeft') focus(cur - 1);
+    else if (e.key === 'Enter' || e.key === ' ') { set(opts[cur].dataset.c); close(); btn.focus(); }
+    else if (e.key === 'Escape' || e.key === 'Tab') { close(); if (e.key === 'Escape') btn.focus(); return; }
+    else return;
+    e.preventDefault();
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.cpick')) close(); });
+  let saved = 'ocean';
+  try { saved = localStorage.getItem(KEY) || 'ocean'; } catch (e) {}
+  set(saved);
+}
+</script>
+<!--end:pickerjs-->
 </div>
 
 <div id="tip" role="tooltip" hidden></div>
@@ -337,15 +339,17 @@ document.addEventListener('accent', () => { badges(); if (D) { chart(); cloud();
 
 // ---- Info icons: hover, focus or tap shows a short explanation
 const INFO = {
+  me: () => ['About me', 'I am a nurse and health services researcher studying nurse staffing across care settings, from acute care hospitals to long-term care and mental health care, to improve outcomes for patients and nurses. My group analyses routine data and develops interventions, using advanced quantitative, qualitative and mixed methods.'],
   cit: () => ['Citations', 'A citation is counted each time another work lists one of these works in its references.'],
   h: t => ['h-index', `Combines how much someone has published with how often it is cited. An h-index of ${fmt(t.h_index)} means that ${fmt(t.h_index)} works have each been cited at least ${fmt(t.h_index)} times.`],
   i10: () => ['i10-index', 'The number of works that have been cited at least 10 times.'],
-  fwci: () => ['FWCI (field-weighted citation impact)', 'Compares a work’s citations with those of other works of the same subfield, year and type. 1.0 is the world average, 2.0 means twice as many citations as average, and 0.5 means half as many. It counts citations from the year of publication and the three years after, so recent works often still show 0.'],
   pct: () => ['Citation percentile', 'Where a work would stand if all works of the same subfield, year and type were lined up from least to most cited. At the 90th percentile, a work is cited more often than about 90 out of 100 comparable works.'],
   one: () => ['How these papers are chosen', `Each paper is among the 10% most cited works of the same subfield, year and type worldwide, as calculated by OpenAlex. Every paper that meets this is listed. The list can change as new citations come in.`],
   rank: () => ['How the rankings differ', 'Date: newest first. Citations per year: all citations so far, divided by the years since publication. Total citations: favours older papers. FWCI: compares a paper with others of the same subfield, year and type; 1.0 is the world average. The ranking changes only the order, not which papers are listed.'],
   theme: () => ['How the research themes are made', `OpenAlex gives each work several keywords. This page groups related keywords into themes, using fixed rules: “quality indicators” and “nursing care quality”, for example, both belong to “Quality of care”. A work counts once in every theme it touches, so the numbers add up to more than the ${fmt(D.theme_works)} works covered. Larger words mean more works. Keywords that fit no theme are left out unless several works share them.`],
+  /*shared:boxinfo*/
   box: () => ['How to read a box plot', 'The box holds the middle half of the works. The line inside it is the median: half of the works are above it and half below. The thin lines show the usual range, and the dots are works far outside it.']
+  /*end:boxinfo*/
 };
 const KPI_INFO = { 'Citations': 'cit', 'h-index': 'h', 'i10-index': 'i10' };
 const info = l => KPI_INFO[l] ? ` <button type="button" class="inf" data-i="${KPI_INFO[l]}" aria-label="What is ${l === 'Citations' ? 'a citation' : 'the ' + l}?" aria-expanded="false">i</button>` : '';
@@ -391,6 +395,15 @@ function chart() {
   $('b-wor').setAttribute('aria-pressed', metric === 'works');
 }
 
+/*shared:notes*/
+// The first and the last note are always visible, the others unfold
+function notes(list) {
+  const li = l => l.map(x => `<li>${x}</li>`).join('');
+  $('about').innerHTML = li([list[0], list[list.length - 1]]);
+  $('about-more').innerHTML = li(list.slice(1, -1));
+}
+/*end:notes*/
+
 function render(d) {
   D = d;
   const t = d.totals;
@@ -416,17 +429,17 @@ function render(d) {
   topTable();
   osTable();
   boxes();
-  $('about').innerHTML = [
+  notes([
     `This page shows the works OpenAlex, an open index of research, lists under the author record <a href="https://openalex.org/${esc(d.author_id)}">${esc(d.author_id)}</a>. Works missing from that record are not shown.`,
-    `Latest publications (A) include these types: ${esc(d.type_filter.split('|').map(t => t.replace('-', ' ')).join(', '))}. Preprints and items on Zenodo appear under Open Science (G) instead of A. Key figures and the yearly chart cover works of every type.`,
+    `Latest publications (A) include these types: ${esc(d.type_filter.split('|').map(t => t.replace('-', ' ')).join(', '))}. Preprints and items on Zenodo appear under Open Science (F) instead of A. Key figures and the yearly chart cover works of every type.`,
     'Works, citations, h-index, i10-index and the yearly figures come directly from the OpenAlex author record.',
-    `The box plots (C, D) ${d.dist_cutoff ? `cover works published on or before ${esc(d.dist_cutoff)}, so that each has had at least two years to be cited` : 'cover all works with an FWCI'}. Works are grouped by the field of their main topic. Fields with fewer than 10 works have no box of their own but count in “All works”. Whiskers reach up to 1.5 times the box width.`,
-    `The most cited papers (E) are articles and reviews among the 10% most cited works of their subfield, year and type, as calculated by OpenAlex. They cover the time from the first article or review in the OpenAlex record (${esc(d.top_since)}) to ${esc(d.dist_cutoff)}, so that each has had at least 24 months to be cited. Reviews are compared with other reviews, which are often highly cited, so a review can have many citations and still not be listed. Book chapters, editorials and other types are left out.`,
-    'The “Rank by” menu in E changes only the order, not which papers are listed. Citations per year are all citations so far, divided by the years since publication; they do not take the field or the type of paper into account. FWCI does, but it counts citations only up to three years after the year of publication, so papers with a lasting impact can rank higher by citations than by FWCI.',
-    `The “Show” menu in E filters the papers by ${esc(d.name.split(' ')[0])}’s place in the author list: first or last author, or co-author (any other position). If the list ends with a study group or consortium, the last named person is treated as the last author.`,
-    `Research themes (F) cover the last ${esc(d.theme_months)} months, longer than the lists in A and G. They are based on OpenAlex keywords; the themes and the grouping rules were defined for this page.`,
+    `The box plot (C) ${d.dist_cutoff ? `covers works published on or before ${esc(d.dist_cutoff)}, so that each has had at least two years to be cited` : 'covers all works with an FWCI'}. Works are grouped by the field of their main topic. Fields with fewer than 10 works have no box of their own but count in “All works”. Whiskers reach up to 1.5 times the box width.`,
+    `The most cited papers (D) are articles and reviews among the 10% most cited works of their subfield, year and type, as calculated by OpenAlex. They cover the time from the first article or review in the OpenAlex record (${esc(d.top_since)}) to ${esc(d.dist_cutoff)}, so that each has had at least 24 months to be cited. Reviews are compared with other reviews, which are often highly cited, so a review can have many citations and still not be listed. Book chapters, editorials and other types are left out.`,
+    'The “Rank by” menu in D changes only the order, not which papers are listed. Citations per year are all citations so far, divided by the years since publication; they do not take the field or the type of paper into account. FWCI does, but it counts citations only up to three years after the year of publication, so papers with a lasting impact can rank higher by citations than by FWCI.',
+    `The “Show” menu in D filters the papers by ${esc(d.name.split(' ')[0])}’s place in the author list: first or last author, or co-author (any other position). If the list ends with a study group or consortium, the last named person is treated as the last author.`,
+    `Research themes (E) cover the last ${esc(d.theme_months)} months, longer than the lists in A and F. They are based on OpenAlex keywords; the themes and the grouping rules were defined for this page.`,
     'Citation-based numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.'
-  ].map(x => `<li>${x}</li>`).join('');
+  ]);
   document.querySelectorAll('.cut').forEach(p => p.textContent = d.dist_cutoff ? `Works published on or before ${d.dist_cutoff} (2+ years old).` : '');
   $('foot').textContent = `Data: OpenAlex (CC0) · retrieved ${d.generated}`;
 }
@@ -547,6 +560,7 @@ $('b-top').addEventListener('click', () => { S.top.all = !S.top.all; if (D) topT
 $('b-more').addEventListener('click', () => { S.new.all = !S.new.all; if (D) latest(); });
 
 // ---- Box plots
+/*shared:boxplot*/
 function q(s, p) { const i = (s.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return s[lo] + (s[hi] - s[lo]) * (i - lo); }
 function stats(v) {
   const s = v.filter(x => x != null).slice().sort((a, b) => a - b);
@@ -581,17 +595,14 @@ function boxplot(svg, key, opt) {
   svg.setAttribute('height', H);
   svg.innerHTML = h;
 }
+/*end:boxplot*/
 function boxes() {
   if (!D || !D.dist) return;
-  const fmax = Math.max(1, ...D.dist[0].fwci.filter(x => x != null));
-  const cap = [2, 5, 10, 20, 50, 100, 200, 500].find(t => t >= fmax) || fmax;
-  boxplot($('bp-fwci'), 'fwci', { map: v => v, tf: v => Math.log10(1 + v), min: 0, max: cap, ref: 1,
-    ticks: [0, 1, 2, 5, 10, 20, 50, 100, 200, 500].filter(t => t <= cap), narrowTicks: [0, 1, 5, 20, 100, 500], fmt: v => v.toFixed(2) });
   boxplot($('bp-pct'), 'pct', { map: v => v == null ? null : v * 100, tf: v => v, min: 0, max: 100, ref: 75,
     ticks: [0, 25, 50, 75, 100], narrowTicks: [0, 50, 100], fmt: v => v.toFixed(0) + 'th' });
 }
 const bpObs = new ResizeObserver(() => boxes());
-bpObs.observe($('bp-fwci').parentElement);
+bpObs.observe($('bp-pct').parentElement);
 
 $('b-cit').addEventListener('click', () => { metric = 'citations'; if (D) chart(); });
 $('b-wor').addEventListener('click', () => { metric = 'works'; if (D) chart(); });
