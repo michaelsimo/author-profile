@@ -440,7 +440,7 @@ function render(d) {
     `Research themes (E) cover the last ${esc(d.theme_months)} months, longer than the lists in A and F. They are based on OpenAlex keywords; the themes and the grouping rules were defined for this page.`,
     'Citation-based numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.'
   ]);
-  document.querySelectorAll('.cut').forEach(p => p.textContent = d.dist_cutoff ? `Articles and reviews published on or before ${d.dist_cutoff} (2+ years old).` : '');
+  document.querySelectorAll('.cut').forEach(p => p.textContent = d.dist_cutoff ? `Includes only articles and reviews, published on or before ${d.dist_cutoff} (2+ years old).` : '');
   $('foot').textContent = `Data: OpenAlex (CC0) · retrieved ${d.generated}`;
 }
 

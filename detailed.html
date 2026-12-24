@@ -425,7 +425,7 @@ function boxes() {
 }
 document.addEventListener('accent', boxes);
 new ResizeObserver(boxes).observe($('bp-fwci').parentElement);
-$('cut').textContent = `Articles and reviews published on or before ${D.dist_cutoff} (2+ years old).`;
+$('cut').textContent = `Includes only articles and reviews, published on or before ${D.dist_cutoff} (2+ years old).`;
 
 $('name').textContent = D.name;
 $('inst').textContent = D.institution;
