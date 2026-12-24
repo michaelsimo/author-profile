@@ -283,6 +283,7 @@ $('b-all').addEventListener('click', () => { S.all.all = !S.all.all; table(); })
 // ---- C: citations over time
 {
   const NOW = +D.generated.slice(0, 4), FROM = D.counts_from, MAX = 6, START = 5, CONTEXT = 40;
+  const ALSO = ['https://openalex.org/W3093613781'];  // ticked at the start as well: Sharma 2021, comorbidity indices
   const cited = D.works.filter(w => w.cited_by > 0);  // most cited first
   cited.forEach(w => { w.now = w.by_year[NOW] || 0; });
   const by = new Map(cited.map(w => [w.id, w]));
@@ -293,11 +294,11 @@ $('b-all').addEventListener('click', () => { S.all.all = !S.all.all; table(); })
   const textW = t => { ctx.font = '500 12px Inter, sans-serif'; return ctx.measureText(t).width + 4; };
   const C = filterSet('c', ['type', 'position', 'from', 'to'], cited, $('lc-reset'), () => { S.cit.all = false; choose(); list(); draw(); }, { type: 'ar' });
 
-  // Start with the most cited ones. Own picks stay as long as they match the filters
+  // Start with the most cited ones and those in ALSO. Own picks stay as long as they match the filters
   function choose() {
     const match = C.list(), ids = new Set(match.map(w => w.id));
     if (picked) sel.forEach((c, id) => { if (!ids.has(id)) sel.delete(id); });
-    if (!picked || !sel.size) { picked = false; sel = new Map(match.slice(0, START).map((w, i) => [w.id, i + 1])); }
+    if (!picked || !sel.size) { picked = false; sel = new Map(match.filter((w, i) => i < START || ALSO.includes(w.id)).slice(0, MAX).map((w, i) => [w.id, i + 1])); }
   }
   function points(w) {
     const age = view.x === 'age', out = [], counted = Object.keys(w.by_year).map(Number);
