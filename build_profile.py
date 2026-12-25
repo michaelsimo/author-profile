@@ -73,14 +73,13 @@ PUB_TYPES = "article|review|book-chapter|book|letter|editorial"
 YEARS_SHOWN = 15
 TOP_TYPES = ("article", "review")  # OpenAlex types in the box plots and the list of most cited papers
 # Items OpenAlex types as articles but that are not journal papers: Zenodo deposits
-# (protocols, instruments) and PubMed-only records. They don't count as
-# "articles and reviews" anywhere (box plots, most cited papers, the detailed page's filter).
-NOT_ARTICLE_SOURCES = {"https://openalex.org/S4306400562",   # Zenodo
-                       "https://openalex.org/S4306525036"}   # PubMed
+# (protocols, instruments). They don't count as "articles and reviews" anywhere
+# (box plots, most cited papers, the detailed page's filter).
+NOT_ARTICLE_SOURCES = {"https://openalex.org/S4306400562"}   # Zenodo
 
 
 def is_article(w):
-    """An article or review that is not a Zenodo deposit or a PubMed-only record."""
+    """An article or review that is not a Zenodo deposit."""
     src = ((w.get("primary_location") or {}).get("source") or {}).get("id")
     return w.get("type") in TOP_TYPES and src not in NOT_ARTICLE_SOURCES
 SEL = "id,doi,title,display_name,publication_year,publication_date,type,fwci,cited_by_count,primary_location"
