@@ -188,7 +188,7 @@ const INFO = {
 // ---- Filters. Each field of a filter state has a test; an empty value lets everything pass
 const NONE = '(none)', MISSING = 'Not given in OpenAlex';
 const TEST = {
-  type: (w, v) => v === 'ar' ? w.type === 'article' || w.type === 'review' : w.type === v,
+  type: (w, v) => v === 'ar' ? w.ar : w.type === v,
   position: (w, v) => v === 'fl' ? w.position !== 'co' : w.position === v,
   aff: (w, v) => v === NONE ? !w.affiliations.length : w.affiliations.includes(v),
   venue: (w, v) => v === NONE ? !w.venue : w.venue === v,
@@ -453,6 +453,7 @@ notes([
   'Top 10% of their field: among the 10% most cited works of the same subfield, year and type, as calculated by OpenAlex. This list also includes recent publications and all types, so it can differ from the most cited papers on the profile page.',
   'Research themes are based on OpenAlex keywords, grouped by the same rules as on the profile page. A publication can have several themes, or none.',
   `Citations over time (C) covers publications with at least one citation. OpenAlex counts a citation in the year in which the citing work was published.`,
+  '“Articles and reviews” leaves out items that OpenAlex types as articles but that are not journal papers: deposits on Zenodo (such as study protocols and questionnaires) and records listed only under PubMed. They still show under “All types”. The box plots and the list of most cited papers on the profile page leave them out too.',
   `The box plot of FWCI by field (A) covers articles and reviews published on or before ${esc(D.dist_cutoff)}, so that each has had at least two years to be cited. The filters in B and C do not change it. Papers are grouped by the field of their main topic. Fields with fewer than 10 papers have no box of their own but count in “All papers”. Whiskers reach up to 1.5 times the box width.`,
   'Citation-based numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.'
 ]);

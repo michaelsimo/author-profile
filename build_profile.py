@@ -72,6 +72,17 @@ API = "https://api.openalex.org"
 PUB_TYPES = "article|review|book-chapter|book|letter|editorial"
 YEARS_SHOWN = 15
 TOP_TYPES = ("article", "review")  # OpenAlex types in the box plots and the list of most cited papers
+# Items OpenAlex types as articles but that are not journal papers: Zenodo deposits
+# (protocols, instruments) and PubMed-only records. They don't count as
+# "articles and reviews" anywhere (box plots, most cited papers, the detailed page's filter).
+NOT_ARTICLE_SOURCES = {"https://openalex.org/S4306400562",   # Zenodo
+                       "https://openalex.org/S4306525036"}   # PubMed
+
+
+def is_article(w):
+    """An article or review that is not a Zenodo deposit or a PubMed-only record."""
+    src = ((w.get("primary_location") or {}).get("source") or {}).get("id")
+    return w.get("type") in TOP_TYPES and src not in NOT_ARTICLE_SOURCES
 SEL = "id,doi,title,display_name,publication_year,publication_date,type,fwci,cited_by_count,primary_location"
 
 
@@ -220,6 +231,7 @@ def detailed_rows(works, me):
             per_year=round(per_year(w), 2) if w.get("publication_date") else None,
             affiliations=sorted({i["display_name"] for x in own for i in x.get("institutions") or []}),
             journal=src.get("type") == "journal",
+            ar=is_article(w),
             themes=sorted({t for t in (theme_of(kw["display_name"]) for kw in w.get("keywords") or []) if t}),
             top10=bool((w.get("citation_normalized_percentile") or {}).get("is_in_top_10_percent")),
             by_year=years,
@@ -289,7 +301,8 @@ def main():
         cutoff = today.replace(year=today.year - 2).isoformat()
     except ValueError:  # 29 February
         cutoff = (today - dt.timedelta(days=730)).isoformat()
-    pool = all_works(f"{wf},type:{'|'.join(TOP_TYPES)},to_publication_date:{cutoff}", "id,fwci,citation_normalized_percentile,primary_topic", k)
+    pool = all_works(f"{wf},type:{'|'.join(TOP_TYPES)},to_publication_date:{cutoff}", "id,type,fwci,citation_normalized_percentile,primary_topic,primary_location", k)
+    pool = [w for w in pool if is_article(w)]
     byf = {}
     for w in pool:
         if w.get("fwci") is None:
@@ -308,6 +321,7 @@ def main():
     #    from the first article or review up to the cutoff.
     eligible = all_works(f"{wf},type:{'|'.join(TOP_TYPES)},to_publication_date:{cutoff}",
                          SEL + ",authorships,citation_normalized_percentile", k)
+    eligible = [w for w in eligible if is_article(w)]
     top_since = min((w["publication_date"] for w in eligible), default=cutoff)
     top10pct = [w for w in eligible if (w.get("citation_normalized_percentile") or {}).get("is_in_top_10_percent")]
     top10pct.sort(key=lambda w: w["publication_date"], reverse=True)
