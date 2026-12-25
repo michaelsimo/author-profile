@@ -115,13 +115,21 @@ def clean_venue(name):
     return re.sub(r"\s*\(CERN European Organization for Nuclear Research\)", "", name or "")
 
 
+# Journals OpenAlex is missing for some papers (reported to OpenAlex, not fixed yet).
+# The page shows these names and treats them as journals; citations and FWCI are unchanged.
+VENUE_FIX = {
+    "https://openalex.org/W43409131": "SJWEH Supplements",       # job strain paper, 2008
+    "https://openalex.org/W109200012": "La Medicina del Lavoro",  # NEXT paper, 2006
+}
+
+
 def work_row(w, me=frozenset()):
     src = ((w.get("primary_location") or {}).get("source") or {})
     row = {
         "title": w.get("title") or w.get("display_name") or "(untitled)",
         "year": w.get("publication_year"),
         "date": w.get("publication_date"),
-        "venue": clean_venue(src.get("display_name")),
+        "venue": VENUE_FIX.get(w.get("id")) or clean_venue(src.get("display_name")),
         "type": w.get("type"),
         "fwci": w.get("fwci"),
         "cited_by": w.get("cited_by_count"),
@@ -229,7 +237,7 @@ def detailed_rows(works, me):
             position=author_position(w, me),
             per_year=round(per_year(w), 2) if w.get("publication_date") else None,
             affiliations=sorted({i["display_name"] for x in own for i in x.get("institutions") or []}),
-            journal=src.get("type") == "journal",
+            journal=src.get("type") == "journal" or w["id"] in VENUE_FIX,
             ar=is_article(w),
             themes=sorted({t for t in (theme_of(kw["display_name"]) for kw in w.get("keywords") or []) if t}),
             top10=bool((w.get("citation_normalized_percentile") or {}).get("is_in_top_10_percent")),
