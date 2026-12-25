@@ -7,7 +7,7 @@ An author profile built from OpenAlex data for author record
   with filters, citations over time) are the page templates; `build_profile.py`
   fills them with data. Parts both pages use are kept in `index.html` only.
 - `.github/workflows/update-profile.yml` rebuilds both pages every
-  Monday and publishes them with GitHub Pages. Use **Actions → Update author
+  Friday at 06:00 Zurich time and publishes them with GitHub Pages. Use **Actions → Update author
   profile → Run workflow** to refresh it by hand.
 - The OpenAlex API key is stored as the repository secret `OPENALEX_API_KEY`.
 
