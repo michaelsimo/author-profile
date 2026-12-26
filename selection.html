@@ -62,7 +62,7 @@ fieldset{border:0;margin:0;padding:0}
     <label>Author position<select id="pos"><option value="">Any</option><option value="lead">First or last</option></select></label>
     <label>Since<select id="since"><option value="0">Any year</option></select></label>
     <label>Type<select id="kind"></select></label>
-    <label>Show<select id="only"><option value="">All</option><option value="yes">Ticked only</option><option value="new">New, not in the CV yet</option></select></label>
+    <label>Show<select id="only"><option value="">All</option><option value="yes">Ticked only</option><option value="new">New papers</option></select></label>
   </div>
   <div class="sum"><span id="count" role="status">Loading the publications</span><span class="row" style="margin:0"><button id="all">Tick all shown</button><button id="reset">Clear filters</button></span></div>
   <fieldset id="list" aria-label="Publications"></fieldset>
@@ -100,7 +100,7 @@ const shown=()=>{
 const draw=()=>{
   const s=shown();let year=0;
   $('count').textContent=`${s.length} of ${pubs.length} shown`;
-  $('list').innerHTML=s.map(p=>(p.year!==year?`<h2>${year=p.year}</h2>`:'')+`<label class="pub"><input type="checkbox" id="p-${esc(p.key)}" data-key="${esc(p.key)}"${picked.has(p.key)?' checked':''}><span style="color:inherit;font-size:inherit"><b>${esc(p.title)}</b><span>${esc(p.authors)}</span><span>${esc([p.fresh?'new, not in the CV yet':'',p.source,p.lead?'first or last author':'',p.kind==='article'?'':KINDS[p.kind]].filter(Boolean).join(' · '))}</span></span></label>`).join('')||'<p class="empty">Nothing matches. Clear a filter or try another word.</p>';
+  $('list').innerHTML=s.map(p=>(p.year!==year?`<h2>${year=p.year}</h2>`:'')+`<label class="pub"><input type="checkbox" id="p-${esc(p.key)}" data-key="${esc(p.key)}"${picked.has(p.key)?' checked':''}><span style="color:inherit;font-size:inherit"><b>${esc(p.title)}</b><span>${esc(p.authors)}</span><span>${esc([p.fresh?'new':'',p.source,p.lead?'first or last author':'',p.kind==='article'?'':KINDS[p.kind]].filter(Boolean).join(' · '))}</span></span></label>`).join('')||'<p class="empty">Nothing matches. Clear a filter or try another word.</p>';
   $('all').disabled=!s.some(p=>!picked.has(p.key));
 };
 const chips=()=>{$('themes').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button id="t-${k}" data-t="${k}" aria-pressed="${on.has(k)}">${esc(t)}<small>${pubs.filter(p=>p.themes.includes(k)).length}</small></button>`).join('')};
