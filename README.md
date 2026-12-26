@@ -9,6 +9,10 @@ An author profile built from OpenAlex data for author record
 - `.github/workflows/update-profile.yml` rebuilds both pages every
   Friday at 06:00 Zurich time and publishes them with GitHub Pages. Use **Actions → Update author
   profile → Run workflow** to refresh it by hand.
+- `selection.html` becomes `/selection/`: a page to filter the publications and tick
+  the ones for the short CV. `selection.json` is written by the CV repository
+  (`tools/selection_data.py` there); works that are newer than it are added at each
+  rebuild. The ticks stay in the browser until they are sent to the CV repository.
 - The OpenAlex API key is stored as the repository secret `OPENALEX_API_KEY`.
 
 Data: OpenAlex (CC0).
