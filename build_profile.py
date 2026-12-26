@@ -13,6 +13,7 @@ Writes, next to this script (or into --out):
     profile.html            index.html with the data embedded; publish it as index.html
     detailed-analysis.html  detailed.html with its data embedded: all publications
                             with filters, and citations over time
+    selection/              selection.html and its list of papers
 
 Colours, tables and other parts that both pages use live in index.html between
 "shared:NAME" and "end:NAME"; detailed.html takes them from there with "use:NAME".
@@ -25,6 +26,7 @@ import datetime as dt
 import json
 import os
 import re
+import shutil
 import sys
 import time
 import urllib.error
@@ -247,6 +249,53 @@ def detailed_rows(works, me):
     return rows
 
 
+def initials(name):
+    """"Ann-Kathrin M. Gerber" -> "Gerber, A.-K. M.", as APA prints it."""
+    parts = name.split()
+    i = len(parts) - 1
+    while i > 1 and parts[i - 1].lower() in PARTICLES:
+        i -= 1
+    given = " ".join("-".join(p[0].upper() + "." for p in part.split("-") if p) for part in parts[:i])
+    return f"{' '.join(parts[i:])}, {given}" if given else " ".join(parts[i:])
+
+
+def with_new_works(listed, works, me):
+    """The list for selection.html: selection.json, made by the CV repository, plus
+    journal articles and Zenodo works that OpenAlex has and that list does not know."""
+    squash = lambda t: re.sub(r"[\W_]", "", t.lower())
+    known, titles = set(listed["known"]), {squash(w["title"]) for w in listed["works"]}
+    keys = {title: key for key, title in listed["themes"].items()}
+    new = []
+    for w in works:
+        wid, doi = short_id(w["id"]), (w.get("doi") or "").replace("https://doi.org/", "").lower()
+        src = (w.get("primary_location") or {}).get("source") or {}
+        zenodo = src.get("id") in NOT_ARTICLE_SOURCES
+        if not (zenodo or (is_article(w) and src.get("type") == "journal" and doi)):
+            continue
+        title = re.sub(r"<[^>]+>", "", w.get("title") or "")
+        if wid in known or doi in known or squash(title) in titles:
+            continue
+        b = w.get("biblio") or {}
+        names = [initials((x.get("author") or {}).get("display_name") or "Unknown") for x in w["authorships"]]
+        if len(names) > 20:
+            names = names[:19] + ["… " + names[-1]]
+        elif len(names) > 1:
+            names[-1] = "& " + names[-1]
+        first, last = b.get("first_page"), b.get("last_page")
+        new.append({
+            "key": wid, "id": wid, "fresh": True, "year": w["publication_year"],
+            "kind": "open" if zenodo else "article", "lead": author_position(w, me) != "co",
+            "themes": sorted({keys[t] for t in (theme_of(kw["display_name"]) for kw in w.get("keywords") or []) if t in keys}),
+            "authors": ", ".join(names), "title": title, "source": clean_venue(src.get("display_name")),
+            "volume": (b.get("volume") or "") + (f"({b['issue']})" if b.get("issue") else ""),
+            "pages": f"{first}–{last}" if first and last and first != last else first or "",
+            "link": f"https://doi.org/{doi}" if doi else w["id"],
+        })
+    # the page needs no "known"
+    return {"themes": listed["themes"],
+            "works": sorted(new + listed["works"], key=lambda w: (-w["year"], w["authors"].lower()))}
+
+
 def with_shared(page, source):
     """Fill "use:NAME" in page with the part of source marked "shared:NAME" ... "end:NAME"."""
     def part(m):
@@ -381,7 +430,7 @@ def main():
     }
 
     # 6. The detailed page: every work in the record
-    everything = all_works(wf, SEL + ",authorships,citation_normalized_percentile,keywords,counts_by_year", k)
+    everything = all_works(wf, SEL + ",authorships,citation_normalized_percentile,keywords,counts_by_year,biblio", k)
     for w in everything:
         complete_authors(w, k)
     works = detailed_rows(everything, rec["id"])
@@ -404,7 +453,14 @@ def main():
         detail = with_shared(f.read(), profile)
     write_page(os.path.join(a.out, "profile.html"), profile, data)
     write_page(os.path.join(a.out, "detailed-analysis.html"), detail, detailed)
-    print(f"Wrote data.json, profile.html and detailed-analysis.html to {a.out}")
+    # 7. The page where papers for the short CV are ticked
+    with open(os.path.join(here, "selection.json"), encoding="utf-8") as f:
+        choice = with_new_works(json.load(f), everything, rec["id"])
+    os.makedirs(os.path.join(a.out, "selection"), exist_ok=True)
+    with open(os.path.join(a.out, "selection", "selection.json"), "w", encoding="utf-8") as f:
+        json.dump(choice, f, ensure_ascii=False)
+    shutil.copy(os.path.join(here, "selection.html"), os.path.join(a.out, "selection", "index.html"))
+    print(f"Wrote data.json, profile.html, detailed-analysis.html and selection/ to {a.out}")
     t = data["totals"]
     print(f"{aid} · {t['works']} works · {t['citations']} citations · h={t['h_index']} · i10={t['i10_index']}")
 
