@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "author_id": "A5070201115",
   "orcid": "0000-0003-2349-7219",
   "name": "Michael Simon",
@@ -7,7 +7,7 @@
   "type_filter": "article|review|book-chapter|book|letter|editorial",
   "totals": {
     "works": 255,
-    "citations": 7292,
+    "citations": 7302,
     "h_index": 41,
     "i10_index": 100
   },
@@ -30,7 +30,7 @@
     {
       "year": 2015,
       "works": 38,
-      "citations": 146
+      "citations": 147
     },
     {
       "year": 2016,
@@ -55,12 +55,12 @@
     {
       "year": 2020,
       "works": 15,
-      "citations": 534
+      "citations": 535
     },
     {
       "year": 2021,
       "works": 26,
-      "citations": 647
+      "citations": 648
     },
     {
       "year": 2022,
@@ -75,17 +75,17 @@
     {
       "year": 2024,
       "works": 10,
-      "citations": 886
+      "citations": 887
     },
     {
       "year": 2025,
       "works": 23,
-      "citations": 975
+      "citations": 979
     },
     {
       "year": 2026,
       "works": 31,
-      "citations": 1085
+      "citations": 1087
     }
   ],
   "themes": [
@@ -474,7 +474,7 @@
   ],
   "theme_months": 24,
   "theme_works": 47,
-  "latest_since": "2025-12-25",
+  "latest_since": "2025-12-26",
   "latest": [
     {
       "title": "Presenteeism in homecare employees and its association with organizational factors and quality of care: A national multicenter, cross-sectional study",
@@ -1186,45 +1186,12 @@
       ]
     },
     {
-      "title": "Adaptation and Psychometric Evaluation of a Patient Safety Culture Instrument for Home Care—A Multicentre Cross‐Sectional Study",
-      "year": 2026,
-      "date": "2026-01-09",
-      "venue": "Journal of Advanced Nursing",
-      "type": "article",
-      "fwci": 0.0,
-      "cited_by": 0,
-      "doi": "10.1111/jan.70479",
-      "id": "https://openalex.org/W7119748218",
-      "authors": [
-        {
-          "name": "Tania Martins",
-          "me": false
-        },
-        {
-          "name": "Julie Bucher Andary",
-          "me": false
-        },
-        {
-          "name": "David Bellagamba",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        }
-      ]
-    },
-    {
       "title": "Understanding a Complex Intervention to Reduce Unplanned Hospitalizations From Nursing Homes: Process Evaluation of INTERCARE",
       "year": 2026,
-      "date": "2026-01-01",
+      "date": "2026-01-11",
       "venue": "Health Science Reports",
       "type": "article",
-      "fwci": 5.3902,
+      "fwci": 5.3409,
       "cited_by": 2,
       "doi": "10.1002/hsr2.71748",
       "id": "https://openalex.org/W7121137840",
@@ -1267,6 +1234,39 @@
         },
         {
           "name": "Thekla Brunkert",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Adaptation and Psychometric Evaluation of a Patient Safety Culture Instrument for Home Care—A Multicentre Cross‐Sectional Study",
+      "year": 2026,
+      "date": "2026-01-09",
+      "venue": "Journal of Advanced Nursing",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.1111/jan.70479",
+      "id": "https://openalex.org/W7119748218",
+      "authors": [
+        {
+          "name": "Tania Martins",
+          "me": false
+        },
+        {
+          "name": "Julie Bucher Andary",
+          "me": false
+        },
+        {
+          "name": "David Bellagamba",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Franziska Zúñiga",
           "me": false
         }
       ]
@@ -1645,7 +1645,7 @@
         }
       ],
       "role": "co",
-      "per_year": 5.82
+      "per_year": 5.81
     },
     {
       "title": "Nursing care left undone in psychiatric hospitals and its association with nurse staffing: A cross‐sectional multi‐centre study in Switzerland",
@@ -1692,8 +1692,8 @@
       "date": "2023-08-05",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 7.5551,
-      "cited_by": 42,
+      "fwci": 7.6885,
+      "cited_by": 43,
       "doi": "10.1016/j.ijnurstu.2023.104583",
       "id": "https://openalex.org/W4385605948",
       "authors": [
@@ -1715,7 +1715,7 @@
         }
       ],
       "role": "fl",
-      "per_year": 12.39
+      "per_year": 12.68
     },
     {
       "title": "Care coordination in homecare and its relationship with quality of care: A national multicenter cross-sectional study",
@@ -1758,7 +1758,7 @@
         }
       ],
       "role": "co",
-      "per_year": 6.75
+      "per_year": 6.74
     },
     {
       "title": "Administrative burden in Swiss nursing homes and its association with care workers’ outcomes—a multicenter cross-sectional study",
@@ -1766,8 +1766,8 @@
       "date": "2023-06-02",
       "venue": "BMC Geriatrics",
       "type": "article",
-      "fwci": 4.2129,
-      "cited_by": 34,
+      "fwci": 4.4564,
+      "cited_by": 36,
       "doi": "10.1186/s12877-023-04022-w",
       "id": "https://openalex.org/W4379197684",
       "authors": [
@@ -1801,7 +1801,7 @@
         }
       ],
       "role": "co",
-      "per_year": 9.54
+      "per_year": 10.09
     },
     {
       "title": "Identifying work‐related factors associated with work–family conflict of care workers in nursing homes: A cross‐sectional study",
@@ -1809,7 +1809,7 @@
       "date": "2023-05-20",
       "venue": "Journal of Advanced Nursing",
       "type": "article",
-      "fwci": 3.2489,
+      "fwci": 3.2324,
       "cited_by": 16,
       "doi": "10.1111/jan.15704",
       "id": "https://openalex.org/W4377157369",
@@ -1875,8 +1875,8 @@
       "date": "2023-02-09",
       "venue": "BMC Health Services Research",
       "type": "article",
-      "fwci": 3.5815,
-      "cited_by": 20,
+      "fwci": 3.7541,
+      "cited_by": 21,
       "doi": "10.1186/s12913-023-09146-8",
       "id": "https://openalex.org/W4319729411",
       "authors": [
@@ -1910,7 +1910,7 @@
         }
       ],
       "role": "co",
-      "per_year": 5.16
+      "per_year": 5.42
     },
     {
       "title": "The Interaction Between Leadership, the Patient-to-Nurse Ratio and Nurses’ Work-Life Balance in the Psychiatric Inpatient Setting in Switzerland: A Secondary Data Analysis of Cross-Sectional Data",
@@ -1945,7 +1945,7 @@
         }
       ],
       "role": "fl",
-      "per_year": 8.69
+      "per_year": 8.68
     },
     {
       "title": "Methodological approaches to study context in intervention implementation studies: an evidence gap map",
@@ -1984,7 +1984,7 @@
         }
       ],
       "role": "co",
-      "per_year": 13.4
+      "per_year": 13.39
     },
     {
       "title": "The SMILe integrated care model in allogeneic SteM cell TransplantatIon faciLitated by eHealth: a protocol for a hybrid effectiveness-implementation randomised controlled trial",
@@ -2256,10 +2256,10 @@
     {
       "title": "Patient and healthcare professional eHealth literacy and needs for systemic sclerosis support: a mixed methods study",
       "year": 2021,
-      "date": "2021-09-01",
+      "date": "2021-09-02",
       "venue": "RMD Open",
       "type": "article",
-      "fwci": 3.4641,
+      "fwci": 3.4588,
       "cited_by": 30,
       "doi": "10.1136/rmdopen-2021-001783",
       "id": "https://openalex.org/W3196357497",
@@ -2337,7 +2337,7 @@
         }
       ],
       "role": "fl",
-      "per_year": 13.49
+      "per_year": 13.48
     },
     {
       "title": "The association between nurse staffing and inpatient mortality: A shift-level retrospective longitudinal study",
@@ -2376,7 +2376,7 @@
         }
       ],
       "role": "fl",
-      "per_year": 17.29
+      "per_year": 17.28
     },
     {
       "title": "Electronic Health Record Use in Swiss Nursing Homes and Its Association With Implicit Rationing of Nursing Care Documentation: Multicenter Cross-sectional Survey Study",
@@ -2442,7 +2442,7 @@
         }
       ],
       "role": "fl",
-      "per_year": 29.5
+      "per_year": 29.49
     },
     {
       "title": "Strengthening tRansparent reporting of reseArch on uNfinished nursing CARE: The RANCARE guideline",
@@ -2524,7 +2524,7 @@
         }
       ],
       "role": "co",
-      "per_year": 11.27
+      "per_year": 11.26
     },
     {
       "title": "Trends and variability of implicit rationing of care across time and shifts in an acute care hospital: A longitudinal study",
@@ -2611,10 +2611,10 @@
     {
       "title": "A Contextual Analysis to Explore Barriers and Facilitators of Pain Management in Swiss Nursing Homes",
       "year": 2020,
-      "date": "2020-01-01",
+      "date": "2020-01-03",
       "venue": "Journal of Nursing Scholarship",
       "type": "article",
-      "fwci": 3.1747,
+      "fwci": 3.1603,
       "cited_by": 28,
       "doi": "10.1111/jnu.12508",
       "id": "https://openalex.org/W2997573579",
@@ -2676,7 +2676,7 @@
         }
       ],
       "role": "fl",
-      "per_year": 5.76
+      "per_year": 5.75
     },
     {
       "title": "Preventable hospitalizations from ambulatory care sensitive conditions in nursing homes: evidence from Switzerland",
@@ -2817,7 +2817,7 @@
         }
       ],
       "role": "fl",
-      "per_year": 4.71
+      "per_year": 4.7
     },
     {
       "title": "Patient readiness for hospital discharge and its relationship to discharge preparation and structural factors: A cross-sectional study",
@@ -2899,8 +2899,8 @@
       "date": "2018-07-04",
       "venue": "BMC Health Services Research",
       "type": "review",
-      "fwci": 4.5334,
-      "cited_by": 556,
+      "fwci": 4.5272,
+      "cited_by": 557,
       "doi": "10.1186/s12913-018-3335-z",
       "id": "https://openalex.org/W2810576341",
       "authors": [
@@ -2926,7 +2926,7 @@
         }
       ],
       "role": "co",
-      "per_year": 65.59
+      "per_year": 65.69
     },
     {
       "title": "Work schedule flexibility is associated with emotional exhaustion among registered nurses in Swiss hospitals: A cross-sectional study",
@@ -2969,7 +2969,7 @@
         }
       ],
       "role": "fl",
-      "per_year": 11.89
+      "per_year": 11.88
     },
     {
       "title": "Patient-centered care, nurse work environment and implicit rationing of nursing care in Swiss acute care hospitals: A cross-sectional multi-center study",
@@ -3000,7 +3000,7 @@
         }
       ],
       "role": "fl",
-      "per_year": 11.34
+      "per_year": 11.33
     },
     {
       "title": "Are nursing home care workers' health and presenteeism associated with implicit rationing of care? A cross-sectional multi-site study",
@@ -3051,8 +3051,8 @@
       "date": "2016-03-31",
       "venue": "International Journal of Nursing Studies",
       "type": "review",
-      "fwci": 4.8329,
-      "cited_by": 374,
+      "fwci": 4.8624,
+      "cited_by": 375,
       "doi": "10.1016/j.ijnurstu.2016.03.012",
       "id": "https://openalex.org/W2331934796",
       "authors": [
@@ -3094,7 +3094,7 @@
         }
       ],
       "role": "fl",
-      "per_year": 34.84
+      "per_year": 34.92
     },
     {
       "title": "Is single room hospital accommodation associated with differences in healthcare-associated infection, falls, pressure ulcers or medication errors? A natural experiment with non-equivalent controls",
@@ -3180,7 +3180,7 @@
         }
       ],
       "role": "co",
-      "per_year": 16.36
+      "per_year": 16.35
     },
     {
       "title": "Care workers health in Swiss nursing homes and its association with psychosocial work environment: A cross-sectional study",
@@ -3223,7 +3223,7 @@
         }
       ],
       "role": "co",
-      "per_year": 7.16
+      "per_year": 7.15
     },
     {
       "title": "Association of 12 h shifts and nurses’ job satisfaction, burnout and intention to leave: findings from a cross-sectional study of 12 European countries",
@@ -3258,7 +3258,7 @@
         }
       ],
       "role": "co",
-      "per_year": 55.55
+      "per_year": 55.54
     },
     {
       "title": "The relationship of staffing and work environment with implicit rationing of nursing care in Swiss nursing homes – A cross-sectional study",
@@ -3446,7 +3446,7 @@
         }
       ],
       "role": "co",
-      "per_year": 39.19
+      "per_year": 39.18
     },
     {
       "title": "Reliability and Validity of the NDNQI® Injury Falls Measure",
@@ -3520,8 +3520,8 @@
       "date": "2012-11-09",
       "venue": "Journal of Patient Safety",
       "type": "article",
-      "fwci": 11.7431,
-      "cited_by": 336,
+      "fwci": 11.7306,
+      "cited_by": 337,
       "doi": "10.1097/pts.0b013e3182699b64",
       "id": "https://openalex.org/W2019750641",
       "authors": [
@@ -3563,7 +3563,7 @@
         }
       ],
       "role": "co",
-      "per_year": 23.79
+      "per_year": 23.85
     },
     {
       "title": "Routine development of objectively derived search strategies",
@@ -3571,8 +3571,8 @@
       "date": "2012-02-29",
       "venue": "Systematic Reviews",
       "type": "article",
-      "fwci": 2.6767,
-      "cited_by": 119,
+      "fwci": 2.8328,
+      "cited_by": 120,
       "doi": "10.1186/2046-4053-1-19",
       "id": "https://openalex.org/W2149557260",
       "authors": [
@@ -3594,7 +3594,7 @@
         }
       ],
       "role": "fl",
-      "per_year": 8.03
+      "per_year": 8.1
     },
     {
       "title": "Midnight census revisited: Reliability of patient day measurements in US hospital units",
@@ -3877,20 +3877,20 @@
     }
   ],
   "top_since": "2004-10-01",
-  "dist_cutoff": "2024-12-25",
+  "dist_cutoff": "2024-12-26",
   "dist": [
     {
       "name": "All papers",
       "pct": [
         0.99978259,
         0.99874948,
-        0.98484848,
+        0.98496241,
         0.99549055,
         0.98887529,
         0.92173913,
         0.98296013,
         0.98293555,
-        0.98169755,
+        0.98251029,
         0.91802371,
         0.94585153,
         0.95657983,
@@ -3904,10 +3904,10 @@
         0.87764418,
         0.89262698,
         0.87977478,
-        0.86446737,
+        0.86251897,
         0.83056314,
         0.83342484,
-        0.86904165,
+        0.86910732,
         0.54269175,
         0.0,
         0.65381282,
@@ -3918,7 +3918,7 @@
         0.0,
         0.0,
         0.0,
-        0.97086926,
+        0.97087605,
         0.98504819,
         0.99625091,
         0.97408854,
@@ -3926,7 +3926,7 @@
         0.97828854,
         0.94083053,
         0.78582202,
-        0.86835267,
+        0.86909125,
         0.47544643,
         0.94179688,
         0.86520373,
@@ -3934,7 +3934,7 @@
         0.71462195,
         0.74661326,
         0.66357752,
-        0.95896165,
+        0.96253633,
         0.91937624,
         0.73152174,
         0.91684508,
@@ -3947,7 +3947,7 @@
         0.85087371,
         0.92327044,
         0.89835862,
-        0.91587869,
+        0.91568285,
         0.84163876,
         0.8755626,
         0.90324339,
@@ -3967,14 +3967,14 @@
         0.70818869,
         0.51006786,
         0.0,
-        0.59164057,
+        0.58962213,
         0.53756983,
         0.0,
         0.5462793,
         0.76563634,
         0.53487557,
         0.0,
-        0.40239647,
+        0.4018816,
         0.28109173,
         0.0,
         0.0,
@@ -3985,32 +3985,32 @@
         0.96799717,
         0.97386688,
         0.91540724,
-        0.64357198,
+        0.64280216,
         0.96661971,
         0.95012192,
-        0.9297942,
+        0.9362326,
+        0.92969064,
         0.90993311,
-        0.93145062,
         0.43327126,
         0.84606939,
-        0.7686814,
         0.85856715,
-        0.7384368,
+        0.76651111,
+        0.73678029,
         0.81471088,
         0.88147866,
-        0.7265596,
+        0.72480632,
         0.71651391,
         0.0,
         0.67457729,
         0.9676968,
-        0.9178499,
+        0.91737385,
         0.71690044,
         0.0,
         0.0,
         0.0,
-        0.92112069,
+        0.92672414,
         0.59524964,
-        0.69568641,
+        0.69638655,
         0.71043895,
         0.0,
         0.99931767,
@@ -4025,7 +4025,7 @@
     {
       "name": "Medicine",
       "pct": [
-        0.97086926,
+        0.97087605,
         0.98504819,
         0.99625091,
         0.97408854,
@@ -4033,7 +4033,7 @@
         0.97828854,
         0.94083053,
         0.78582202,
-        0.86835267,
+        0.86909125,
         0.47544643,
         0.94179688,
         0.86520373,
@@ -4041,7 +4041,7 @@
         0.71462195,
         0.74661326,
         0.66357752,
-        0.95896165,
+        0.96253633,
         0.91937624,
         0.73152174,
         0.91684508,
@@ -4054,7 +4054,7 @@
         0.85087371,
         0.92327044,
         0.89835862,
-        0.91587869,
+        0.91568285,
         0.84163876,
         0.8755626,
         0.90324339,
@@ -4074,14 +4074,14 @@
         0.70818869,
         0.51006786,
         0.0,
-        0.59164057,
+        0.58962213,
         0.53756983,
         0.0,
         0.5462793,
         0.76563634,
         0.53487557,
         0.0,
-        0.40239647,
+        0.4018816,
         0.28109173,
         0.0,
         0.0,
@@ -4095,13 +4095,13 @@
       "pct": [
         0.99978259,
         0.99874948,
-        0.98484848,
+        0.98496241,
         0.99549055,
         0.98887529,
         0.92173913,
         0.98296013,
         0.98293555,
-        0.98169755,
+        0.98251029,
         0.91802371,
         0.94585153,
         0.95657983,
@@ -4115,10 +4115,10 @@
         0.87764418,
         0.89262698,
         0.87977478,
-        0.86446737,
+        0.86251897,
         0.83056314,
         0.83342484,
-        0.86904165,
+        0.86910732,
         0.54269175,
         0.0,
         0.65381282,
@@ -4138,20 +4138,20 @@
         0.96799717,
         0.97386688,
         0.91540724,
-        0.64357198,
+        0.64280216,
         0.96661971,
         0.95012192,
-        0.9297942,
+        0.9362326,
+        0.92969064,
         0.90993311,
-        0.93145062,
         0.43327126,
         0.84606939,
-        0.7686814,
         0.85856715,
-        0.7384368,
+        0.76651111,
+        0.73678029,
         0.81471088,
         0.88147866,
-        0.7265596,
+        0.72480632,
         0.71651391,
         0.0,
         0.67457729
