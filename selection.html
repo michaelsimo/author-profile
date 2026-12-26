@@ -45,7 +45,7 @@ fieldset{border:0;margin:0;padding:0}
 .send{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:#fff;color:#16191d;font-weight:600;text-decoration:none}#copied{font-size:14px;color:#c8d0e4;margin:10px 0 0}
 .end{position:absolute;left:0;right:0;top:134.3cqw;border-top:2px dashed #c2371f;color:#a52d18;font:13px/1.3 Inter,sans-serif;padding:2px 8px;text-align:right}
 .meter{height:10px;background:#ffffff2e;border-radius:5px;overflow:hidden;margin-top:14px}.meter i{display:block;height:100%;background:#86aceb;transition:width .15s}
-#fill,#state{margin:6px 0 0;font-size:15px}#state{color:#c8d0e4}
+#fill,#state,#note{margin:6px 0 0;font-size:15px}#state,#note{color:#c8d0e4}
 #go,.back{display:none}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -62,7 +62,7 @@ fieldset{border:0;margin:0;padding:0}
     <label>Author position<select id="pos"><option value="">Any</option><option value="lead">First or last</option></select></label>
     <label>Since<select id="since"><option value="0">Any year</option></select></label>
     <label>Type<select id="kind"></select></label>
-    <label>Show<select id="only"><option value="">All</option><option value="yes">Ticked only</option><option value="new">New, not in the CV yet</option></select></label>
+    <label>Show<select id="only"><option value="">All</option><option value="yes">Ticked only</option><option value="new">New papers</option></select></label>
   </div>
   <div class="sum"><span id="count" role="status">Loading the publications</span><span class="row" style="margin:0"><button id="all">Tick all shown</button><button id="reset">Clear filters</button></span></div>
   <fieldset id="list" aria-label="Publications"></fieldset>
@@ -78,6 +78,7 @@ fieldset{border:0;margin:0;padding:0}
   <div class="meter"><i id="bar"></i></div>
   <p id="fill" role="status"></p>
   <p id="state"></p>
+  <p id="note">Below are all ticked papers, whichever filter is on.</p>
   <div class="a4"><div class="page" id="page"><div class="in" id="in"><div class="run">Michael Simon, PhD</div><div class="head">Selected publications</div><div id="refs"></div></div><div class="end" id="end" hidden>End of page 2</div></div></div>
   <div class="row"><a class="send" id="send" target="_blank" rel="noopener">Make the short CV on GitHub</a><button id="copy">Copy for Overleaf</button></div>
   <p id="copied" role="status">GitHub opens with your papers filled in. Press “Create” there, and the PDF follows as a comment after a few minutes. Only the owner of the CV can do this.</p>
@@ -100,7 +101,7 @@ const shown=()=>{
 const draw=()=>{
   const s=shown();let year=0;
   $('count').textContent=`${s.length} of ${pubs.length} shown`;
-  $('list').innerHTML=s.map(p=>(p.year!==year?`<h2>${year=p.year}</h2>`:'')+`<label class="pub"><input type="checkbox" id="p-${esc(p.key)}" data-key="${esc(p.key)}"${picked.has(p.key)?' checked':''}><span style="color:inherit;font-size:inherit"><b>${esc(p.title)}</b><span>${esc(p.authors)}</span><span>${esc([p.fresh?'new, not in the CV yet':'',p.source,p.lead?'first or last author':'',p.kind==='article'?'':KINDS[p.kind]].filter(Boolean).join(' · '))}</span></span></label>`).join('')||'<p class="empty">Nothing matches. Clear a filter or try another word.</p>';
+  $('list').innerHTML=s.map(p=>(p.year!==year?`<h2>${year=p.year}</h2>`:'')+`<label class="pub"><input type="checkbox" id="p-${esc(p.key)}" data-key="${esc(p.key)}"${picked.has(p.key)?' checked':''}><span style="color:inherit;font-size:inherit"><b>${esc(p.title)}</b><span>${esc(p.authors)}</span><span>${esc([p.fresh?'new':'',p.source,p.lead?'first or last author':'',p.kind==='article'?'':KINDS[p.kind]].filter(Boolean).join(' · '))}</span><span>${esc(p.themes.map(t=>THEMES[t]).join(', '))}</span></span></label>`).join('')||'<p class="empty">Nothing matches. Clear a filter or try another word.</p>';
   $('all').disabled=!s.some(p=>!picked.has(p.key));
 };
 const chips=()=>{$('themes').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button id="t-${k}" data-t="${k}" aria-pressed="${on.has(k)}">${esc(t)}<small>${pubs.filter(p=>p.themes.includes(k)).length}</small></button>`).join('')};
