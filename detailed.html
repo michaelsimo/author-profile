@@ -68,18 +68,18 @@ td.fld{font-size:13px;color:var(--mute)}
 
 <div class="row">
 <section class="card bp">
-<h2><span class="sec" aria-hidden="true">A</span>FWCI by field <button type="button" class="inf" data-i="fwci" aria-label="What is FWCI?" aria-expanded="false">i</button></h2>
-<p>Field-weighted citation impact per paper. Dashed line: world average (1.0). Log scale.</p>
-<p class="cut"></p>
-<p>How to read a box plot <button type="button" class="inf" data-i="box" aria-label="How to read a box plot" aria-expanded="false">i</button></p>
-<div class="bpfig"><svg id="bp-fwci" role="img" aria-label="Box plots of FWCI by field"></svg></div>
-</section>
-<section class="card bp">
-<h2><span class="sec" aria-hidden="true">B</span>Citation percentile by field <button type="button" class="inf" data-i="pct" aria-label="What is the citation percentile?" aria-expanded="false">i</button></h2>
+<h2><span class="sec" aria-hidden="true">A</span>Citation percentile by field <button type="button" class="inf" data-i="pct" aria-label="What is the citation percentile?" aria-expanded="false">i</button></h2>
 <p>Each paper’s citation rank among works of the same subfield and year. Dashed line: 75th percentile.</p>
 <p class="cut"></p>
 <p>How to read a box plot <button type="button" class="inf" data-i="box" aria-label="How to read a box plot" aria-expanded="false">i</button></p>
 <div class="bpfig"><svg id="bp-pct" role="img" aria-label="Box plots of citation percentile by field"></svg></div>
+</section>
+<section class="card bp">
+<h2><span class="sec" aria-hidden="true">B</span>FWCI by field <button type="button" class="inf" data-i="fwci" aria-label="What is FWCI?" aria-expanded="false">i</button></h2>
+<p>Field-weighted citation impact per paper. Dashed line: world average (1.0). Log scale.</p>
+<p class="cut"></p>
+<p>How to read a box plot <button type="button" class="inf" data-i="box" aria-label="How to read a box plot" aria-expanded="false">i</button></p>
+<div class="bpfig"><svg id="bp-fwci" role="img" aria-label="Box plots of FWCI by field"></svg></div>
 </section>
 </div>
 
@@ -346,7 +346,7 @@ $('b-top').addEventListener('click', () => { S.top.all = !S.top.all; topTable();
   list();
 }
 
-// ---- A and B: FWCI and citation percentile by field
+// ---- A and B: citation percentile and FWCI by field
 /*use:boxplot*/
 function boxes() {
   const fmax = Math.max(1, ...D.dist[0].fwci.filter(x => x != null));
@@ -369,7 +369,7 @@ const first = esc(D.name.split(' ')[0]);
 notes([
   `This page covers works that OpenAlex, an open index of research, lists under the author record <a href="https://openalex.org/${esc(D.author_id)}">${esc(D.author_id)}</a>. The type of each work is the one OpenAlex assigns. It does not say which study design was used.`,
   `The box plots (A and B) cover articles and reviews published on or before ${esc(D.dist_cutoff)}, so that each has had at least two years to be cited. The filters in D do not change them. Papers are grouped by the field of their main topic. Fields with fewer than 10 papers have no box of their own but count in “All papers”. Whiskers reach up to 1.5 times the box width.`,
-  `The most cited papers (C) are articles and reviews among the 10% most cited works of their subfield, year and type, as calculated by OpenAlex. They cover the time from the first article or review in the OpenAlex record (${esc(D.top_since)}) to ${esc(D.dist_cutoff)}, so that each has had at least 24 months to be cited. Reviews are compared with other reviews, which are often highly cited, so a review can have many citations and still not be listed. Book chapters, editorials and other types are left out. The subfield is that of the paper’s main topic in OpenAlex; it is what each paper is compared with. The box plots group papers by the broader field.`,
+  `The most cited papers (C) are articles and reviews among the 10% most cited works of their subfield, year and type, as calculated by OpenAlex. They cover the time from the first article or review in the OpenAlex record (${esc(D.top_since)}) to ${esc(D.dist_cutoff)}, so that each has had at least 24 months to be cited. Reviews are compared with other reviews, which are often highly cited, so a review can have many citations and still not be listed. Book chapters, editorials and other types are left out. The subfield is that of the paper’s main topic in OpenAlex; it is what each paper is compared with. The box plots group papers by the field alone.`,
   'The “Rank by” menus change only the order, not which papers are listed. Citations per year are all citations so far, divided by the years since publication; they do not take the field or the type of paper into account. FWCI does, but it counts citations only up to three years after the year of publication, so papers with a lasting impact can rank higher by citations than by FWCI.',
   `Author position (the “Show” menu in C and the filter in D): ${first}’s place in the author list. Co-author means any place between first and last. A sole author counts as first author. If the list ends with a study group or consortium, the last named person is treated as the last author.`,
   `Citations over time (D) covers publications with at least one citation. OpenAlex counts a citation in the year in which the citing work was published.`,
