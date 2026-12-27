@@ -383,7 +383,7 @@ const info = l => KPI_INFO[l] ? ` <button type="button" class="inf" data-i="${KP
     clearTimeout(timer);
     if (cur === b || !D) return;
     hide();
-    const [title, text] = INFO[b.dataset.i](D.totals);
+    const [title, text] = INFO[b.dataset.i](D.totals, b);
     tip.innerHTML = `<b>${esc(title)}</b>${esc(text)}`;
     tip.hidden = false; cur = b; since = Date.now();
     b.setAttribute('aria-expanded', 'true'); b.setAttribute('aria-describedby', 'tip');

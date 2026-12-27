@@ -386,8 +386,16 @@ def main():
     top_since = min((w["publication_date"] for w in eligible), default=cutoff)
     top10pct = [w for w in eligible if (w.get("citation_normalized_percentile") or {}).get("is_in_top_10_percent")]
     top10pct.sort(key=lambda w: w["publication_date"], reverse=True)
+    peers = {}  # (subfield, year, type) -> number of works worldwide; each paper is compared with these
     for w in top10pct:
         complete_authors(w, k)
+        sub = ((w.get("primary_topic") or {}).get("subfield") or {}).get("id")
+        group = (short_id(sub or ""), w.get("publication_year"), w.get("type"))
+        if sub and group not in peers:
+            res = get("works", {"filter": f"primary_topic.subfield.id:{group[0]},publication_year:{group[1]},type:{group[2]}",
+                                "per_page": 1, "select": "id"}, k)
+            peers[group] = res["meta"]["count"]
+        w["_peers"] = peers.get(group)
 
     # 5. Themes for the word cloud, from the same kinds of works as the two lists
     #    above (publications, preprints, Zenodo items) but over THEME_MONTHS months.
@@ -446,7 +454,7 @@ def main():
     detailed = {**{x: data[x] for x in ("generated", "author_id", "orcid", "name", "institution")},
                 "counts_from": min((y for w in works for y in w["by_year"]), default=today.year), "dist_cutoff": cutoff, "dist": dist,
                 "top10pct": [dict(work_row(w, me_ids), role=author_role(w, rec["id"]), per_year=round(per_year(w), 2),
-                                  subfield=subfield_label(w)) for w in top10pct],
+                                  subfield=subfield_label(w), peers=w["_peers"]) for w in top10pct],
                 "top_since": top_since, "works": works}
 
     os.makedirs(a.out, exist_ok=True)
