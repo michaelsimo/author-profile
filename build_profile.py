@@ -11,8 +11,8 @@ record are counted. Command-line flag --author overrides it.
 Writes, next to this script (or into --out):
     data.json               the data the profile page reads
     profile.html            index.html with the data embedded; publish it as index.html
-    detailed-analysis.html  detailed.html with its data embedded: all publications
-                            with filters, and citations over time
+    detailed-analysis.html  detailed.html with its data embedded: box plots by field,
+                            most cited papers, and citations over time
     selection/              selection.html and its list of papers
 
 Colours, tables and other parts that both pages use live in index.html between
@@ -224,7 +224,7 @@ def short_labels(works):
 
 
 def detailed_rows(works, me):
-    """One row per work for the detailed page: what the tables show plus what the filters need."""
+    """One row per work for both pages: what the tables show plus what the filters need."""
     rows = []
     works = sorted(works, key=lambda w: w.get("cited_by_count") or 0, reverse=True)
     labels = short_labels(works)
@@ -351,7 +351,7 @@ def main():
     open_sci = [w for w in recent if is_os(w)]
     latest = [w for w in recent if not is_os(w) and w.get("type") in PUB_TYPES.split("|")]
 
-    # 3. FWCI and citation percentile per work, by field (one box plot on each page).
+    # 3. FWCI and citation percentile per work, by field (two box plots on the detailed page).
     #    Only articles and reviews at least two years old, so citations have had time to accrue.
     try:
         cutoff = today.replace(year=today.year - 2).isoformat()
@@ -368,8 +368,7 @@ def main():
         byf.setdefault(f, []).append((w["fwci"], pct))
     big = [f for f, v in sorted(byf.items(), key=lambda x: -len(x[1])) if len(v) >= MIN_FIELD_WORKS][:4]
     groups = [("All papers", [x for v in byf.values() for x in v])] + [(f, byf[f]) for f in big]
-    dist = [{"name": n, "pct": [x[1] for x in v]} for n, v in groups]
-    dist_fwci = [{"name": n, "fwci": [x[0] for x in v]} for n, v in groups]  # shown on the detailed page
+    dist = [{"name": n, "fwci": [x[0] for x in v], "pct": [x[1] for x in v]} for n, v in groups]
 
     # 4. Most cited papers: articles and reviews among the 10% most cited of
     #    their subfield, year and type. All of them are listed; the page orders
@@ -423,10 +422,7 @@ def main():
         "latest_since": since,
         "latest": [work_row(w, me_ids) for w in latest],
         "open_science": [work_row(w, me_ids) for w in open_sci],
-        "top10pct": [dict(work_row(w, me_ids), role=author_role(w, rec["id"]), per_year=round(per_year(w), 2)) for w in top10pct],
-        "top_since": top_since,
         "dist_cutoff": cutoff,
-        "dist": dist,
     }
 
     # 6. The detailed page: every work in the record
@@ -439,8 +435,12 @@ def main():
     per_year_works = Counter(w["year"] for w in works)
     for y in by_year:
         y["works"] = per_year_works[y["year"]]
+    # The profile page lists all publications with filters, but needs no yearly citation counts
+    data["works"] = [{k: v for k, v in w.items() if k not in ("by_year", "before", "label")} for w in works]
     detailed = {**{x: data[x] for x in ("generated", "author_id", "orcid", "name", "institution")},
-                "counts_from": min((y for w in works for y in w["by_year"]), default=today.year), "dist_cutoff": cutoff, "dist": dist_fwci, "works": works}
+                "counts_from": min((y for w in works for y in w["by_year"]), default=today.year), "dist_cutoff": cutoff, "dist": dist,
+                "top10pct": [dict(work_row(w, me_ids), role=author_role(w, rec["id"]), per_year=round(per_year(w), 2)) for w in top10pct],
+                "top_since": top_since, "works": works}
 
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "data.json"), "w", encoding="utf-8") as f:

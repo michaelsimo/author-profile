@@ -165,15 +165,55 @@ h1{margin:2px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,
 .bpfig .lb{fill:var(--ink);font-weight:500}
 </style>
 <!--end:boxstyle-->
-<div class="row">
-<section class="card bp">
-<h2><span class="sec" aria-hidden="true">C</span>Citation percentile by field <button type="button" class="inf" data-i="pct" aria-label="What is the citation percentile?" aria-expanded="false">i</button></h2>
-<p>Each paper’s citation rank among works of the same subfield and year. Dashed line: 75th percentile.</p>
-<p class="cut"></p>
-<p>How to read a box plot <button type="button" class="inf" data-i="box" aria-label="How to read a box plot" aria-expanded="false">i</button></p>
-<div class="bpfig"><svg id="bp-pct" role="img" aria-label="Box plots of citation percentile by field"></svg></div>
-</section>
+<!--shared:filters-->
+<style>
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px;margin:16px 0 14px}
+.filters.few{grid-template-columns:repeat(3,minmax(0,1fr))}
+.f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:500;color:var(--mute)}
+.f select{width:100%;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:500 13px Inter,sans-serif;text-overflow:ellipsis}
+.f select{cursor:pointer}
+.f select.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.f select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.f .two{display:flex;align-items:center;gap:6px}.f .two select{flex:1;padding:0 6px}
+.sum{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;min-height:40px;padding:4px 0 8px;font-size:14px}
+.txt{min-height:36px;padding:0 4px;border:0;background:none;color:var(--acc);font:500 13px Inter,sans-serif;cursor:pointer}
+.txt:hover{text-decoration:underline}
+.txt[hidden]{display:none}
+.f.wide{grid-column:span 2}
+@media(max-width:1000px){.filters,.filters.few{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.filters{grid-auto-flow:dense}.filters .f.full{grid-column:1/-1}.f select{font-size:16px}}
+</style>
+<!--end:filters-->
+<section class="card" id="all-pubs">
+<h2><span class="sec" aria-hidden="true">C</span><span id="all-title">All publications</span></h2>
+<div class="filters" id="filters">
+<label class="f">Type<select id="f-type"></select></label>
+<label class="f">Author position<select id="f-position"></select></label>
+<label class="f">Affiliation<select id="f-aff"></select></label>
+<label class="f">Research theme<select id="f-theme"></select></label>
+<label class="f wide full">Journal or source<select id="f-venue"></select></label>
+<div class="f full" role="group" aria-label="Year of publication">Year of publication<span class="two"><select id="f-from" aria-label="From year"></select>–<select id="f-to" aria-label="To year"></select></span></div>
+<label class="f full">Citation impact<select id="f-impact"></select></label>
 </div>
+<div class="sum"><span id="sum" role="status"></span><button type="button" class="txt" id="reset" hidden>Reset filters</button></div>
+<div class="tb-head"><span class="sel"><label class="sel"><span class="m">Rank by</span> <select id="rank">
+<option value="date" selected>Date</option>
+<option value="rate">Citations per year</option>
+<option value="cited">Total citations</option>
+<option value="fwci">FWCI</option>
+</select></label><button type="button" class="inf" data-i="rank" aria-label="How do the rankings differ?" aria-expanded="false">i</button></span><span class="m" style="font-size:13px" id="note-all"></span></div>
+<table class="stack tb-top" data-t="all"><thead><tr>
+<th data-k="title"><button type="button" class="sb">Publication</button></th>
+<th data-k="author"><button type="button" class="sb">Authors</button></th>
+<th data-k="date"><button type="button" class="sb">Date</button></th>
+<th class="n" data-k="rate"><button type="button" class="sb">Per year</button></th>
+<th class="n" data-k="cited"><button type="button" class="sb">Cited</button></th>
+<th class="n" data-k="fwci"><button type="button" class="sb">FWCI</button></th></tr></thead><tbody id="t-all"></tbody></table>
+<div class="more" id="more-all" hidden><button type="button" id="b-all" aria-expanded="false"></button></div>
+<p class="m" style="font-size:12px;margin:10px 0 0">Per year = citations divided by the years since publication. FWCI 1.0 = world average for works of the same subfield, year and type.</p>
+<p class="m young" style="font-size:12px;margin:4px 0 0"></p>
+</section>
+
 
 <!--shared:tables-->
 <style>
@@ -220,29 +260,6 @@ td.dt{white-space:nowrap;font-variant-numeric:tabular-nums}
 th.n .sb{justify-content:flex-end}
 </style>
 <!--end:tables-->
-<section class="card">
-<div class="tb-head"><h2><span class="sec" aria-hidden="true">D</span><span id="top-title">Most cited papers (top 10% of their field)</span> <button type="button" class="inf" data-i="one" aria-label="How are the most cited papers chosen?" aria-expanded="false">i</button></h2>
-<div class="tb-tools"><label class="sel"><span class="m">Show</span> <select id="role">
-<option value="fl" selected>First or last author</option>
-<option value="all">All papers</option>
-<option value="co">Co-author</option>
-</select></label><span class="sel"><label class="sel"><span class="m">Rank by</span> <select id="rank">
-<option value="date" selected>Date</option>
-<option value="rate">Citations per year</option>
-<option value="cited">Total citations</option>
-<option value="fwci">FWCI</option>
-</select></label><button type="button" class="inf" data-i="rank" aria-label="How do the rankings differ?" aria-expanded="false">i</button></span><span class="m" style="font-size:13px" id="note-top"></span></div></div>
-<p class="m" style="font-size:13px;margin:0 0 6px" id="top-rule"></p>
-<table class="stack tb-top" data-t="top"><thead><tr>
-<th data-k="title"><button type="button" class="sb">Publication</button></th>
-<th data-k="author"><button type="button" class="sb">Authors</button></th>
-<th data-k="date"><button type="button" class="sb">Date</button></th>
-<th class="n" data-k="rate"><button type="button" class="sb">Per year</button></th>
-<th class="n" data-k="cited"><button type="button" class="sb">Cited</button></th>
-<th class="n" data-k="fwci"><button type="button" class="sb">FWCI</button></th></tr></thead><tbody id="t-top"></tbody></table>
-<div class="more" id="more-top" hidden><button type="button" id="b-top" aria-expanded="false"></button></div>
-<p class="m" style="font-size:12px;margin:10px 0 0">Per year = citations divided by the years since publication. FWCI 1.0 = world average for works of the same subfield, year and type. All publications, with more filters: <a href="detailed-analysis.html">Detailed analysis</a>.</p>
-</section>
 
 
 <style>
@@ -252,13 +269,13 @@ th.n .sb{justify-content:flex-end}
 .cloud text:hover{fill:var(--ink)!important}
 </style>
 <section class="card">
-<div class="tb-head"><h2><span class="sec" aria-hidden="true">E</span>Research themes <button type="button" class="inf" data-i="theme" aria-label="How are the research themes made?" aria-expanded="false">i</button></h2><span class="m" style="font-size:13px">larger = more works</span></div>
+<div class="tb-head"><h2><span class="sec" aria-hidden="true">D</span>Research themes <button type="button" class="inf" data-i="theme" aria-label="How are the research themes made?" aria-expanded="false">i</button></h2><span class="m" style="font-size:13px">larger = more works</span></div>
 <p class="m" style="font-size:13px;margin:0" id="theme-note"></p>
 <div class="cloud" id="cloud"></div>
 </section>
 
 <section class="card">
-<div class="tb-head"><h2><span class="sec" aria-hidden="true">F</span><span id="os-title">Open Science</span></h2><span class="m" style="font-size:13px" id="note-os"></span></div>
+<div class="tb-head"><h2><span class="sec" aria-hidden="true">E</span><span id="os-title">Open Science</span></h2><span class="m" style="font-size:13px" id="note-os"></span></div>
 <p class="m" style="font-size:13px;margin:0 0 6px">Preprints from all sources, plus protocols, instruments, data and software shared on Zenodo, from the last 12 months.</p>
 <table class="stack tb-new" data-t="os"><thead><tr>
 <th data-k="title"><button type="button" class="sb">Publication</button></th>
@@ -268,7 +285,7 @@ th.n .sb{justify-content:flex-end}
 </section>
 
 <section class="card">
-<h2><span class="sec" aria-hidden="true">G</span>About the data</h2>
+<h2><span class="sec" aria-hidden="true">F</span>About the data</h2>
 <ul class="notes" id="about"></ul>
 <details class="fold"><summary>More about the data</summary><ul class="notes" id="about-more"></ul></details>
 </section>
@@ -342,16 +359,14 @@ const tone = (i, n) => multi() ? `var(--t${slot(i, n)})` : 'var(--acc)';
 function badges() { document.querySelectorAll('.sec').forEach((b, i, all) => { b.style.background = tone(i, all.length); b.classList.toggle('alt', i % 2 === 1); }); }
 badges();
 /*end:theme*/
-document.addEventListener('accent', () => { badges(); if (D) { chart(); cloud(); boxes(); } });
+document.addEventListener('accent', () => { badges(); if (D) { chart(); cloud(); } });
 
 // ---- Info icons: hover, focus or tap shows a short explanation
 const INFO = {
   cit: () => ['Citations', 'A citation is counted each time another work lists one of these works in its references.'],
   h: t => ['h-index', `Combines how much someone has published with how often it is cited. An h-index of ${fmt(t.h_index)} means that ${fmt(t.h_index)} works have each been cited at least ${fmt(t.h_index)} times.`],
   i10: () => ['i10-index', 'The number of works that have been cited at least 10 times.'],
-  pct: () => ['Citation percentile', 'Where a work would stand if all works of the same subfield, year and type were lined up from least to most cited. At the 90th percentile, a work is cited more often than about 90 out of 100 comparable works.'],
-  one: () => ['How these papers are chosen', `Each paper is among the 10% most cited works of the same subfield, year and type worldwide, as calculated by OpenAlex. Every paper that meets this is listed. The list can change as new citations come in.`],
-  rank: () => ['How the rankings differ', 'Date: newest first. Citations per year: all citations so far, divided by the years since publication. Total citations: favours older papers. FWCI: compares a paper with others of the same subfield, year and type; 1.0 is the world average. The ranking changes only the order, not which papers are listed.'],
+  rank: () => ['How the rankings differ', 'Date: newest first. Citations per year: all citations so far, divided by the years since publication. Total citations: favours older publications. FWCI: compares a publication with others of the same subfield, year and type; 1.0 is the world average. The ranking changes only the order, not which publications are listed.'],
   theme: () => ['How the research themes are made', `OpenAlex gives each work several keywords. This page groups related keywords into themes, using fixed rules: “quality indicators” and “nursing care quality”, for example, both belong to “Quality of care”. A work counts once in every theme it touches, so the numbers add up to more than the ${fmt(D.theme_works)} works covered. Larger words mean more works. Keywords that fit no theme are left out unless several works share them.`],
   /*shared:boxinfo*/
   box: () => ['How to read a box plot', 'The box holds the middle half of the works. The line inside it is the median: half of the works are above it and half below. The thin lines show the usual range, and the dots are works far outside it.']
@@ -432,21 +447,22 @@ function render(d) {
   $('theme-note').textContent = `From ${fmt(d.theme_works)} works of the last ${d.theme_months} months: publications, preprints and Zenodo records.`;
   cloud();
   latest();
-  topTable();
   osTable();
-  boxes();
+  allPubs();
+  const first = esc(d.name.split(' ')[0]);
   notes([
     `This page shows the works OpenAlex, an open index of research, lists under the author record <a href="https://openalex.org/${esc(d.author_id)}">${esc(d.author_id)}</a>. Works missing from that record are not shown.`,
-    `Latest publications (A) include these types: ${esc(d.type_filter.split('|').map(t => t.replace('-', ' ')).join(', '))}. Preprints and items on Zenodo appear under Open Science (F) instead of A. Key figures and the yearly chart cover works of every type.`,
+    `Latest publications (A) include these types: ${esc(d.type_filter.split('|').map(t => t.replace('-', ' ')).join(', '))}. Preprints and items on Zenodo appear under Open Science (E) instead of A. Key figures and the yearly chart cover works of every type.`,
     'Works and citations are counted from the list of all works in the OpenAlex author record. The h-index, the i10-index and the citations per year come directly from the record.',
-    `The box plot (C) ${d.dist_cutoff ? `covers articles and reviews published on or before ${esc(d.dist_cutoff)}, so that each has had at least two years to be cited` : 'covers all articles and reviews with an FWCI'}. Papers are grouped by the field of their main topic. Fields with fewer than 10 papers have no box of their own but count in “All papers”. Whiskers reach up to 1.5 times the box width.`,
-    `The most cited papers (D) are articles and reviews among the 10% most cited works of their subfield, year and type, as calculated by OpenAlex. They cover the time from the first article or review in the OpenAlex record (${esc(d.top_since)}) to ${esc(d.dist_cutoff)}, so that each has had at least 24 months to be cited. Reviews are compared with other reviews, which are often highly cited, so a review can have many citations and still not be listed. Book chapters, editorials and other types are left out.`,
-    'The “Rank by” menu in D changes only the order, not which papers are listed. Citations per year are all citations so far, divided by the years since publication; they do not take the field or the type of paper into account. FWCI does, but it counts citations only up to three years after the year of publication, so papers with a lasting impact can rank higher by citations than by FWCI.',
-    `The “Show” menu in D filters the papers by ${esc(d.name.split(' ')[0])}’s place in the author list: first or last author, or co-author (any other position). If the list ends with a study group or consortium, the last named person is treated as the last author.`,
-    `Research themes (E) cover the last ${esc(d.theme_months)} months, longer than the lists in A and F. They are based on OpenAlex keywords; the themes and the grouping rules were defined for this page.`,
+    'All publications (C) lists every work in the record, including preprints, datasets and other items. The type of each work is the one OpenAlex assigns. It does not say which study design was used.',
+    '“Articles and reviews” leaves out deposits on Zenodo (such as study protocols and questionnaires), which OpenAlex types as articles. They still show under “All types”.',
+    `Affiliation: the institutions that OpenAlex recognised in ${first}’s address on the publication. A publication can have several. Where the address is missing or was not recognised, it is listed under “${MISSING}”.`,
+    `Author position: ${first}’s place in the author list. Co-author means any place between first and last. A sole author counts as first author. If the list ends with a study group or consortium, the last named person is treated as the last author.`,
+    'Top 10% of their field: among the 10% most cited works of the same subfield, year and type, as calculated by OpenAlex. This filter also includes recent publications and all types, so it can differ from the most cited papers on the Detailed analysis page.',
+    'The “Rank by” menu in C changes only the order, not which publications are listed. FWCI counts citations only up to three years after the year of publication, so publications with a lasting impact can rank higher by citations than by FWCI.',
+    `Research themes (D) cover the last ${esc(d.theme_months)} months, longer than the lists in A and E. They are based on OpenAlex keywords; the themes and the grouping rules were defined for this page. The theme filter in C uses the same rules for all years; a publication can have several themes, or none.`,
     'Citation-based numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.'
   ]);
-  document.querySelectorAll('.cut').forEach(p => p.textContent = d.dist_cutoff ? `Includes only articles and reviews, published on or before ${d.dist_cutoff} (2+ years old).` : '');
   $('updated').textContent = 'Data updated ' + longDate(d.generated);
   $('foot').textContent = `Data: OpenAlex (CC0) · retrieved ${d.generated}`;
 }
@@ -483,7 +499,7 @@ let cloudW = 0;
 new ResizeObserver(() => { const w = $('cloud').clientWidth; if (w !== cloudW) { cloudW = w; cloud(); } }).observe($('cloud'));
 if (document.fonts) document.fonts.ready.then(cloud);
 
-// ---- Sortable tables (latest 12 months, most cited papers, open science)
+// ---- Sortable tables (latest 12 months, all publications, open science)
 /*shared:sorting*/
 const ARROW = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 document.querySelectorAll('th[data-k] .sb').forEach(b => b.insertAdjacentHTML('beforeend', ' ' + ARROW));
@@ -523,8 +539,8 @@ function pubCell(w) {
 }
 const doiCell = w => { const { doi, href } = link(w); return `<td class="doi">${doi ? `<a href="${esc(href)}">${esc(doi)}</a>` : '–'}</td>`; };
 /*end:sorting*/
-const S = { new: { k: 'date', dir: -1, all: false }, top: { k: 'date', dir: -1, all: false }, os: { k: 'date', dir: -1 } };
-const LIMIT = 3, TOP = 10;
+const S = { new: { k: 'date', dir: -1, all: false }, all: { k: 'date', dir: -1, all: false }, os: { k: 'date', dir: -1 } };
+const LIMIT = 3, FIRST = 10;
 function latest() {
   const st = S.new, all = sorted(D.latest, st), list = st.all ? all : all.slice(0, LIMIT);
   $('t-new').innerHTML = list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td><td class="n">${fmt(w.cited_by)}</td>${doiCell(w)}</tr>`).join('');
@@ -544,29 +560,117 @@ function osTable() {
   $('note-os').textContent = note(st);
   marks('os');
 }
-function topTable() {
-  const st = S.top, role = $('role').value;
-  const all = sorted(D.top10pct.filter(w => role === 'all' || w.role === role), st), n = all.length, list = st.all ? all : all.slice(0, TOP);
-  $('t-top').innerHTML = list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td><td class="n">${Number(w.per_year).toFixed(1)}</td><td class="n">${fmt(w.cited_by)}</td><td class="n">${fw(w.fwci)}</td></tr>`).join('');
-  $('top-rule').textContent = `Among the 10% most cited works of their subfield, year and type. Articles and reviews from the first one in OpenAlex (${D.top_since.slice(0, 4)}) up to ${D.dist_cutoff}, so at least 24 months old.`;
-  $('note-top').textContent = (n > TOP && !st.all ? `showing ${TOP} of ${n} · ` : `${n} papers · `) + note(st);
+/*shared:filterjs*/
+// ---- Filters. Each field of a filter state has a test; an empty value lets everything pass
+const NONE = '(none)', MISSING = 'Not given in OpenAlex';
+const TEST = {
+  type: (w, v) => v === 'ar' ? w.ar : w.type === v,
+  position: (w, v) => v === 'fl' ? w.position !== 'co' : w.position === v,
+  aff: (w, v) => v === NONE ? !w.affiliations.length : w.affiliations.includes(v),
+  venue: (w, v) => v === NONE ? !w.venue : w.venue === v,
+  theme: (w, v) => w.themes.includes(v),
+  from: (w, v) => w.year >= +v,
+  to: (w, v) => w.year <= +v,
+  impact: (w, v) => v === 'top' ? w.top10 : (w.fwci ?? -1) > 1
+};
+const passes = (w, f, skip) => Object.keys(f).every(k => k === skip || !f[k] || TEST[k](w, f[k]));
+
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, ' ');
+function filterOptions(works) {
+const tally = f => { const c = new Map(); works.forEach(w => f(w).forEach(v => c.set(v, (c.get(v) || 0) + 1))); return [...c].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(x => x[0]); };
+const same = l => l.map(v => [v, v]);
+const years = [...new Set(works.map(w => w.year))].sort((a, b) => b - a);
+const venues = journal => same(tally(w => w.venue && w.journal === journal ? [w.venue] : []));
+// field: options as [value, label], or [group label, options] with an array in second place
+return {
+  type: [['', 'All types'], ['ar', 'Articles and reviews'], ...tally(w => [w.type]).map(t => [t, cap(t)])],
+  position: [['', 'All positions'], ['fl', 'First or last author'], ['first', 'First author'], ['last', 'Last author'], ['co', 'Co-author']],
+  aff: [['', 'All affiliations'], ...same(tally(w => w.affiliations)), [NONE, MISSING]],
+  venue: [['', 'All journals and sources'], ['Journals', venues(true)], ['Repositories, books and other', venues(false)], [NONE, MISSING]],
+  theme: [['', 'All themes'], ...same(tally(w => w.themes))],
+  from: [['', 'First'], ...years.slice().reverse().map(y => [String(y), y])],
+  to: [['', 'Latest'], ...years.map(y => [String(y), y])],
+  impact: [['', 'All publications'], ['top', 'Top 10% of their field'], ['above', 'Above world average (FWCI over 1)']]
+};
+}
+let OPTIONS = null;
+const optionHtml = o => Array.isArray(o[1]) ? `<optgroup label="${esc(o[0])}">${o[1].map(optionHtml).join('')}</optgroup>` : `<option value="${esc(o[0])}">${esc(o[1])}</option>`;
+
+// Connects the menus named prefix-field to a filter state and calls changed() after each change.
+// initial: the choices made at the start and after a reset
+function filterSet(prefix, fields, base, resetBtn, changed, initial = {}) {
+  const f = {};
+  OPTIONS ??= filterOptions(D.works);
+  const el = k => $(`${prefix}-${k}`);
+  const update = () => {
+    for (const k of fields) if (k !== 'from' && k !== 'to') {
+      const rest = base.filter(w => passes(w, f, k));
+      for (const o of el(k).options) {  // how many publications each choice would leave
+        o.dataset.name ??= o.textContent;
+        if (!o.value) continue;
+        const n = rest.filter(w => TEST[k](w, o.value)).length;
+        o.textContent = `${o.dataset.name} (${n})`;
+        o.disabled = !n && o.value !== f[k];
+      }
+    }
+    for (const k of fields) el(k).classList.toggle('on', !!f[k]);
+    resetBtn.hidden = !fields.some(k => f[k] !== (initial[k] || ''));
+  };
+  for (const k of fields) {
+    f[k] = initial[k] || '';
+    el(k).innerHTML = OPTIONS[k].map(optionHtml).join('');
+    el(k).value = f[k];
+    el(k).addEventListener('change', () => {
+      f[k] = el(k).value;
+      // a year range the wrong way round moves its other end along
+      if (f.from && f.to && +f.from > +f.to) { const o = k === 'from' ? 'to' : 'from'; f[o] = f[k]; el(o).value = f[k]; }
+      update(); changed();
+    });
+  }
+  resetBtn.addEventListener('click', () => { fields.forEach(k => { f[k] = initial[k] || ''; el(k).value = f[k]; }); update(); changed(); el(fields[0]).focus(); });
+  update();
+  return { list: () => base.filter(w => passes(w, f)), active: () => fields.some(k => f[k]), state: f };
+}
+const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
+// Citations per year and FWCI say little about publications less than two years old: dash and footnote
+const markYoung = () => D.works.forEach(w => { if ((w.date || '') > D.dist_cutoff) { w.young = true; w.per_year = w.fwci = null; } });
+const rateCells = {
+  rate: w => `<td class="n">${w.young ? '–*' : w.per_year == null ? '–' : w.per_year.toFixed(1)}</td>`,
+  fwci: w => `<td class="n">${w.young ? '–*' : fw(w.fwci)}</td>`
+};
+document.querySelectorAll('.young').forEach(p => { p.textContent = '* Publications less than two years old: Mean citations per year and FWCI are often misleading, therefore omitted.'; });
+/*end:filterjs*/
+// ---- C: all publications
+let A = null;
+function allPubs() {
+  markYoung();
+  A = filterSet('f', ['type', 'position', 'aff', 'venue', 'theme', 'from', 'to', 'impact'], D.works, $('reset'), () => { S.all.all = false; table(); }, { type: 'ar' });
+  table();
+}
+function table() {
+  const st = S.all, all = sorted(A.list(), st), n = all.length, list = st.all ? all : all.slice(0, FIRST);
+  $('t-all').innerHTML = n ? list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td>${rateCells.rate(w)}<td class="n">${fmt(w.cited_by)}</td>${rateCells.fwci(w)}</tr>`).join('')
+    : '<tr><td colspan="6" class="m">No publication matches these filters.</td></tr>';
+  const times = l => plural(l.reduce((s, w) => s + (w.cited_by || 0), 0), 'time', 'times');
+  const what = A.state.type === 'ar' && n !== 1 ? `${fmt(n)} articles and reviews` : plural(n, 'publication', 'publications');
+  $('sum').innerHTML = `${plural(D.works.length, 'publication', 'publications')}, cited ${times(D.works)}.` + (A.active() ? ` <b>Shown: ${what}, cited ${times(all)}.</b>` : '');
+  $('note-all').textContent = (n > FIRST && !st.all ? `showing ${FIRST} of ${fmt(n)} · ` : '') + note(st);
   $('rank').value = NUM[st.k] ? st.k : '';  // empty while sorted by title or author
-  $('more-top').hidden = n <= TOP;
-  $('b-top').textContent = st.all ? 'Show only the first 10' : `Show all ${n} papers`;
-  $('b-top').setAttribute('aria-expanded', st.all);
-  marks('top');
+  $('more-all').hidden = n <= FIRST;
+  $('b-all').textContent = st.all ? `Show only the first ${FIRST}` : `Show all ${fmt(n)} publications`;
+  $('b-all').setAttribute('aria-expanded', st.all);
+  marks('all');
 }
 document.querySelectorAll('table[data-t] th[data-k] .sb').forEach(b => b.addEventListener('click', () => {
   const t = b.closest('table').dataset.t, k = b.parentElement.dataset.k, st = S[t];
   if (k === st.k) st.dir = -st.dir; else { st.k = k; st.dir = NUM[k] ? -1 : 1; }
-  if (D) ({ new: latest, top: topTable, os: osTable })[t]();
+  if (D) ({ new: latest, all: table, os: osTable })[t]();
 }));
-$('role').addEventListener('change', () => { if (D) topTable(); });
-$('rank').addEventListener('change', () => { S.top.k = $('rank').value; S.top.dir = -1; if (D) topTable(); });
-$('b-top').addEventListener('click', () => { S.top.all = !S.top.all; if (D) topTable(); });
+$('rank').addEventListener('change', () => { S.all.k = $('rank').value; S.all.dir = -1; if (D) table(); });
+$('b-all').addEventListener('click', () => { S.all.all = !S.all.all; if (D) table(); });
 $('b-more').addEventListener('click', () => { S.new.all = !S.new.all; if (D) latest(); });
 
-// ---- Box plots
+// ---- Box plots (drawn on the detailed page only)
 /*shared:boxplot*/
 function q(s, p) { const i = (s.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return s[lo] + (s[hi] - s[lo]) * (i - lo); }
 function stats(v) {
@@ -603,14 +707,6 @@ function boxplot(svg, key, opt) {
   svg.innerHTML = h;
 }
 /*end:boxplot*/
-function boxes() {
-  if (!D || !D.dist) return;
-  boxplot($('bp-pct'), 'pct', { map: v => v == null ? null : v * 100, tf: v => v, min: 0, max: 100, ref: 75,
-    ticks: [0, 25, 50, 75, 100], narrowTicks: [0, 50, 100], fmt: v => v.toFixed(0) + 'th' });
-}
-const bpObs = new ResizeObserver(() => boxes());
-bpObs.observe($('bp-pct').parentElement);
-
 $('b-cit').addEventListener('click', () => { metric = 'citations'; if (D) chart(); });
 $('b-wor').addEventListener('click', () => { metric = 'works'; if (D) chart(); });
 
