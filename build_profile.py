@@ -440,7 +440,7 @@ def main():
     detailed = {**{x: data[x] for x in ("generated", "author_id", "orcid", "name", "institution")},
                 "counts_from": min((y for w in works for y in w["by_year"]), default=today.year), "dist_cutoff": cutoff, "dist": dist,
                 "top10pct": [dict(work_row(w, me_ids), role=author_role(w, rec["id"]), per_year=round(per_year(w), 2),
-                                  field=(((w.get("primary_topic") or {}).get("field")) or {}).get("display_name") or "") for w in top10pct],
+                                  subfield=(((w.get("primary_topic") or {}).get("subfield")) or {}).get("display_name") or "") for w in top10pct],
                 "top_since": top_since, "works": works}
 
     os.makedirs(a.out, exist_ok=True)

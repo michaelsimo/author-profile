@@ -458,7 +458,7 @@ function render(d) {
     '“Articles and reviews” leaves out deposits on Zenodo (such as study protocols and questionnaires), which OpenAlex types as articles. They still show under “All types”.',
     `Affiliation: the institutions that OpenAlex recognised in ${first}’s address on the publication. A publication can have several. Where the address is missing or was not recognised, it is listed under “${MISSING}”.`,
     `Author position: ${first}’s place in the author list. Co-author means any place between first and last. A sole author counts as first author. If the list ends with a study group or consortium, the last named person is treated as the last author.`,
-    'Top 10% of their field: among the 10% most cited works of the same subfield, year and type, as calculated by OpenAlex. This filter also includes recent publications and all types, so it can differ from the most cited papers on the Detailed analysis page.',
+    'Top 10% of their subfield: among the 10% most cited works of the same subfield, year and type, as calculated by OpenAlex. This filter also includes recent publications and all types, so it can differ from the most cited papers on the Detailed analysis page.',
     'The “Rank by” menu in C changes only the order, not which publications are listed. FWCI counts citations only up to three years after the year of publication, so publications with a lasting impact can rank higher by citations than by FWCI.',
     `Research themes (D) cover the last ${esc(d.theme_months)} months, longer than the lists in A and E. They are based on OpenAlex keywords; the themes and the grouping rules were defined for this page. The theme filter in C uses the same rules for all years; a publication can have several themes, or none.`,
     'Citation-based numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.'
@@ -504,9 +504,9 @@ if (document.fonts) document.fonts.ready.then(cloud);
 const ARROW = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 document.querySelectorAll('th[data-k] .sb').forEach(b => b.insertAdjacentHTML('beforeend', ' ' + ARROW));
 const NUM = { date: 1, year: 1, fwci: 1, cited: 1, rate: 1, now: 1 };
-const LAB = { title: 'title', author: 'first author', field: 'field', date: 'date', year: 'year', fwci: 'FWCI', cited: 'citations', rate: 'citations per year', now: 'citations this year' };
+const LAB = { title: 'title', author: 'first author', subfield: 'subfield', date: 'date', year: 'year', fwci: 'FWCI', cited: 'citations', rate: 'citations per year', now: 'citations this year' };
 const surname = a => (a && a.name ? a.name.trim().split(/\s+/).pop() : '').toLowerCase();
-const keyOf = (w, k) => k === 'title' ? (w.title || '').toLowerCase() : k === 'field' ? (w.field || '').toLowerCase() : k === 'author' ? surname((w.authors || [])[0])
+const keyOf = (w, k) => k === 'title' ? (w.title || '').toLowerCase() : k === 'subfield' ? (w.subfield || '').toLowerCase() : k === 'author' ? surname((w.authors || [])[0])
   : k === 'date' ? (w.date || String(w.year)) : k === 'year' ? (w.year || 0) : k === 'fwci' ? (w.fwci ?? -1) : k === 'rate' ? (w.per_year ?? -1) : k === 'now' ? (w.now ?? 0) : (w.cited_by ?? -1);
 function sorted(list, st) {
   return list.slice().sort((a, b) => { const x = keyOf(a, st.k), y = keyOf(b, st.k); return (x < y ? -1 : x > y ? 1 : 0) * st.dir; });
@@ -590,7 +590,7 @@ return {
   theme: [['', 'All themes'], ...same(tally(w => w.themes))],
   from: [['', 'First'], ...years.slice().reverse().map(y => [String(y), y])],
   to: [['', 'Latest'], ...years.map(y => [String(y), y])],
-  impact: [['', 'All publications'], ['top', 'Top 10% of their field'], ['above', 'Above world average (FWCI over 1)']]
+  impact: [['', 'All publications'], ['top', 'Top 10% of their subfield'], ['above', 'Above world average (FWCI over 1)']]
 };
 }
 let OPTIONS = null;

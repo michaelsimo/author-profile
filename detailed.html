@@ -36,7 +36,7 @@
 .pick .ven{display:block}
 .nums{margin-top:16px;font-size:13px}
 .nums summary{cursor:pointer;color:var(--acc)}
-/* Most cited papers: field column */
+/* Most cited papers: subfield column */
 .tb-top th:nth-child(1){width:33%}.tb-top th:nth-child(2){width:26%}
 td.fld{font-size:13px;color:var(--mute)}
 @media(max-width:600px){.stack td.fld{flex:0 0 100%}.stack td.fld::before{display:none}}
@@ -84,7 +84,7 @@ td.fld{font-size:13px;color:var(--mute)}
 </div>
 
 <section class="card">
-<div class="tb-head"><h2><span class="sec" aria-hidden="true">C</span><span id="top-title">Most cited papers (top 10% of their field)</span> <button type="button" class="inf" data-i="one" aria-label="How are the most cited papers chosen?" aria-expanded="false">i</button></h2>
+<div class="tb-head"><h2><span class="sec" aria-hidden="true">C</span><span id="top-title">Most cited papers (top 10% of their subfield)</span> <button type="button" class="inf" data-i="one" aria-label="How are the most cited papers chosen?" aria-expanded="false">i</button></h2>
 <div class="tb-tools"><label class="sel"><span class="m">Show</span> <select id="role">
 <option value="fl" selected>First or last author</option>
 <option value="all">All papers</option>
@@ -99,7 +99,7 @@ td.fld{font-size:13px;color:var(--mute)}
 <table class="stack tb-top" data-t="top"><thead><tr>
 <th data-k="title"><button type="button" class="sb">Publication</button></th>
 <th data-k="author"><button type="button" class="sb">Authors</button></th>
-<th data-k="field"><button type="button" class="sb">Field</button></th>
+<th data-k="subfield"><button type="button" class="sb">Subfield</button></th>
 <th data-k="date"><button type="button" class="sb">Date</button></th>
 <th class="n" data-k="rate"><button type="button" class="sb">Per year</button></th>
 <th class="n" data-k="cited"><button type="button" class="sb">Cited</button></th>
@@ -183,7 +183,7 @@ const sortable = (t, changed) => document.querySelectorAll(`table[data-t=${t}] .
 function topTable() {
   const st = S.top, role = $('role').value;
   const all = sorted(D.top10pct.filter(w => role === 'all' || w.role === role), st), n = all.length, list = st.all ? all : all.slice(0, FIRST);
-  $('t-top').innerHTML = list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="fld">${esc(w.field || '–')}</td><td class="dt">${esc(w.date || w.year)}</td><td class="n">${Number(w.per_year).toFixed(1)}</td><td class="n">${fmt(w.cited_by)}</td><td class="n">${fw(w.fwci)}</td></tr>`).join('');
+  $('t-top').innerHTML = list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="fld">${esc(w.subfield || '–')}</td><td class="dt">${esc(w.date || w.year)}</td><td class="n">${Number(w.per_year).toFixed(1)}</td><td class="n">${fmt(w.cited_by)}</td><td class="n">${fw(w.fwci)}</td></tr>`).join('');
   $('top-rule').textContent = `Among the 10% most cited works of their subfield, year and type. Articles and reviews from the first one in OpenAlex (${D.top_since.slice(0, 4)}) up to ${D.dist_cutoff}, so at least 24 months old.`;
   $('note-top').textContent = (n > FIRST && !st.all ? `showing ${FIRST} of ${n} · ` : `${n} papers · `) + note(st);
   $('rank').value = NUM[st.k] ? st.k : '';  // empty while sorted by title or author
@@ -369,7 +369,7 @@ const first = esc(D.name.split(' ')[0]);
 notes([
   `This page covers works that OpenAlex, an open index of research, lists under the author record <a href="https://openalex.org/${esc(D.author_id)}">${esc(D.author_id)}</a>. The type of each work is the one OpenAlex assigns. It does not say which study design was used.`,
   `The box plots (A and B) cover articles and reviews published on or before ${esc(D.dist_cutoff)}, so that each has had at least two years to be cited. The filters in D do not change them. Papers are grouped by the field of their main topic. Fields with fewer than 10 papers have no box of their own but count in “All papers”. Whiskers reach up to 1.5 times the box width.`,
-  `The most cited papers (C) are articles and reviews among the 10% most cited works of their subfield, year and type, as calculated by OpenAlex. They cover the time from the first article or review in the OpenAlex record (${esc(D.top_since)}) to ${esc(D.dist_cutoff)}, so that each has had at least 24 months to be cited. Reviews are compared with other reviews, which are often highly cited, so a review can have many citations and still not be listed. Book chapters, editorials and other types are left out. The field is that of the paper’s main topic in OpenAlex, as in the box plots.`,
+  `The most cited papers (C) are articles and reviews among the 10% most cited works of their subfield, year and type, as calculated by OpenAlex. They cover the time from the first article or review in the OpenAlex record (${esc(D.top_since)}) to ${esc(D.dist_cutoff)}, so that each has had at least 24 months to be cited. Reviews are compared with other reviews, which are often highly cited, so a review can have many citations and still not be listed. Book chapters, editorials and other types are left out. The subfield is that of the paper’s main topic in OpenAlex; it is what each paper is compared with. The box plots group papers by the broader field.`,
   'The “Rank by” menus change only the order, not which papers are listed. Citations per year are all citations so far, divided by the years since publication; they do not take the field or the type of paper into account. FWCI does, but it counts citations only up to three years after the year of publication, so papers with a lasting impact can rank higher by citations than by FWCI.',
   `Author position (the “Show” menu in C and the filter in D): ${first}’s place in the author list. Co-author means any place between first and last. A sole author counts as first author. If the list ends with a study group or consortium, the last named person is treated as the last author.`,
   `Citations over time (D) covers publications with at least one citation. OpenAlex counts a citation in the year in which the citing work was published.`,
