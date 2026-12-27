@@ -375,7 +375,7 @@ def main():
     #    them by date, citations per year, citations or FWCI. Covers everything
     #    from the first article or review up to the cutoff.
     eligible = all_works(f"{wf},type:{'|'.join(TOP_TYPES)},to_publication_date:{cutoff}",
-                         SEL + ",authorships,citation_normalized_percentile", k)
+                         SEL + ",authorships,citation_normalized_percentile,primary_topic", k)
     eligible = [w for w in eligible if is_article(w)]
     top_since = min((w["publication_date"] for w in eligible), default=cutoff)
     top10pct = [w for w in eligible if (w.get("citation_normalized_percentile") or {}).get("is_in_top_10_percent")]
@@ -439,7 +439,8 @@ def main():
     data["works"] = [{k: v for k, v in w.items() if k not in ("by_year", "before", "label")} for w in works]
     detailed = {**{x: data[x] for x in ("generated", "author_id", "orcid", "name", "institution")},
                 "counts_from": min((y for w in works for y in w["by_year"]), default=today.year), "dist_cutoff": cutoff, "dist": dist,
-                "top10pct": [dict(work_row(w, me_ids), role=author_role(w, rec["id"]), per_year=round(per_year(w), 2)) for w in top10pct],
+                "top10pct": [dict(work_row(w, me_ids), role=author_role(w, rec["id"]), per_year=round(per_year(w), 2),
+                                  field=(((w.get("primary_topic") or {}).get("field")) or {}).get("display_name") or "") for w in top10pct],
                 "top_since": top_since, "works": works}
 
     os.makedirs(a.out, exist_ok=True)
