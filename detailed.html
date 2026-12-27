@@ -39,6 +39,9 @@
 /* Most cited papers: subfield column */
 .tb-top th:nth-child(1){width:33%}.tb-top th:nth-child(2){width:26%}
 td.fld{font-size:13px;color:var(--mute)}
+.inf.sf{all:unset;cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.inf.sf:hover,.inf.sf[aria-expanded=true]{color:var(--acc)}
+.inf.sf:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
 @media(max-width:600px){.stack td.fld{flex:0 0 100%}.stack td.fld::before{display:none}}
 .nums div{overflow-x:auto}
 .nums table{width:auto;margin-top:8px;font-size:13px;font-variant-numeric:tabular-nums}
@@ -166,6 +169,8 @@ const INFO = {
   fwci: () => ['FWCI (field-weighted citation impact)', 'Compares a work’s citations with those of other works of the same subfield, year and type. 1.0 is the world average, 2.0 means twice as many citations as average, and 0.5 means half as many. It counts citations from the year of publication and the three years after, so recent works often still show 0.'],
   pct: () => ['Citation percentile', 'Where a work would stand if all works of the same subfield, year and type were lined up from least to most cited. At the 90th percentile, a work is cited more often than about 90 out of 100 comparable works.'],
   one: () => ['How these papers are chosen', `Each paper is among the 10% most cited works of the same subfield, year and type worldwide, as calculated by OpenAlex. Every paper that meets this is listed. The list can change as new citations come in.`],
+  peers: (t, b) => { const n = +b.dataset.n, kind = b.dataset.t === 'review' ? 'reviews' : 'articles';
+    return [b.textContent, `Compared with ${n >= 1000 ? 'about ' + fmt(Math.round(n / 100) * 100) : fmt(n)} ${kind} published worldwide in ${b.dataset.y} in this subfield, according to OpenAlex. Its FWCI and its place in the top 10% are measured against these.`]; },
   /*use:boxinfo*/
 };
 /*use:tip*/
@@ -183,7 +188,7 @@ const sortable = (t, changed) => document.querySelectorAll(`table[data-t=${t}] .
 function topTable() {
   const st = S.top, role = $('role').value;
   const all = sorted(D.top10pct.filter(w => role === 'all' || w.role === role), st), n = all.length, list = st.all ? all : all.slice(0, FIRST);
-  $('t-top').innerHTML = list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="fld">${esc(w.subfield || '–')}</td><td class="dt">${esc(w.date || w.year)}</td><td class="n">${Number(w.per_year).toFixed(1)}</td><td class="n">${fmt(w.cited_by)}</td><td class="n">${fw(w.fwci)}</td></tr>`).join('');
+  $('t-top').innerHTML = list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="fld">${w.peers ? `<button type="button" class="inf sf" data-i="peers" data-n="${w.peers}" data-y="${w.year}" data-t="${esc(w.type)}" aria-expanded="false">${esc(w.subfield)}</button>` : esc(w.subfield || '–')}</td><td class="dt">${esc(w.date || w.year)}</td><td class="n">${Number(w.per_year).toFixed(1)}</td><td class="n">${fmt(w.cited_by)}</td><td class="n">${fw(w.fwci)}</td></tr>`).join('');
   $('top-rule').textContent = `Among the 10% most cited works of their subfield, year and type. Articles and reviews from the first one in OpenAlex (${D.top_since.slice(0, 4)}) up to ${D.dist_cutoff}, so at least 24 months old.`;
   $('note-top').textContent = (n > FIRST && !st.all ? `showing ${FIRST} of ${n} · ` : `${n} papers · `) + note(st);
   $('rank').value = NUM[st.k] ? st.k : '';  // empty while sorted by title or author
@@ -369,7 +374,7 @@ const first = esc(D.name.split(' ')[0]);
 notes([
   `This page covers works that OpenAlex, an open index of research, lists under the author record <a href="https://openalex.org/${esc(D.author_id)}">${esc(D.author_id)}</a>. The type of each work is the one OpenAlex assigns. It does not say which study design was used.`,
   `The box plots (A and B) cover articles and reviews published on or before ${esc(D.dist_cutoff)}, so that each has had at least two years to be cited. The filters in D do not change them. Papers are grouped by the field of their main topic. Fields with fewer than 10 papers have no box of their own but count in “All papers”. Whiskers reach up to 1.5 times the box width.`,
-  `The most cited papers (C) are articles and reviews among the 10% most cited works of their subfield, year and type, as calculated by OpenAlex. They cover the time from the first article or review in the OpenAlex record (${esc(D.top_since)}) to ${esc(D.dist_cutoff)}, so that each has had at least 24 months to be cited. Reviews are compared with other reviews, which are often highly cited, so a review can have many citations and still not be listed. Book chapters, editorials and other types are left out. The subfield is that of the paper’s main topic in OpenAlex; it is what each paper is compared with. The box plots group papers by the field alone.`,
+  `The most cited papers (C) are articles and reviews among the 10% most cited works of their subfield, year and type, as calculated by OpenAlex. They cover the time from the first article or review in the OpenAlex record (${esc(D.top_since)}) to ${esc(D.dist_cutoff)}, so that each has had at least 24 months to be cited. Reviews are compared with other reviews, which are often highly cited, so a review can have many citations and still not be listed. Book chapters, editorials and other types are left out. The subfield is that of the paper’s main topic in OpenAlex; it is what each paper is compared with. Hover over or tap a subfield to see how many works of the same year and type it holds worldwide. The box plots group papers by the field alone.`,
   'The “Rank by” menus change only the order, not which papers are listed. Citations per year are all citations so far, divided by the years since publication; they do not take the field or the type of paper into account. FWCI does, but it counts citations only up to three years after the year of publication, so papers with a lasting impact can rank higher by citations than by FWCI.',
   `Author position (the “Show” menu in C and the filter in D): ${first}’s place in the author list. Co-author means any place between first and last. A sole author counts as first author. If the list ends with a study group or consortium, the last named person is treated as the last author.`,
   `Citations over time (D) covers publications with at least one citation. OpenAlex counts a citation in the year in which the citing work was published.`,
