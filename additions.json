@@ -30,6 +30,26 @@
     "themes": []
   },
   {
+    "title": "Literaturrecherche",
+    "date": "2018",
+    "type": "book-chapter",
+    "venue": "Pflegewissenschaft 2, 3rd edition, Hogrefe",
+    "link": "https://doi.org/10.1024/85739-000",
+    "authors": ["Michael Simon"],
+    "affiliations": [],
+    "themes": []
+  },
+  {
+    "title": "Literaturrecherche",
+    "date": "2013",
+    "type": "book-chapter",
+    "venue": "Pflegewissenschaft 2, 2nd edition, Hans Huber",
+    "link": "",
+    "authors": ["Michael Simon"],
+    "affiliations": [],
+    "themes": []
+  },
+  {
     "title": "Dazu gibt es nichts? Die Kunst der Literaturrecherche",
     "date": "2017",
     "type": "book-chapter",
