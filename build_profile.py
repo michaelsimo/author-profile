@@ -289,7 +289,7 @@ def with_new_works(listed, works, me):
             names[-1] = "& " + names[-1]
         first, last = b.get("first_page"), b.get("last_page")
         new.append({
-            "key": wid, "id": wid, "fresh": True, "year": w["publication_year"],
+            "key": wid, "id": wid, "fresh": True, "year": w["publication_year"], "date": w.get("publication_date") or "",
             "kind": "open" if zenodo else "article", "lead": author_position(w, me) != "co",
             "themes": sorted({keys[t] for t in (theme_of(kw["display_name"]) for kw in w.get("keywords") or []) if t in keys}),
             "authors": ", ".join(names), "title": title, "source": clean_venue(src.get("display_name")),
@@ -298,7 +298,7 @@ def with_new_works(listed, works, me):
             "link": f"https://doi.org/{doi}" if doi else w["id"],
         })
     # the page needs no "known"
-    return {"themes": listed["themes"],
+    return {"latest": listed["latest"], "themes": listed["themes"],
             "works": sorted(new + listed["works"], key=lambda w: (-w["year"], w["authors"].lower()))}
 
 

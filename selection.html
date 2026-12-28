@@ -72,21 +72,22 @@ fieldset{border:0;margin:0;padding:0}
   <a class="back" href="#papers">Back to the list</a>
   <div class="row" style="margin:0">
     <select id="lists" aria-label="Saved lists" style="flex:1 1 160px"></select>
-    <button id="undo" disabled>Undo</button><button id="none">Untick all</button><button id="new">New list</button><button id="del">Delete list</button>
+    <button id="undo" disabled>Undo</button><button id="none">Untick all</button><button id="latest">Latest</button><button id="new">New list</button><button id="del">Delete list</button>
   </div>
   <form class="row" id="newform" hidden><input type="text" id="name" maxlength="60" placeholder="Name, e.g. the panel or call" aria-label="Name of the new list" style="flex:1 1 180px"><button>Create</button><button type="button" id="cancel">Cancel</button></form>
   <div class="meter"><i id="bar"></i></div>
   <p id="fill" role="status"></p>
   <p id="state"></p>
+  <p id="auto" hidden>These are the latest papers. The short CV keeps following them until you make it with other papers.</p>
   <p id="note">Below are all ticked papers, whichever filter is on.</p>
-  <div class="a4"><div class="page" id="page"><div class="in" id="in"><div class="run">Michael Simon, PhD</div><div class="head">Selected publications</div><div id="refs"></div></div><div class="end" id="end" hidden>End of page 2</div></div></div>
+  <div class="a4"><div class="page" id="page"><div class="in" id="in"><div class="run">Michael Simon, PhD</div><div class="head" id="head">Selected publications</div><p class="ref" id="totals"></p><p class="ref" style="margin-bottom:.9cqw"><b>Bibliometric analysis:</b> <u>michaelsimo.github.io/author-profile</u></p><div id="refs"></div></div><div class="end" id="end" hidden>End of page 2</div></div></div>
   <div class="row"><a class="send" id="send" target="_blank" rel="noopener">Make the short CV on GitHub</a><button id="copy">Copy for Overleaf</button></div>
   <p id="copied" role="status">GitHub opens with your papers filled in. Press “Create” there, and the PDF follows as a comment after a few minutes. Only the owner of the CV can do this.</p>
 </aside>
 </div>
 <script>
 {
-const START=["bachnick_nursing-sensitive_2024", "fischbacher_prospective_2024", "gehri_work-schedule_2023", "gerber_work-related_2024", "mitterer_hospitalization-_2024", "mockli_how_2024", "triep_acute_2024"]; // the short CV as of December 2026
+const START=["bachnick_nursing-sensitive_2024", "fischbacher_prospective_2024", "gehri_work-schedule_2023", "gerber_work-related_2024", "mitterer_hospitalization-_2024", "mockli_how_2024", "triep_acute_2024"]; // the short CV until December 28, 2026; a list left like this now follows the latest papers
 const KINDS={article:'Peer-reviewed articles',professional:'Commentaries & professional',chapter:'Book chapters',report:'Books & reports',open:'Open science'};
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -112,15 +113,21 @@ const ref=p=>{
   const src=p.kind==='open'?'':p.kind==='report'?esc(p.source)+'. ':p.kind==='chapter'?`In ${i(p.source)}${p.pages?` (pp. ${esc(p.pages)})`:''}. `:i(p.source)+(p.volume?', '+esc(p.volume).replace(/^[^(]+/,'<i>$&</i>'):'')+(p.pages?', '+esc(p.pages):'')+'. ';
   return `<p class="ref">${esc(p.authors)} (${p.year}). ${p.kind==='report'?i(p.title):esc(p.title)}${stop} ${src}<u>${esc(p.link)}</u></p>`;
 };
+// the newest peer-reviewed articles, in the order of publications/latest.tex in the CV repository
+let LATEST=15;
+const newest=()=>pubs.filter(p=>p.kind==='article').sort((a,b)=>b.year-a.year||(a.date<b.date?1:a.date>b.date?-1:a.key<b.key?1:-1)).slice(0,LATEST).map(p=>p.key);
+const follows=keys=>{const n=newest();return keys.length===n.length&&n.every(k=>keys.includes(k));};
+const auto=()=>cur==='short'&&follows([...picked]); // the short CV follows the newest papers
 const chosen=()=>pubs.filter(p=>picked.has(p.key));
 const paper=()=>{
   const c=chosen(),n=c.length;
   $('refs').innerHTML=c.map(ref).join('')||'<p class="ref">Tick papers in the list and they appear here.</p>';
   measure();
   const l=c.filter(p=>p.lead).length;
-  $('send').href=REPO+'/issues/new?title='+encodeURIComponent('Short CV'+(cur==='short'?'':': '+lists[cur].name))+'&body='+encodeURIComponent('Papers in this short CV:\n\n'+c.map(p=>'- '+p.key).join('\n')+'\n');
+  $('send').href=REPO+'/issues/new?title='+encodeURIComponent('Short CV'+(cur==='short'?'':': '+lists[cur].name))+'&body='+encodeURIComponent('Papers in this short CV:\n\n'+(auto()?'- latest':c.map(p=>'- '+p.key).join('\n'))+'\n');
   $('send').hidden=!n||$('send').href.length>7500; // GitHub refuses longer links
-  $('gocount').textContent=n+' ticked';$('undo').disabled=!past.length;$('none').disabled=!n;
+  $('gocount').textContent=n+' ticked';$('undo').disabled=!past.length;$('none').disabled=!n;$('latest').disabled=follows([...picked]);
+  $('auto').hidden=!auto();$('head').textContent=auto()?'Recent publications':'Selected publications';
   $('fill').dataset.n=`${n} ${n===1?'paper':'papers'}, ${l} as first or last author. `;measure();
 };
 const measure=()=>{
@@ -141,11 +148,12 @@ const change=keys=>{
   past.push([...picked]);if(past.length>50)past.shift();
   apply(keys);
 };
-const apply=keys=>{picked=new Set(keys);lists[cur].keys=chosen().map(p=>p.key);save();paper();};
+const apply=keys=>{picked=new Set(keys);lists[cur].keys=chosen().map(p=>p.key);lists[cur].latest=auto();save();paper();};
 
 $('list').addEventListener('change',e=>{const k=e.target.dataset.key,s=new Set(picked);e.target.checked?s.add(k):s.delete(k);change(s);if($('only').value)draw();else $('all').disabled=!shown().some(p=>!picked.has(p.key));});
 $('all').onclick=()=>{change([...picked,...shown().map(p=>p.key)]);draw();};
 $('none').onclick=()=>{change([]);draw();};
+$('latest').onclick=()=>{change(newest());draw();};
 $('undo').onclick=()=>{if(past.length){apply(past.pop());draw();}};
 $('themes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;on.has(t)?on.delete(t):on.add(t);b.setAttribute('aria-pressed',on.has(t));draw();});
 for(const id of['pos','since','kind','only'])$(id).onchange=draw;
@@ -160,7 +168,7 @@ $('newform').onsubmit=e=>{e.preventDefault();const name=$('name').value.trim();i
 $('del').onclick=()=>{if($('del').textContent!=='Really delete?'){$('del').textContent='Really delete?';setTimeout(()=>{if($('del').textContent==='Really delete?')$('del').textContent='Delete list'},4000);return;}
   delete lists[cur];open('short');save();};
 $('copy').onclick=async()=>{
-  const t='% Papers in the short CV\n\\cvselectedpublications{keys={\n'+chosen().map(p=>'  '+p.key+',\n').join('')+'}}\n';
+  const t='% Papers in the short CV\n\\cvselectedpublications{'+(auto()?'latest='+LATEST:'keys={\n'+chosen().map(p=>'  '+p.key+',\n').join('')+'}')+'}\n';
   try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied. Paste over publications/selection-short.tex in Overleaf.';}catch(e){$('copied').textContent='Copying was refused by the browser.';}
 };
 new ResizeObserver(measure).observe($('page').parentElement);
@@ -168,15 +176,20 @@ document.fonts?.ready.then(measure);
 
 // ---- start ----
 (async()=>{
-  try{const d=await(await fetch('selection.json')).json();pubs=d.works;THEMES=d.themes;}catch(e){$('count').textContent='The publications could not be loaded. Please reload the page.';return;}
+  try{const d=await(await fetch('selection.json')).json();pubs=d.works;THEMES=d.themes;LATEST=d.latest;$('latest').textContent='Latest '+LATEST;}catch(e){$('count').textContent='The publications could not be loaded. Please reload the page.';return;}
   for(const p of pubs){p.find=fold([p.title,p.authors,p.source,p.year].join(' '));byKey[p.key]=p;}
+  const a=pubs.filter(p=>p.kind==='article'),l=a.filter(p=>p.lead).length;
+  $('totals').innerHTML=`<b>All peer-reviewed articles:</b> ${a.length} &ensp; <b>First or last author:</b> ${l} &ensp; <b>Co-author:</b> ${a.length-l}`;
   const top=pubs[0].year;$('since').innerHTML+=[1,3,5,10].map(n=>`<option value="${top-n+1}">${top-n+1}</option>`).join('');
   $('kind').innerHTML='<option value="">All</option>'+Object.entries(KINDS).map(([k,t])=>`<option value="${k}">${esc(t)}</option>`).join('');
   let old={};try{old=JSON.parse(localStorage.getItem(STORE))||{};}catch(e){}
   // a paper first ticked under its OpenAlex ID gets its CV key once the CV lists it
   const now=k=>byKey[k]?k:pubs.find(p=>p.id===k)?.key;
-  for(const[id,l]of Object.entries(old.lists||{}))lists[id]={name:String(l.name),keys:l.keys.map(now).filter(Boolean)};
-  lists.short??={name:'Short CV',keys:START.filter(k=>byKey[k])};
+  for(const[id,l]of Object.entries(old.lists||{})){
+    const keys=l.keys.map(now).filter(Boolean),latest=id==='short'&&(!!l.latest||keys.length===START.length&&START.every(k=>keys.includes(k)));
+    lists[id]={name:String(l.name),keys:latest?newest():keys,latest};
+  }
+  lists.short??={name:'Short CV',keys:newest(),latest:true};
   chips();open(lists[old.cur]?old.cur:'short');say('Every tick is saved in this browser.');
 })();
 }
