@@ -39,8 +39,9 @@
 /* Most cited papers: subfield column */
 .tb-top th:nth-child(1){width:33%}.tb-top th:nth-child(2){width:26%}
 td.fld{font-size:13px;color:var(--mute)}
-.inf.sf{all:unset;cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.inf.sf{all:unset;position:relative;cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
 .inf.sf:hover,.inf.sf[aria-expanded=true]{color:var(--acc)}
+.inf.sf::after{display:none}
 .inf.sf:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
 @media(max-width:600px){.stack td.fld{flex:0 0 100%}.stack td.fld::before{display:none}}
 .nums div{overflow-x:auto}
