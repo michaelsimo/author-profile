@@ -20,6 +20,16 @@
     "themes": ["Long-term care", "Quality of care", "Staffing & workload"]
   },
   {
+    "title": "Die Grundlagen der Literaturrecherche",
+    "date": "2023",
+    "type": "book-chapter",
+    "venue": "Pflegewissenschaft 2, 4th edition, Hogrefe",
+    "link": "https://doi.org/10.1024/86225-000",
+    "authors": ["Elke Hausner", "Michael Simon"],
+    "affiliations": [],
+    "themes": []
+  },
+  {
     "title": "Dazu gibt es nichts? Die Kunst der Literaturrecherche",
     "date": "2017",
     "type": "book-chapter",
