@@ -6,7 +6,7 @@
   "institution": "University of Basel",
   "type_filter": "article|review|book-chapter|book|letter|editorial",
   "totals": {
-    "works": 255,
+    "works": 256,
     "citations": 7318,
     "h_index": 41,
     "i10_index": 100
@@ -54,7 +54,7 @@
     },
     {
       "year": 2020,
-      "works": 15,
+      "works": 16,
       "citations": 535
     },
     {
@@ -15229,6 +15229,59 @@
         "Work environment"
       ],
       "top10": false
+    },
+    {
+      "title": "Wie kann die Qualität in der Pflege sichergestellt werden?",
+      "year": 2020,
+      "date": "2020-11-25",
+      "venue": "Federal Office of Public Health (BAG)",
+      "type": "report",
+      "fwci": null,
+      "cited_by": null,
+      "doi": "",
+      "id": "https://www.bag.admin.ch/dam/de/sd-web/pcCEd2wAKEPW/forschungsbericht-ins-pflegequalitaet.pdf",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Sarah N. Musy",
+          "me": false
+        },
+        {
+          "name": "Luisa Eggenschwiler",
+          "me": false
+        },
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "Tania Martins",
+          "me": false
+        },
+        {
+          "name": "Magdalena Osińska",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        }
+      ],
+      "position": "first",
+      "per_year": null,
+      "affiliations": [
+        "University of Basel"
+      ],
+      "journal": false,
+      "ar": false,
+      "themes": [
+        "Quality of care"
+      ],
+      "top10": false
     }
-  ]
+  ],
+  "added": 1
 }
