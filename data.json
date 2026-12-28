@@ -6,7 +6,7 @@
   "institution": "University of Basel",
   "type_filter": "article|review|book-chapter|book|letter|editorial",
   "totals": {
-    "works": 266,
+    "works": 267,
     "citations": 7318,
     "h_index": 41,
     "i10_index": 100
@@ -69,7 +69,7 @@
     },
     {
       "year": 2023,
-      "works": 26,
+      "works": 27,
       "citations": 772
     },
     {
@@ -15361,6 +15361,34 @@
       "top10": false
     },
     {
+      "title": "Die Grundlagen der Literaturrecherche",
+      "year": 2023,
+      "date": "2023",
+      "venue": "Pflegewissenschaft 2, 4th edition, Hogrefe",
+      "type": "book-chapter",
+      "fwci": null,
+      "cited_by": null,
+      "doi": "",
+      "id": "https://doi.org/10.1024/86225-000",
+      "authors": [
+        {
+          "name": "Elke Hausner",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "position": "last",
+      "per_year": null,
+      "affiliations": [],
+      "journal": false,
+      "ar": false,
+      "themes": [],
+      "top10": false
+    },
+    {
       "title": "Dazu gibt es nichts? Die Kunst der Literaturrecherche",
       "year": 2017,
       "date": "2017",
@@ -15626,5 +15654,5 @@
       "top10": false
     }
   ],
-  "added": 11
+  "added": 12
 }
