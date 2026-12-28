@@ -13,6 +13,9 @@ An author profile built from OpenAlex data for author record
   the ones for the short CV. `selection.json` is written by the CV repository
   (`tools/selection_data.py` there); works that are newer than it are added at each
   rebuild. The ticks stay in the browser until they are sent to the CV repository.
+- `cv/` holds the short and the full CV without funding, linked at the top of the
+  profile. The CV repository replaces them every Friday and after changes; each
+  change here rebuilds the site.
 - The OpenAlex API key is stored as the repository secret `OPENALEX_API_KEY`.
 
 Data: OpenAlex (CC0).

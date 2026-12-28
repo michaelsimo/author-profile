@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "0 6 * * 5"    # Fridays, 06:00 Zurich time
       timezone: "Europe/Zurich"
+  push:
+    branches: [main]
+    paths: ["cv/**"]       # new PDFs from the CV repository
   workflow_dispatch:       # "Run workflow" button for a manual refresh
 
 permissions:
@@ -41,6 +44,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Update OpenAlex data"
+            git pull --rebase     # in case new PDFs arrived meanwhile
             git push
           fi
       - uses: actions/upload-pages-artifact@v4

@@ -14,6 +14,7 @@ Writes, next to this script (or into --out):
     detailed-analysis.html  detailed.html with its data embedded: box plots by field,
                             most cited papers, and citations over time
     selection/              selection.html and its list of papers
+    cv/                     the CVs as PDF
 
 Colours, tables and other parts that both pages use live in index.html between
 "shared:NAME" and "end:NAME"; detailed.html takes them from there with "use:NAME".
@@ -474,6 +475,7 @@ def main():
     os.makedirs(os.path.join(a.out, "selection"), exist_ok=True)
     with open(os.path.join(a.out, "selection", "selection.json"), "w", encoding="utf-8") as f:
         json.dump(choice, f, ensure_ascii=False)
+    shutil.copytree(os.path.join(here, "cv"), os.path.join(a.out, "cv"), dirs_exist_ok=True)
     shutil.copy(os.path.join(here, "selection.html"), os.path.join(a.out, "selection", "index.html"))
     print(f"Wrote data.json, profile.html, detailed-analysis.html and selection/ to {a.out}")
     t = data["totals"]
