@@ -256,6 +256,29 @@ def detailed_rows(works, me):
     return rows
 
 
+def added_rows(added, works, name):
+    """Rows for the works in additions.json, which OpenAlex does not have. A work is
+    left out as soon as the record lists one with the same title."""
+    squash = lambda t: re.sub(r"[\W_]", "", t.lower())
+    listed, themes = {squash(w["title"]) for w in works}, {t for t, _ in THEMES}
+    rows = []
+    for w in added:
+        if squash(w["title"]) in listed:
+            continue
+        if name not in w["authors"] or not set(w["themes"]) <= themes:
+            sys.exit(f"additions.json: check the authors and themes of {w['title']!r}")
+        i = w["authors"].index(name)
+        rows.append({
+            "title": w["title"], "year": int(w["date"][:4]), "date": w["date"], "venue": w["venue"],
+            "type": w["type"], "fwci": None, "cited_by": None, "doi": w.get("doi", ""), "id": w["link"],
+            "authors": [{"name": a, "me": a == name} for a in w["authors"]],
+            "position": "first" if i == 0 else "last" if i == len(w["authors"]) - 1 else "co",
+            "per_year": None, "affiliations": w["affiliations"], "journal": False,
+            "ar": w["type"] in ("article", "review"), "themes": w["themes"], "top10": False,
+        })
+    return rows
+
+
 def initials(name):
     """"Ann-Kathrin M. Gerber" -> "Gerber, A.-K. M.", as APA prints it."""
     parts = name.split()
@@ -446,12 +469,15 @@ def main():
         complete_authors(w, k)
     works = detailed_rows(everything, rec["id"])
     # Both pages count works and citations from this list, so that their totals agree
-    data["totals"].update(works=len(works), citations=sum(w["cited_by"] or 0 for w in works))
-    per_year_works = Counter(w["year"] for w in works)
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "additions.json"), encoding="utf-8") as f:
+        added = added_rows(json.load(f), works, rec["display_name"])
+    data["totals"].update(works=len(works) + len(added), citations=sum(w["cited_by"] or 0 for w in works))
+    per_year_works = Counter(w["year"] for w in works + added)
     for y in by_year:
         y["works"] = per_year_works[y["year"]]
     # The profile page lists all publications with filters, but needs no yearly citation counts
-    data["works"] = [{k: v for k, v in w.items() if k not in ("by_year", "before", "label")} for w in works]
+    data["works"] = [{k: v for k, v in w.items() if k not in ("by_year", "before", "label")} for w in works] + added
+    data["added"] = len(added)
     detailed = {**{x: data[x] for x in ("generated", "author_id", "orcid", "name", "institution")},
                 "counts_from": min((y for w in works for y in w["by_year"]), default=today.year), "dist_cutoff": cutoff, "dist": dist,
                 "top10pct": [dict(work_row(w, me_ids), role=author_role(w, rec["id"]), per_year=round(per_year(w), 2),

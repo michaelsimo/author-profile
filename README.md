@@ -16,6 +16,8 @@ An author profile built from OpenAlex data for author record
 - `cv/` holds the short and the full CV without funding and supervisees' names, linked at the top of the
   profile. The CV repository replaces them every Friday and after changes; each
   change here rebuilds the site.
+- `additions.json` holds works that OpenAlex does not have; they appear under All
+  publications without citation figures, and not on the detailed page.
 - The OpenAlex API key is stored as the repository secret `OPENALEX_API_KEY`.
 
 Data: OpenAlex (CC0).
