@@ -455,9 +455,9 @@ function render(d) {
   allPubs();
   const first = esc(d.name.split(' ')[0]);
   notes([
-    `This page shows the works OpenAlex, an open index of research, lists under the author record <a href="https://openalex.org/${esc(d.author_id)}">${esc(d.author_id)}</a>. Works missing from that record are not shown.`,
+    `This page shows the works OpenAlex, an open index of research, lists under the author record <a href="https://openalex.org/${esc(d.author_id)}">${esc(d.author_id)}</a>. ${d.added ? `${plural(d.added, 'work', 'works')} that OpenAlex does not have ${d.added === 1 ? 'was' : 'were'} added by hand, without citation figures.` : 'Works missing from that record are not shown.'}`,
     `Latest publications (A) include these types: ${esc(d.type_filter.split('|').map(t => t.replace('-', ' ')).join(', '))}. Preprints and items on Zenodo appear under Open Science (E) instead of A. Key figures and the yearly chart cover works of every type.`,
-    'Works and citations are counted from the list of all works in the OpenAlex author record. The h-index, the i10-index and the citations per year come directly from the record.',
+    'Works and citations are counted from the list of all works on this page. The h-index, the i10-index and the citations per year come directly from the record.',
     'All publications (C) lists every work in the record, including preprints, datasets and other items. The type of each work is the one OpenAlex assigns. It does not say which study design was used.',
     '“Articles and reviews” leaves out deposits on Zenodo (such as study protocols and questionnaires), which OpenAlex types as articles. They still show under “All types”.',
     `Affiliation: the institutions that OpenAlex recognised in ${first}’s address on the publication. A publication can have several. Where the address is missing or was not recognised, it is listed under “${MISSING}”.`,
