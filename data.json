@@ -6,7 +6,7 @@
   "institution": "University of Basel",
   "type_filter": "article|review|book-chapter|book|letter|editorial",
   "totals": {
-    "works": 267,
+    "works": 269,
     "citations": 7318,
     "h_index": 41,
     "i10_index": 100
@@ -19,7 +19,7 @@
     },
     {
       "year": 2013,
-      "works": 6,
+      "works": 7,
       "citations": 74
     },
     {
@@ -44,7 +44,7 @@
     },
     {
       "year": 2018,
-      "works": 8,
+      "works": 9,
       "citations": 315
     },
     {
@@ -15389,6 +15389,54 @@
       "top10": false
     },
     {
+      "title": "Literaturrecherche",
+      "year": 2018,
+      "date": "2018",
+      "venue": "Pflegewissenschaft 2, 3rd edition, Hogrefe",
+      "type": "book-chapter",
+      "fwci": null,
+      "cited_by": null,
+      "doi": "",
+      "id": "https://doi.org/10.1024/85739-000",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "position": "first",
+      "per_year": null,
+      "affiliations": [],
+      "journal": false,
+      "ar": false,
+      "themes": [],
+      "top10": false
+    },
+    {
+      "title": "Literaturrecherche",
+      "year": 2013,
+      "date": "2013",
+      "venue": "Pflegewissenschaft 2, 2nd edition, Hans Huber",
+      "type": "book-chapter",
+      "fwci": null,
+      "cited_by": null,
+      "doi": "",
+      "id": "",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "position": "first",
+      "per_year": null,
+      "affiliations": [],
+      "journal": false,
+      "ar": false,
+      "themes": [],
+      "top10": false
+    },
+    {
       "title": "Dazu gibt es nichts? Die Kunst der Literaturrecherche",
       "year": 2017,
       "date": "2017",
@@ -15654,5 +15702,5 @@
       "top10": false
     }
   ],
-  "added": 12
+  "added": 14
 }
