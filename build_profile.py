@@ -504,6 +504,9 @@ def main():
     with open(os.path.join(a.out, "selection", "selection.json"), "w", encoding="utf-8") as f:
         json.dump(choice, f, ensure_ascii=False)
     shutil.copytree(os.path.join(here, "cv"), os.path.join(a.out, "cv"), dirs_exist_ok=True)
+    # links from before the CVs were renamed keep working
+    for old, new in (("cv-short", "msimon-cv-short-public"), ("cv-full", "msimon-cv-long-public")):
+        shutil.copy(os.path.join(here, "cv", f"{new}.pdf"), os.path.join(a.out, "cv", f"{old}.pdf"))
     shutil.copy(os.path.join(here, "selection.html"), os.path.join(a.out, "selection", "index.html"))
     print(f"Wrote data.json, profile.html, detailed-analysis.html and selection/ to {a.out}")
     t = data["totals"]

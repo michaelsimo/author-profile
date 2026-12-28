@@ -13,8 +13,8 @@ An author profile built from OpenAlex data for author record
   the ones for the short CV. `selection.json` is written by the CV repository
   (`tools/selection_data.py` there); works that are newer than it are added at each
   rebuild. The ticks stay in the browser until they are sent to the CV repository.
-- `cv/` holds the short and the full CV without funding and supervisees' names, linked at the top of the
-  profile. The CV repository replaces them every Friday and after changes; each
+- `cv/` holds the short and the long CV without funding and supervisees' names, linked at the top of the
+  profile (also served under their old names, `cv-short.pdf` and `cv-full.pdf`). The CV repository replaces them every Friday and after changes; each
   change here rebuilds the site.
 - `additions.json` holds works that OpenAlex does not have; they appear under All
   publications without citation figures, and not on the detailed page. `link` may be
