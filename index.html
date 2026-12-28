@@ -290,6 +290,7 @@ th.n .sb{justify-content:flex-end}
 <h2><span class="sec" aria-hidden="true">F</span>About the data</h2>
 <ul class="notes" id="about"></ul>
 <details class="fold"><summary>More about the data</summary><ul class="notes" id="about-more"></ul></details>
+<p class="m" id="visits" style="font-size:12px;margin:10px 0 0" hidden></p>
 </section>
 
 <div style="text-align:center"><a class="go" href="detailed-analysis.html">Detailed analysis →</a></div>
@@ -711,6 +712,10 @@ function boxplot(svg, key, opt) {
 /*end:boxplot*/
 $('b-cit').addEventListener('click', () => { metric = 'citations'; if (D) chart(); });
 $('b-wor').addEventListener('click', () => { metric = 'works'; if (D) chart(); });
+
+// Visits to both pages, from GoatCounter (cached there for up to four hours). Stays hidden if it can't load
+fetch('https://michaelsimo.goatcounter.com/counter/TOTAL.json').then(r => r.ok ? r.json() : Promise.reject())
+  .then(v => { if (v && v.count) { $('visits').textContent = `Visits since 28 December 2026: ${v.count}`; $('visits').hidden = false; } }).catch(() => {});
 
 const inline = $('profile-data').textContent.trim();
 if (inline && inline !== '/*DATA*/') {
