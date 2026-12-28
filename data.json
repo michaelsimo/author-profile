@@ -6,7 +6,7 @@
   "institution": "University of Basel",
   "type_filter": "article|review|book-chapter|book|letter|editorial",
   "totals": {
-    "works": 256,
+    "works": 266,
     "citations": 7318,
     "h_index": 41,
     "i10_index": 100
@@ -24,7 +24,7 @@
     },
     {
       "year": 2014,
-      "works": 5,
+      "works": 6,
       "citations": 84
     },
     {
@@ -39,7 +39,7 @@
     },
     {
       "year": 2017,
-      "works": 10,
+      "works": 12,
       "citations": 289
     },
     {
@@ -59,7 +59,7 @@
     },
     {
       "year": 2021,
-      "works": 26,
+      "works": 27,
       "citations": 648
     },
     {
@@ -15281,7 +15281,350 @@
         "Quality of care"
       ],
       "top10": false
+    },
+    {
+      "title": "SHURP 2018 – Schlussbericht: Personal und Pflegequalität in Pflegeinstitutionen in der Deutschschweiz und Romandie",
+      "year": 2021,
+      "date": "2021-04",
+      "venue": "University of Basel",
+      "type": "report",
+      "fwci": null,
+      "cited_by": null,
+      "doi": "",
+      "id": "https://shurp.unibas.ch/wp-content/uploads/2021/05/SHURP-2018-Schlussbericht-April-21-1.pdf",
+      "authors": [
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Lauriane Favez",
+          "me": false
+        },
+        {
+          "name": "Sonja Baumann",
+          "me": false
+        },
+        {
+          "name": "Annette Kindlimann",
+          "me": false
+        },
+        {
+          "name": "Aislinn Oeri",
+          "me": false
+        },
+        {
+          "name": "Brigitte Benkert",
+          "me": false
+        },
+        {
+          "name": "Catherine Blatter",
+          "me": false
+        },
+        {
+          "name": "Anja Renner",
+          "me": false
+        },
+        {
+          "name": "Simone Baumgartner-Violand",
+          "me": false
+        },
+        {
+          "name": "Christine Serdaly",
+          "me": false
+        },
+        {
+          "name": "Dietmar Ausserhofer",
+          "me": false
+        },
+        {
+          "name": "Cédric Mabire",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "position": "last",
+      "per_year": null,
+      "affiliations": [
+        "University of Basel"
+      ],
+      "journal": false,
+      "ar": false,
+      "themes": [
+        "Long-term care",
+        "Quality of care",
+        "Staffing & workload"
+      ],
+      "top10": false
+    },
+    {
+      "title": "Dazu gibt es nichts? Die Kunst der Literaturrecherche",
+      "year": 2017,
+      "date": "2017",
+      "venue": "Wissenschaftliches Arbeiten in der Pflege, 3rd edition, Hogrefe",
+      "type": "book-chapter",
+      "fwci": null,
+      "cited_by": null,
+      "doi": "",
+      "id": "",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "position": "first",
+      "per_year": null,
+      "affiliations": [],
+      "journal": false,
+      "ar": false,
+      "themes": [],
+      "top10": false
+    },
+    {
+      "title": "Das große Solo: Der Kongressvortrag",
+      "year": 2017,
+      "date": "2017",
+      "venue": "Wissenschaftliches Arbeiten in der Pflege, 3rd edition, Hogrefe",
+      "type": "book-chapter",
+      "fwci": null,
+      "cited_by": null,
+      "doi": "",
+      "id": "",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "position": "first",
+      "per_year": null,
+      "affiliations": [],
+      "journal": false,
+      "ar": false,
+      "themes": [],
+      "top10": false
+    },
+    {
+      "title": "Entwicklung, Erprobung und Anwendung von Qualitätsindikatoren der Pflege im Krankenhaus: das Beispiel NDNQI aus den USA",
+      "year": 2014,
+      "date": "2014",
+      "venue": "Qualitätsentwicklung in der Pflege – Methoden und Instrumente, 2nd edition, Kohlhammer",
+      "type": "book-chapter",
+      "fwci": null,
+      "cited_by": null,
+      "doi": "",
+      "id": "",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Nancy Dunton",
+          "me": false
+        }
+      ],
+      "position": "first",
+      "per_year": null,
+      "affiliations": [],
+      "journal": false,
+      "ar": false,
+      "themes": [
+        "Quality of care"
+      ],
+      "top10": false
+    },
+    {
+      "title": "Outcome Measures",
+      "year": 2011,
+      "date": "2011",
+      "venue": "Encyclopedia of Nursing Research, 3rd edition, Springer",
+      "type": "book-chapter",
+      "fwci": null,
+      "cited_by": null,
+      "doi": "",
+      "id": "",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "position": "first",
+      "per_year": null,
+      "affiliations": [],
+      "journal": false,
+      "ar": false,
+      "themes": [
+        "Patient outcomes"
+      ],
+      "top10": false
+    },
+    {
+      "title": "Dazu gibt es nichts? Die Kunst der Literaturrecherche",
+      "year": 2010,
+      "date": "2010",
+      "venue": "Wissenschaftliches Arbeiten in der Pflege, 1st edition, Hans Huber",
+      "type": "book-chapter",
+      "fwci": null,
+      "cited_by": null,
+      "doi": "",
+      "id": "",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "position": "first",
+      "per_year": null,
+      "affiliations": [],
+      "journal": false,
+      "ar": false,
+      "themes": [],
+      "top10": false
+    },
+    {
+      "title": "Das grosse Solo: Der Kongressvortrag",
+      "year": 2010,
+      "date": "2010",
+      "venue": "Wissenschaftliches Arbeiten in der Pflege, 1st edition, Hans Huber",
+      "type": "book-chapter",
+      "fwci": null,
+      "cited_by": null,
+      "doi": "",
+      "id": "",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "position": "first",
+      "per_year": null,
+      "affiliations": [],
+      "journal": false,
+      "ar": false,
+      "themes": [],
+      "top10": false
+    },
+    {
+      "title": "Pflegepersonalmangel im Krankenhaus: eine Multilevelanalyse von Berufsausstiegs- und Einrichtungswechselabsicht",
+      "year": 2008,
+      "date": "2008",
+      "venue": "University of Wuppertal",
+      "type": "dissertation",
+      "fwci": null,
+      "cited_by": null,
+      "doi": "",
+      "id": "",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "position": "first",
+      "per_year": null,
+      "affiliations": [
+        "University of Wuppertal"
+      ],
+      "journal": false,
+      "ar": false,
+      "themes": [
+        "Staffing & workload",
+        "Work environment"
+      ],
+      "top10": false
+    },
+    {
+      "title": "Berufsausstieg bei Pflegepersonal: Arbeitsbedingungen und beabsichtigter Berufsausstieg bei Pflegepersonal in Deutschland und Europa",
+      "year": 2005,
+      "date": "2005",
+      "venue": "Federal Institute for Occupational Safety and Health (BAuA), Wirtschaftsverlag NW",
+      "type": "book",
+      "fwci": null,
+      "cited_by": null,
+      "doi": "",
+      "id": "https://www.baua.de/DE/Angebote/Publikationen/Schriftenreihe/Uebersetzungen/Ue15",
+      "authors": [
+        {
+          "name": "Hans-Martin Hasselhorn",
+          "me": false
+        },
+        {
+          "name": "Bernd Hans Müller",
+          "me": false
+        },
+        {
+          "name": "Peter Tackenberg",
+          "me": false
+        },
+        {
+          "name": "Angelika Kümmerling",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "position": "last",
+      "per_year": null,
+      "affiliations": [
+        "University of Wuppertal"
+      ],
+      "journal": false,
+      "ar": false,
+      "themes": [
+        "Work environment"
+      ],
+      "top10": false
+    },
+    {
+      "title": "Working conditions and intent to leave the profession among nursing staff in Europe",
+      "year": 2003,
+      "date": "2003",
+      "venue": "National Institute for Working Life, Stockholm",
+      "type": "report",
+      "fwci": null,
+      "cited_by": null,
+      "doi": "",
+      "id": "https://ris.utwente.nl/ws/portalfiles/portal/127383019/Hasselhorn2003working.pdf",
+      "authors": [
+        {
+          "name": "Hans-Martin Hasselhorn",
+          "me": false
+        },
+        {
+          "name": "Peter Tackenberg",
+          "me": false
+        },
+        {
+          "name": "Bernd Hans Müller",
+          "me": false
+        },
+        {
+          "name": "NEXT-Study Group",
+          "me": true
+        }
+      ],
+      "position": "co",
+      "per_year": null,
+      "affiliations": [
+        "University of Wuppertal"
+      ],
+      "journal": false,
+      "ar": false,
+      "themes": [
+        "Work environment"
+      ],
+      "top10": false
     }
   ],
-  "added": 1
+  "added": 11
 }
