@@ -258,21 +258,23 @@ def detailed_rows(works, me):
 
 def added_rows(added, works, name):
     """Rows for the works in additions.json, which OpenAlex does not have. A work is
-    left out as soon as the record lists one with the same title."""
+    left out as soon as the record lists one with the same title. "group" names the
+    entry in "authors" that stands for the author, when the byline names only a group."""
     squash = lambda t: re.sub(r"[\W_]", "", t.lower())
     listed, themes = {squash(w["title"]) for w in works}, {t for t, _ in THEMES}
     rows = []
     for w in added:
         if squash(w["title"]) in listed:
             continue
-        if name not in w["authors"] or not set(w["themes"]) <= themes:
+        me = w.get("group", name)
+        if me not in w["authors"] or not set(w["themes"]) <= themes:
             sys.exit(f"additions.json: check the authors and themes of {w['title']!r}")
-        i = w["authors"].index(name)
+        i = w["authors"].index(me)
         rows.append({
             "title": w["title"], "year": int(w["date"][:4]), "date": w["date"], "venue": w["venue"],
             "type": w["type"], "fwci": None, "cited_by": None, "doi": w.get("doi", ""), "id": w["link"],
-            "authors": [{"name": a, "me": a == name} for a in w["authors"]],
-            "position": "first" if i == 0 else "last" if i == len(w["authors"]) - 1 else "co",
+            "authors": [{"name": a, "me": a == me} for a in w["authors"]],
+            "position": "co" if "group" in w else "first" if i == 0 else "last" if i == len(w["authors"]) - 1 else "co",
             "per_year": None, "affiliations": w["affiliations"], "journal": False,
             "ar": w["type"] in ("article", "review"), "themes": w["themes"], "top10": False,
         })

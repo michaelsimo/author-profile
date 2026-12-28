@@ -534,12 +534,13 @@ function authorList(au) {
 }
 function link(w) {
   const doi = w.doi ? w.doi.replace(/^https?:\/\/doi\.org\//i, '') : '';
-  return { doi, href: doi ? 'https://doi.org/' + doi : (w.id || '#') };
+  return { doi, href: doi ? 'https://doi.org/' + doi : (w.id || '') };
 }
 function pubCell(w) {
   const { href } = link(w);
   const tag = w.type && w.type !== 'article' ? `<span class="tag">${esc(w.type.replace('-', ' '))}</span>` : '';
-  return `<td><a class="ti" href="${esc(href)}">${esc(w.title)}</a>${tag}<div class="ven">${esc(w.venue || '')}</div></td>`;
+  const title = href ? `<a class="ti" href="${esc(href)}">${esc(w.title)}</a>` : `<span class="ti">${esc(w.title)}</span>`;
+  return `<td>${title}${tag}<div class="ven">${esc(w.venue || '')}</div></td>`;
 }
 const doiCell = w => { const { doi, href } = link(w); return `<td class="doi">${doi ? `<a href="${esc(href)}">${esc(doi)}</a>` : '–'}</td>`; };
 /*end:sorting*/

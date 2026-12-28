@@ -8,5 +8,106 @@
     "authors": ["Michael Simon", "Sarah N. Musy", "Luisa Eggenschwiler", "Beatrice Gehri", "Tania Martins", "Magdalena Osińska", "Franziska Zúñiga"],
     "affiliations": ["University of Basel"],
     "themes": ["Quality of care"]
+  },
+  {
+    "title": "SHURP 2018 – Schlussbericht: Personal und Pflegequalität in Pflegeinstitutionen in der Deutschschweiz und Romandie",
+    "date": "2021-04",
+    "type": "report",
+    "venue": "University of Basel",
+    "link": "https://shurp.unibas.ch/wp-content/uploads/2021/05/SHURP-2018-Schlussbericht-April-21-1.pdf",
+    "authors": ["Franziska Zúñiga", "Lauriane Favez", "Sonja Baumann", "Annette Kindlimann", "Aislinn Oeri", "Brigitte Benkert", "Catherine Blatter", "Anja Renner", "Simone Baumgartner-Violand", "Christine Serdaly", "Dietmar Ausserhofer", "Cédric Mabire", "Michael Simon"],
+    "affiliations": ["University of Basel"],
+    "themes": ["Long-term care", "Quality of care", "Staffing & workload"]
+  },
+  {
+    "title": "Dazu gibt es nichts? Die Kunst der Literaturrecherche",
+    "date": "2017",
+    "type": "book-chapter",
+    "venue": "Wissenschaftliches Arbeiten in der Pflege, 3rd edition, Hogrefe",
+    "link": "",
+    "authors": ["Michael Simon"],
+    "affiliations": [],
+    "themes": []
+  },
+  {
+    "title": "Das große Solo: Der Kongressvortrag",
+    "date": "2017",
+    "type": "book-chapter",
+    "venue": "Wissenschaftliches Arbeiten in der Pflege, 3rd edition, Hogrefe",
+    "link": "",
+    "authors": ["Michael Simon"],
+    "affiliations": [],
+    "themes": []
+  },
+  {
+    "title": "Entwicklung, Erprobung und Anwendung von Qualitätsindikatoren der Pflege im Krankenhaus: das Beispiel NDNQI aus den USA",
+    "date": "2014",
+    "type": "book-chapter",
+    "venue": "Qualitätsentwicklung in der Pflege – Methoden und Instrumente, 2nd edition, Kohlhammer",
+    "link": "",
+    "authors": ["Michael Simon", "Nancy Dunton"],
+    "affiliations": [],
+    "themes": ["Quality of care"]
+  },
+  {
+    "title": "Outcome Measures",
+    "date": "2011",
+    "type": "book-chapter",
+    "venue": "Encyclopedia of Nursing Research, 3rd edition, Springer",
+    "link": "",
+    "authors": ["Michael Simon"],
+    "affiliations": [],
+    "themes": ["Patient outcomes"]
+  },
+  {
+    "title": "Dazu gibt es nichts? Die Kunst der Literaturrecherche",
+    "date": "2010",
+    "type": "book-chapter",
+    "venue": "Wissenschaftliches Arbeiten in der Pflege, 1st edition, Hans Huber",
+    "link": "",
+    "authors": ["Michael Simon"],
+    "affiliations": [],
+    "themes": []
+  },
+  {
+    "title": "Das grosse Solo: Der Kongressvortrag",
+    "date": "2010",
+    "type": "book-chapter",
+    "venue": "Wissenschaftliches Arbeiten in der Pflege, 1st edition, Hans Huber",
+    "link": "",
+    "authors": ["Michael Simon"],
+    "affiliations": [],
+    "themes": []
+  },
+  {
+    "title": "Pflegepersonalmangel im Krankenhaus: eine Multilevelanalyse von Berufsausstiegs- und Einrichtungswechselabsicht",
+    "date": "2008",
+    "type": "dissertation",
+    "venue": "University of Wuppertal",
+    "link": "",
+    "authors": ["Michael Simon"],
+    "affiliations": ["University of Wuppertal"],
+    "themes": ["Staffing & workload", "Work environment"]
+  },
+  {
+    "title": "Berufsausstieg bei Pflegepersonal: Arbeitsbedingungen und beabsichtigter Berufsausstieg bei Pflegepersonal in Deutschland und Europa",
+    "date": "2005",
+    "type": "book",
+    "venue": "Federal Institute for Occupational Safety and Health (BAuA), Wirtschaftsverlag NW",
+    "link": "https://www.baua.de/DE/Angebote/Publikationen/Schriftenreihe/Uebersetzungen/Ue15",
+    "authors": ["Hans-Martin Hasselhorn", "Bernd Hans Müller", "Peter Tackenberg", "Angelika Kümmerling", "Michael Simon"],
+    "affiliations": ["University of Wuppertal"],
+    "themes": ["Work environment"]
+  },
+  {
+    "title": "Working conditions and intent to leave the profession among nursing staff in Europe",
+    "date": "2003",
+    "type": "report",
+    "venue": "National Institute for Working Life, Stockholm",
+    "link": "https://ris.utwente.nl/ws/portalfiles/portal/127383019/Hasselhorn2003working.pdf",
+    "authors": ["Hans-Martin Hasselhorn", "Peter Tackenberg", "Bernd Hans Müller", "NEXT-Study Group"],
+    "affiliations": ["University of Wuppertal"],
+    "themes": ["Work environment"],
+    "group": "NEXT-Study Group"
   }
 ]
