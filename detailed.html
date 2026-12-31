@@ -379,7 +379,7 @@ notes([
   'The “Rank by” menus change only the order, not which papers are listed. Citations per year are all citations so far, divided by the years since publication; they do not take the field or the type of paper into account. FWCI does, but it counts citations only up to three years after the year of publication, so papers with a lasting impact can rank higher by citations than by FWCI.',
   `Author position (the “Show” menu in C and the filter in D): ${first}’s place in the author list. Co-author means any place between first and last. A sole author counts as first author. If the list ends with a study group or consortium, the last named person is treated as the last author.`,
   `Citations over time (D) covers publications with at least one citation. OpenAlex counts a citation in the year in which the citing work was published.`,
-  '“Articles and reviews” leaves out deposits on Zenodo (such as study protocols and questionnaires), which OpenAlex types as articles. They still show under “All types” in D. The box plots and the most cited papers leave them out too.',
+  'Items on Zenodo (such as data, protocols and questionnaires) are not part of this page; the profile page lists them under Open Science. Figshare and Publons entries (supplementary files and author responses to reviewers) are left out as well.',
   'Citation-based numbers show how often research is cited by other research. They do not directly measure its quality or its value for practice.'
 ]);
 $('updated').textContent = 'Data updated ' + longDate(D.generated);
