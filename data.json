@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-28",
+  "generated": "2026-12-31",
   "author_id": "A5070201115",
   "orcid": "0000-0003-2349-7219",
   "name": "Michael Simon",
   "institution": "University of Basel",
   "type_filter": "article|review|book-chapter|book|letter|editorial",
   "totals": {
-    "works": 269,
-    "citations": 7318,
+    "works": 276,
+    "citations": 7355,
     "h_index": 41,
     "i10_index": 100
   },
@@ -25,7 +25,7 @@
     {
       "year": 2014,
       "works": 6,
-      "citations": 84
+      "citations": 86
     },
     {
       "year": 2015,
@@ -35,37 +35,37 @@
     {
       "year": 2016,
       "works": 7,
-      "citations": 226
+      "citations": 228
     },
     {
       "year": 2017,
       "works": 12,
-      "citations": 289
+      "citations": 292
     },
     {
       "year": 2018,
       "works": 9,
-      "citations": 315
+      "citations": 319
     },
     {
       "year": 2019,
       "works": 8,
-      "citations": 456
+      "citations": 460
     },
     {
       "year": 2020,
       "works": 16,
-      "citations": 535
+      "citations": 537
     },
     {
       "year": 2021,
-      "works": 27,
-      "citations": 648
+      "works": 29,
+      "citations": 649
     },
     {
       "year": 2022,
       "works": 23,
-      "citations": 637
+      "citations": 638
     },
     {
       "year": 2023,
@@ -74,18 +74,18 @@
     },
     {
       "year": 2024,
-      "works": 10,
-      "citations": 891
+      "works": 12,
+      "citations": 894
     },
     {
       "year": 2025,
-      "works": 23,
-      "citations": 980
+      "works": 26,
+      "citations": 983
     },
     {
       "year": 2026,
       "works": 31,
-      "citations": 1088
+      "citations": 1099
     }
   ],
   "themes": [
@@ -259,6 +259,37 @@
       ]
     },
     {
+      "name": "Implementation science",
+      "count": 9,
+      "terms": [
+        "barriers and facilitators",
+        "implementation strategies",
+        "behavior change",
+        "co-design",
+        "complex interventions",
+        "design thinking",
+        "feasibility and acceptability",
+        "feedback",
+        "fidelity",
+        "hybrid effectiveness-implementation trial",
+        "implementation",
+        "implementation barriers and facilitators",
+        "implementation costs",
+        "implementation gap",
+        "implementation mapping",
+        "implementation outcomes",
+        "implementation science",
+        "implementation support",
+        "intervention mapping",
+        "mechanisms of change",
+        "process evaluation",
+        "program theory",
+        "re-implementation",
+        "scale-up",
+        "trainer training"
+      ]
+    },
+    {
       "name": "Long-term care",
       "count": 9,
       "terms": [
@@ -273,32 +304,17 @@
       ]
     },
     {
-      "name": "Implementation science",
-      "count": 8,
+      "name": "Health economics",
+      "count": 7,
       "terms": [
-        "barriers and facilitators",
-        "behavior change",
-        "co-design",
-        "complex interventions",
-        "design thinking",
-        "feasibility and acceptability",
-        "feedback",
-        "fidelity",
-        "hybrid effectiveness-implementation trial",
-        "implementation",
-        "implementation barriers and facilitators",
-        "implementation gap",
-        "implementation mapping",
-        "implementation outcomes",
-        "implementation strategies",
-        "implementation support",
-        "intervention mapping",
-        "mechanisms of change",
-        "process evaluation",
-        "program theory",
-        "re-implementation",
-        "scale-up",
-        "trainer training"
+        "cost-effectiveness",
+        "health care utilization",
+        "economic evaluation",
+        "health care costs",
+        "hospital operating costs",
+        "resource allocation",
+        "resource constraints",
+        "tariff structure"
       ]
     },
     {
@@ -329,19 +345,6 @@
         "questionnaire development",
         "Safety Attitudes Questionnaire",
         "survey instructions"
-      ]
-    },
-    {
-      "name": "Health economics",
-      "count": 6,
-      "terms": [
-        "cost-effectiveness",
-        "health care utilization",
-        "health care costs",
-        "hospital operating costs",
-        "resource allocation",
-        "resource constraints",
-        "tariff structure"
       ]
     },
     {
@@ -410,6 +413,22 @@
       ]
     },
     {
+      "name": "Maternity care",
+      "count": 5,
+      "terms": [
+        "midwifery staffing",
+        "obstetric care",
+        "labour ward",
+        "midwife shortage",
+        "normal delivery",
+        "birth outcomes",
+        "intrapartum analgesia",
+        "midwifery model of care",
+        "physiological birth",
+        "postpartum care"
+      ]
+    },
+    {
       "name": "Patient outcomes",
       "count": 5,
       "terms": [
@@ -422,18 +441,21 @@
       ]
     },
     {
-      "name": "Maternity care",
+      "name": "Statistical methods",
       "count": 4,
       "terms": [
-        "midwifery staffing",
-        "obstetric care",
-        "labour ward",
-        "midwife shortage",
-        "birth outcomes",
-        "intrapartum analgesia",
-        "midwifery model of care",
-        "normal delivery",
-        "postpartum care"
+        "target trial emulation",
+        "causal effect estimation",
+        "causal inference",
+        "directed acyclic graphs",
+        "inverse probability of treatment weighting",
+        "inverse probability weighting",
+        "missing data handling",
+        "network analysis",
+        "observational studies",
+        "partial correlation networks",
+        "propensity score matching",
+        "treatment effect estimation"
       ]
     },
     {
@@ -443,22 +465,6 @@
         "advance care planning",
         "bereavement",
         "palliative care"
-      ]
-    },
-    {
-      "name": "Statistical methods",
-      "count": 3,
-      "terms": [
-        "causal inference",
-        "directed acyclic graphs",
-        "inverse probability of treatment weighting",
-        "missing data handling",
-        "network analysis",
-        "observational studies",
-        "partial correlation networks",
-        "propensity score matching",
-        "target trial emulation",
-        "treatment effect estimation"
       ]
     },
     {
@@ -473,8 +479,8 @@
     }
   ],
   "theme_months": 24,
-  "theme_works": 47,
-  "latest_since": "2025-12-28",
+  "theme_works": 49,
+  "latest_since": "2025-12-31",
   "latest": [
     {
       "title": "Presenteeism in homecare employees and its association with organizational factors and quality of care: A national multicenter, cross-sectional study",
@@ -650,7 +656,7 @@
       "date": "2026-09-05",
       "venue": "International Journal of Nursing Studies Advances",
       "type": "article",
-      "fwci": 6.238,
+      "fwci": 6.202,
       "cited_by": 2,
       "doi": "10.1016/j.ijnsa.2026.100671",
       "id": "https://openalex.org/W7208835779",
@@ -679,7 +685,7 @@
       "date": "2026-07-24",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 2.6773,
+      "fwci": 2.6617,
       "cited_by": 1,
       "doi": "10.1016/j.ijnurstu.2026.105646",
       "id": "https://openalex.org/W7170711079",
@@ -712,7 +718,7 @@
       "date": "2026-07-01",
       "venue": "Bone Marrow Transplantation",
       "type": "article",
-      "fwci": 2.6773,
+      "fwci": 2.6471,
       "cited_by": 1,
       "doi": "10.1038/s41409-026-02940-y",
       "id": "https://openalex.org/W7166809612",
@@ -995,7 +1001,7 @@
       "date": "2026-04-16",
       "venue": "International Journal of Nursing Studies Advances",
       "type": "article",
-      "fwci": 3.1312,
+      "fwci": 3.0904,
       "cited_by": 1,
       "doi": "10.1016/j.ijnsa.2026.100532",
       "id": "https://openalex.org/W7154488313",
@@ -1032,7 +1038,7 @@
       "date": "2026-02-27",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 2.6773,
+      "fwci": 2.6617,
       "cited_by": 1,
       "doi": "10.1016/j.ijnurstu.2026.105393",
       "id": "https://openalex.org/W7131685939",
@@ -1191,7 +1197,7 @@
       "date": "2026-01-11",
       "venue": "Health Science Reports",
       "type": "article",
-      "fwci": 5.3409,
+      "fwci": 5.2491,
       "cited_by": 2,
       "doi": "10.1002/hsr2.71748",
       "id": "https://openalex.org/W7121137840",
@@ -1611,7 +1617,7 @@
       ]
     }
   ],
-  "dist_cutoff": "2024-12-28",
+  "dist_cutoff": "2024-12-31",
   "works": [
     {
       "title": "Association of 12 h shifts and nurses’ job satisfaction, burnout and intention to leave: findings from a cross-sectional study of 12 European countries",
@@ -1619,8 +1625,8 @@
       "date": "2015-08-23",
       "venue": "BMJ Open",
       "type": "article",
-      "fwci": 43.4716,
-      "cited_by": 632,
+      "fwci": 43.5329,
+      "cited_by": 638,
       "doi": "10.1136/bmjopen-2015-008331",
       "id": "https://openalex.org/W2136580285",
       "authors": [
@@ -1646,7 +1652,7 @@
         }
       ],
       "position": "co",
-      "per_year": 55.69,
+      "per_year": 56.18,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -1665,8 +1671,8 @@
       "date": "2018-07-04",
       "venue": "BMC Health Services Research",
       "type": "review",
-      "fwci": 4.5272,
-      "cited_by": 557,
+      "fwci": 4.5478,
+      "cited_by": 558,
       "doi": "10.1186/s12913-018-3335-z",
       "id": "https://openalex.org/W2810576341",
       "authors": [
@@ -1692,7 +1698,7 @@
         }
       ],
       "position": "co",
-      "per_year": 65.65,
+      "per_year": 65.7,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -1711,8 +1717,8 @@
       "date": "2014-09-16",
       "venue": "Medical Care",
       "type": "article",
-      "fwci": 24.4306,
-      "cited_by": 482,
+      "fwci": 24.6398,
+      "cited_by": 484,
       "doi": "10.1097/mlr.0000000000000233",
       "id": "https://openalex.org/W2092758688",
       "authors": [
@@ -1754,7 +1760,7 @@
         }
       ],
       "position": "co",
-      "per_year": 39.24,
+      "per_year": 39.38,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -1818,7 +1824,7 @@
         }
       ],
       "position": "last",
-      "per_year": 34.91,
+      "per_year": 34.88,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -1839,8 +1845,8 @@
       "date": "2012-11-09",
       "venue": "Journal of Patient Safety",
       "type": "article",
-      "fwci": 11.7306,
-      "cited_by": 337,
+      "fwci": 11.699,
+      "cited_by": 338,
       "doi": "10.1097/pts.0b013e3182699b64",
       "id": "https://openalex.org/W2019750641",
       "authors": [
@@ -1882,7 +1888,7 @@
         }
       ],
       "position": "co",
-      "per_year": 23.85,
+      "per_year": 23.9,
       "affiliations": [
         "University of Southampton"
       ],
@@ -1901,7 +1907,7 @@
       "date": "2010-02-09",
       "venue": "Journal of Advanced Nursing",
       "type": "article",
-      "fwci": 21.6332,
+      "fwci": 21.4112,
       "cited_by": 227,
       "doi": "10.1111/j.1365-2648.2009.05204.x",
       "id": "https://openalex.org/W2156769591",
@@ -1920,7 +1926,7 @@
         }
       ],
       "position": "first",
-      "per_year": 13.45,
+      "per_year": 13.44,
       "affiliations": [
         "University of Kansas Medical Center"
       ],
@@ -1938,8 +1944,8 @@
       "date": "2004-10-01",
       "venue": "International Journal of Occupational and Environmental Health",
       "type": "article",
-      "fwci": 8.5789,
-      "cited_by": 217,
+      "fwci": 8.5732,
+      "cited_by": 218,
       "doi": "10.1179/oeh.2004.10.4.384",
       "id": "https://openalex.org/W2043179314",
       "authors": [
@@ -1957,7 +1963,7 @@
         }
       ],
       "position": "first",
-      "per_year": 9.76,
+      "per_year": 9.8,
       "affiliations": [
         "University of Wuppertal"
       ],
@@ -1975,8 +1981,8 @@
       "date": "2007-01-11",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 7.9489,
-      "cited_by": 201,
+      "fwci": 7.921,
+      "cited_by": 203,
       "doi": "10.1016/j.ijnurstu.2006.11.003",
       "id": "https://openalex.org/W2116432746",
       "authors": [
@@ -2006,7 +2012,7 @@
         }
       ],
       "position": "first",
-      "per_year": 10.07,
+      "per_year": 10.17,
       "affiliations": [
         "University of Wuppertal"
       ],
@@ -2025,8 +2031,8 @@
       "date": "2015-09-25",
       "venue": "BMJ Quality & Safety",
       "type": "article",
-      "fwci": 9.2862,
-      "cited_by": 184,
+      "fwci": 9.2273,
+      "cited_by": 185,
       "doi": "10.1136/bmjqs-2015-004265",
       "id": "https://openalex.org/W2189133941",
       "authors": [
@@ -2072,7 +2078,7 @@
         }
       ],
       "position": "co",
-      "per_year": 16.34,
+      "per_year": 16.42,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -2120,7 +2126,7 @@
         }
       ],
       "position": "last",
-      "per_year": 29.46,
+      "per_year": 29.42,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -2139,8 +2145,8 @@
       "date": "2015-05-29",
       "venue": "Journal of the American Medical Directors Association",
       "type": "article",
-      "fwci": 7.0183,
-      "cited_by": 169,
+      "fwci": 6.9436,
+      "cited_by": 173,
       "doi": "10.1016/j.jamda.2015.04.012",
       "id": "https://openalex.org/W1715531201",
       "authors": [
@@ -2170,7 +2176,7 @@
         }
       ],
       "position": "co",
-      "per_year": 14.59,
+      "per_year": 14.92,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -2224,7 +2230,7 @@
         }
       ],
       "position": "co",
-      "per_year": 13.64,
+      "per_year": 13.63,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -2245,8 +2251,8 @@
       "date": "2012-02-29",
       "venue": "Systematic Reviews",
       "type": "article",
-      "fwci": 2.8328,
-      "cited_by": 120,
+      "fwci": 2.8318,
+      "cited_by": 121,
       "doi": "10.1186/2046-4053-1-19",
       "id": "https://openalex.org/W2149557260",
       "authors": [
@@ -2268,7 +2274,7 @@
         }
       ],
       "position": "last",
-      "per_year": 8.09,
+      "per_year": 8.16,
       "affiliations": [
         "University of Southampton"
       ],
@@ -2337,7 +2343,7 @@
       "date": "2018-11-19",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 3.6749,
+      "fwci": 3.664,
       "cited_by": 113,
       "doi": "10.1016/j.ijnurstu.2018.09.016",
       "id": "https://openalex.org/W2900455658",
@@ -2360,7 +2366,7 @@
         }
       ],
       "position": "last",
-      "per_year": 13.94,
+      "per_year": 13.92,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -2383,8 +2389,8 @@
       "date": "2018-03-26",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 7.1144,
-      "cited_by": 104,
+      "fwci": 7.0772,
+      "cited_by": 105,
       "doi": "10.1016/j.ijnurstu.2018.03.019",
       "id": "https://openalex.org/W2794964291",
       "authors": [
@@ -2418,7 +2424,7 @@
         }
       ],
       "position": "last",
-      "per_year": 11.87,
+      "per_year": 11.98,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -2438,7 +2444,7 @@
       "date": "2017-11-24",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 10.0604,
+      "fwci": 9.9507,
       "cited_by": 103,
       "doi": "10.1016/j.ijnurstu.2017.11.007",
       "id": "https://openalex.org/W2768440792",
@@ -2461,7 +2467,7 @@
         }
       ],
       "position": "last",
-      "per_year": 11.33,
+      "per_year": 11.32,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -2484,8 +2490,8 @@
       "date": "2021-04-25",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 10.0939,
-      "cited_by": 99,
+      "fwci": 10.0882,
+      "cited_by": 100,
       "doi": "10.1016/j.ijnurstu.2021.103950",
       "id": "https://openalex.org/W3157695624",
       "authors": [
@@ -2515,7 +2521,7 @@
         }
       ],
       "position": "last",
-      "per_year": 17.44,
+      "per_year": 17.59,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel",
@@ -2537,8 +2543,8 @@
       "date": "2015-02-01",
       "venue": "Health Services and Delivery Research",
       "type": "article",
-      "fwci": 120.1742,
-      "cited_by": 93,
+      "fwci": 126.3933,
+      "cited_by": 95,
       "doi": "10.3310/hsdr03030",
       "id": "https://openalex.org/W2051537272",
       "authors": [
@@ -2588,7 +2594,7 @@
         }
       ],
       "position": "co",
-      "per_year": 7.81,
+      "per_year": 7.97,
       "affiliations": [
         "University of Southampton"
       ],
@@ -2610,8 +2616,8 @@
       "date": "2016-08-03",
       "venue": "Geriatric Nursing",
       "type": "article",
-      "fwci": 4.549,
-      "cited_by": 87,
+      "fwci": 4.7409,
+      "cited_by": 88,
       "doi": "10.1016/j.gerinurse.2016.07.003",
       "id": "https://openalex.org/W2505288474",
       "authors": [
@@ -2645,7 +2651,7 @@
         }
       ],
       "position": "co",
-      "per_year": 8.36,
+      "per_year": 8.45,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -2664,8 +2670,8 @@
       "date": "2013-12-17",
       "venue": "Family Practice",
       "type": "review",
-      "fwci": 0.5173,
-      "cited_by": 84,
+      "fwci": 0.5155,
+      "cited_by": 85,
       "doi": "10.1093/fampra/cmt076",
       "id": "https://openalex.org/W2131815011",
       "authors": [
@@ -2687,7 +2693,7 @@
         }
       ],
       "position": "co",
-      "per_year": 6.45,
+      "per_year": 6.52,
       "affiliations": [],
       "journal": true,
       "ar": true,
@@ -2702,7 +2708,7 @@
       "date": "2015-08-31",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 4.3016,
+      "fwci": 4.2771,
       "cited_by": 81,
       "doi": "10.1016/j.ijnurstu.2015.08.011",
       "id": "https://openalex.org/W1783167512",
@@ -2757,8 +2763,8 @@
       "date": "2018-05-30",
       "venue": "Journal of Medical Internet Research",
       "type": "review",
-      "fwci": 1.0895,
-      "cited_by": 78,
+      "fwci": 1.0896,
+      "cited_by": 79,
       "doi": "10.2196/jmir.9901",
       "id": "https://openalex.org/W2806374772",
       "authors": [
@@ -2792,7 +2798,7 @@
         }
       ],
       "position": "last",
-      "per_year": 9.09,
+      "per_year": 9.2,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -2831,7 +2837,7 @@
         }
       ],
       "position": "last",
-      "per_year": 13.65,
+      "per_year": 13.63,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -2907,8 +2913,8 @@
       "date": "2015-12-01",
       "venue": "Gerontology",
       "type": "article",
-      "fwci": 2.2599,
-      "cited_by": 71,
+      "fwci": 2.2507,
+      "cited_by": 72,
       "doi": "10.1159/000442088",
       "id": "https://openalex.org/W2187046184",
       "authors": [
@@ -2942,7 +2948,7 @@
         }
       ],
       "position": "co",
-      "per_year": 6.41,
+      "per_year": 6.5,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -2997,7 +3003,7 @@
         }
       ],
       "position": "co",
-      "per_year": 11.25,
+      "per_year": 11.24,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -3106,7 +3112,7 @@
         }
       ],
       "position": "co",
-      "per_year": 4.82,
+      "per_year": 4.81,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -3127,7 +3133,7 @@
       "date": "2014-03-01",
       "venue": "ePrints Soton (University of Southampton)",
       "type": "book",
-      "fwci": 6.2821,
+      "fwci": 6.2034,
       "cited_by": 60,
       "doi": "",
       "id": "https://openalex.org/W87569342",
@@ -3162,7 +3168,7 @@
         }
       ],
       "position": "last",
-      "per_year": 4.68,
+      "per_year": 4.67,
       "affiliations": [],
       "journal": false,
       "ar": false,
@@ -3178,7 +3184,7 @@
       "date": "2022-02-17",
       "venue": "The Gerontologist",
       "type": "review",
-      "fwci": 1.3162,
+      "fwci": 1.3039,
       "cited_by": 59,
       "doi": "10.1093/geront/gnac027",
       "id": "https://openalex.org/W4212788493",
@@ -3205,7 +3211,7 @@
         }
       ],
       "position": "co",
-      "per_year": 12.14,
+      "per_year": 12.12,
       "affiliations": [
         "University of Basel"
       ],
@@ -3256,7 +3262,7 @@
         }
       ],
       "position": "co",
-      "per_year": 9.18,
+      "per_year": 9.17,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -3309,7 +3315,7 @@
         }
       ],
       "position": "co",
-      "per_year": 13.37,
+      "per_year": 13.34,
       "affiliations": [
         "University of Basel"
       ],
@@ -3326,8 +3332,8 @@
       "date": "2013-04-01",
       "venue": "Journal of Health Services Research & Policy",
       "type": "article",
-      "fwci": 6.8964,
-      "cited_by": 52,
+      "fwci": 7.5769,
+      "cited_by": 54,
       "doi": "10.1177/1355819612473451",
       "id": "https://openalex.org/W2064519295",
       "authors": [
@@ -3349,7 +3355,7 @@
         }
       ],
       "position": "co",
-      "per_year": 3.78,
+      "per_year": 3.93,
       "affiliations": [
         "University of Southampton"
       ],
@@ -3362,63 +3368,13 @@
       "top10": true
     },
     {
-      "title": "Longitudinal Study of the Variation in Patient Turnover and Patient-to-Nurse Ratio: Descriptive Analysis of a Swiss University Hospital",
-      "year": 2020,
-      "date": "2020-04-02",
-      "venue": "Journal of Medical Internet Research",
-      "type": "article",
-      "fwci": 3.2737,
-      "cited_by": 49,
-      "doi": "10.2196/15554",
-      "id": "https://openalex.org/W3004479000",
-      "authors": [
-        {
-          "name": "Sarah Naima Musy",
-          "me": false
-        },
-        {
-          "name": "Olga Endrich",
-          "me": false
-        },
-        {
-          "name": "Alexander Benedikt Leichtle",
-          "me": false
-        },
-        {
-          "name": "Peter Griffiths",
-          "me": false
-        },
-        {
-          "name": "Christos Theodoros Nakas",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 7.27,
-      "affiliations": [
-        "University Hospital of Bern",
-        "University of Basel",
-        "University of Bern"
-      ],
-      "journal": true,
-      "ar": true,
-      "themes": [
-        "Staffing & workload"
-      ],
-      "top10": true
-    },
-    {
       "title": "Incidence and characteristics of adverse events in paediatric inpatient care: a systematic review and meta-analysis",
       "year": 2022,
       "date": "2022-12-26",
       "venue": "BMJ Quality & Safety",
       "type": "review",
-      "fwci": 1.033,
-      "cited_by": 48,
+      "fwci": 1.0279,
+      "cited_by": 49,
       "doi": "10.1136/bmjqs-2022-015298",
       "id": "https://openalex.org/W4312209916",
       "authors": [
@@ -3460,7 +3416,7 @@
         }
       ],
       "position": "co",
-      "per_year": 11.98,
+      "per_year": 12.21,
       "affiliations": [
         "University of Basel"
       ],
@@ -3472,6 +3428,56 @@
         "Patient safety"
       ],
       "top10": false
+    },
+    {
+      "title": "Longitudinal Study of the Variation in Patient Turnover and Patient-to-Nurse Ratio: Descriptive Analysis of a Swiss University Hospital",
+      "year": 2020,
+      "date": "2020-04-02",
+      "venue": "Journal of Medical Internet Research",
+      "type": "article",
+      "fwci": 3.2715,
+      "cited_by": 49,
+      "doi": "10.2196/15554",
+      "id": "https://openalex.org/W3004479000",
+      "authors": [
+        {
+          "name": "Sarah Naima Musy",
+          "me": false
+        },
+        {
+          "name": "Olga Endrich",
+          "me": false
+        },
+        {
+          "name": "Alexander Benedikt Leichtle",
+          "me": false
+        },
+        {
+          "name": "Peter Griffiths",
+          "me": false
+        },
+        {
+          "name": "Christos Theodoros Nakas",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "position": "last",
+      "per_year": 7.26,
+      "affiliations": [
+        "University Hospital of Bern",
+        "University of Basel",
+        "University of Bern"
+      ],
+      "journal": true,
+      "ar": true,
+      "themes": [
+        "Staffing & workload"
+      ],
+      "top10": true
     },
     {
       "title": "Preventable hospitalizations from ambulatory care sensitive conditions in nursing homes: evidence from Switzerland",
@@ -3514,7 +3520,7 @@
         }
       ],
       "position": "co",
-      "per_year": 6.56,
+      "per_year": 6.55,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -3533,7 +3539,7 @@
       "date": "2022-09-01",
       "venue": "PLoS ONE",
       "type": "review",
-      "fwci": 0.8905,
+      "fwci": 0.888,
       "cited_by": 44,
       "doi": "10.1371/journal.pone.0273800",
       "id": "https://openalex.org/W4294043663",
@@ -3572,7 +3578,7 @@
         }
       ],
       "position": "last",
-      "per_year": 10.18,
+      "per_year": 10.16,
       "affiliations": [
         "University of Basel"
       ],
@@ -3613,7 +3619,7 @@
         }
       ],
       "position": "last",
-      "per_year": 12.66,
+      "per_year": 12.63,
       "affiliations": [
         "University of Basel"
       ],
@@ -3667,7 +3673,7 @@
         }
       ],
       "position": "co",
-      "per_year": 3.92,
+      "per_year": 3.91,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -3681,12 +3687,57 @@
       "top10": false
     },
     {
+      "title": "Electronic Health Record Use in Swiss Nursing Homes and Its Association With Implicit Rationing of Nursing Care Documentation: Multicenter Cross-sectional Survey Study",
+      "year": 2021,
+      "date": "2021-03-02",
+      "venue": "JMIR Medical Informatics",
+      "type": "article",
+      "fwci": 4.8501,
+      "cited_by": 41,
+      "doi": "10.2196/22974",
+      "id": "https://openalex.org/W3135207877",
+      "authors": [
+        {
+          "name": "Dietmar Ausserhofer",
+          "me": false
+        },
+        {
+          "name": "Lauriane Favez",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        }
+      ],
+      "position": "co",
+      "per_year": 7.03,
+      "affiliations": [
+        "University Hospital of Bern",
+        "University of Basel"
+      ],
+      "journal": true,
+      "ar": true,
+      "themes": [
+        "Data & digital health",
+        "Long-term care",
+        "Patient safety",
+        "Quality of care",
+        "Staffing & workload"
+      ],
+      "top10": true
+    },
+    {
       "title": "Describing adverse events in medical inpatients using the Global Trigger Tool",
       "year": 2019,
       "date": "2019-11-10",
       "venue": "Swiss Medical Weekly",
       "type": "article",
-      "fwci": 3.2406,
+      "fwci": 3.2306,
       "cited_by": 41,
       "doi": "10.4414/smw.2019.20149",
       "id": "https://openalex.org/W2987655467",
@@ -3717,7 +3768,7 @@
         }
       ],
       "position": "last",
-      "per_year": 5.75,
+      "per_year": 5.74,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -3731,57 +3782,12 @@
       "top10": true
     },
     {
-      "title": "Electronic Health Record Use in Swiss Nursing Homes and Its Association With Implicit Rationing of Nursing Care Documentation: Multicenter Cross-sectional Survey Study",
-      "year": 2021,
-      "date": "2021-03-02",
-      "venue": "JMIR Medical Informatics",
-      "type": "article",
-      "fwci": 4.8724,
-      "cited_by": 40,
-      "doi": "10.2196/22974",
-      "id": "https://openalex.org/W3135207877",
-      "authors": [
-        {
-          "name": "Dietmar Ausserhofer",
-          "me": false
-        },
-        {
-          "name": "Lauriane Favez",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 6.87,
-      "affiliations": [
-        "University Hospital of Bern",
-        "University of Basel"
-      ],
-      "journal": true,
-      "ar": true,
-      "themes": [
-        "Data & digital health",
-        "Long-term care",
-        "Patient safety",
-        "Quality of care",
-        "Staffing & workload"
-      ],
-      "top10": true
-    },
-    {
       "title": "Nurses' health, age and the wish to leave the profession--findings from the European NEXT-Study.",
       "year": 2006,
       "date": "2006-03-01",
       "venue": "La Medicina del Lavoro",
       "type": "article",
-      "fwci": 4.8893,
+      "fwci": 4.8625,
       "cited_by": 40,
       "doi": "",
       "id": "https://openalex.org/W109200012",
@@ -4016,7 +4022,7 @@
         }
       ],
       "position": "co",
-      "per_year": 10.36,
+      "per_year": 10.33,
       "affiliations": [
         "University of Basel"
       ],
@@ -4035,7 +4041,7 @@
       "date": "2019-07-18",
       "venue": "Journal of the American Geriatrics Society",
       "type": "article",
-      "fwci": 3.0112,
+      "fwci": 3.01,
       "cited_by": 36,
       "doi": "10.1111/jgs.16074",
       "id": "https://openalex.org/W2963239450",
@@ -4119,7 +4125,7 @@
       "date": "2010-08-03",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 4.3266,
+      "fwci": 4.2822,
       "cited_by": 36,
       "doi": "10.1016/j.ijnurstu.2010.07.002",
       "id": "https://openalex.org/W2030713016",
@@ -4191,7 +4197,7 @@
         }
       ],
       "position": "last",
-      "per_year": 8.67,
+      "per_year": 8.66,
       "affiliations": [
         "University of Basel"
       ],
@@ -4281,7 +4287,7 @@
         }
       ],
       "position": "last",
-      "per_year": 6.74,
+      "per_year": 6.73,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -4333,7 +4339,7 @@
         }
       ],
       "position": "co",
-      "per_year": 7.34,
+      "per_year": 7.32,
       "affiliations": [
         "University of Basel"
       ],
@@ -4384,7 +4390,7 @@
         }
       ],
       "position": "co",
-      "per_year": 6.12,
+      "per_year": 6.11,
       "affiliations": [
         "University of Basel"
       ],
@@ -4401,7 +4407,7 @@
       "date": "2021-04-06",
       "venue": "BMC Health Services Research",
       "type": "article",
-      "fwci": 2.0757,
+      "fwci": 2.069,
       "cited_by": 30,
       "doi": "10.1186/s12913-021-06294-7",
       "id": "https://openalex.org/W3141269301",
@@ -4440,7 +4446,7 @@
         }
       ],
       "position": "co",
-      "per_year": 5.24,
+      "per_year": 5.23,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -4460,7 +4466,7 @@
       "date": "2021-09-02",
       "venue": "RMD Open",
       "type": "article",
-      "fwci": 3.4588,
+      "fwci": 3.4548,
       "cited_by": 30,
       "doi": "10.1136/rmdopen-2021-001783",
       "id": "https://openalex.org/W3196357497",
@@ -4511,7 +4517,7 @@
         }
       ],
       "position": "co",
-      "per_year": 5.64,
+      "per_year": 5.63,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel",
@@ -4630,7 +4636,7 @@
         }
       ],
       "position": "co",
-      "per_year": 6.43,
+      "per_year": 6.42,
       "affiliations": [
         "University of Basel"
       ],
@@ -4676,7 +4682,7 @@
         }
       ],
       "position": "co",
-      "per_year": 4.01,
+      "per_year": 4.0,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -4821,7 +4827,7 @@
         }
       ],
       "position": "co",
-      "per_year": 7.98,
+      "per_year": 7.96,
       "affiliations": [
         "University of Basel"
       ],
@@ -4840,7 +4846,7 @@
       "date": "2022-03-12",
       "venue": "BMC Geriatrics",
       "type": "article",
-      "fwci": 3.1142,
+      "fwci": 3.1148,
       "cited_by": 25,
       "doi": "10.1186/s12877-022-02878-y",
       "id": "https://openalex.org/W4220801232",
@@ -4879,7 +4885,7 @@
         }
       ],
       "position": "co",
-      "per_year": 5.21,
+      "per_year": 5.2,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -4931,7 +4937,7 @@
         }
       ],
       "position": "last",
-      "per_year": 4.18,
+      "per_year": 4.17,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -4951,7 +4957,7 @@
       "date": "2021-06-24",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 2.2935,
+      "fwci": 2.2908,
       "cited_by": 25,
       "doi": "10.1016/j.ijnurstu.2021.104009",
       "id": "https://openalex.org/W3174716616",
@@ -4978,7 +4984,7 @@
         }
       ],
       "position": "last",
-      "per_year": 4.54,
+      "per_year": 4.53,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -4996,7 +5002,7 @@
       "date": "2023-06-05",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 4.309,
+      "fwci": 4.2773,
       "cited_by": 24,
       "doi": "10.1016/j.ijnurstu.2023.104544",
       "id": "https://openalex.org/W4379469556",
@@ -5031,7 +5037,7 @@
         }
       ],
       "position": "co",
-      "per_year": 6.73,
+      "per_year": 6.72,
       "affiliations": [
         "University of Basel"
       ],
@@ -5053,7 +5059,7 @@
       "date": "2022-08-11",
       "venue": "BMC Geriatrics",
       "type": "article",
-      "fwci": 3.0884,
+      "fwci": 3.077,
       "cited_by": 24,
       "doi": "10.1186/s12877-022-03308-9",
       "id": "https://openalex.org/W4290988037",
@@ -5084,7 +5090,7 @@
         }
       ],
       "position": "co",
-      "per_year": 5.48,
+      "per_year": 5.47,
       "affiliations": [
         "University of Basel"
       ],
@@ -5223,7 +5229,7 @@
         }
       ],
       "position": "co",
-      "per_year": 5.67,
+      "per_year": 5.65,
       "affiliations": [
         "University of Basel"
       ],
@@ -5263,7 +5269,7 @@
         }
       ],
       "position": "last",
-      "per_year": 4.11,
+      "per_year": 4.1,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -5301,7 +5307,7 @@
         }
       ],
       "position": "last",
-      "per_year": 15.51,
+      "per_year": 15.41,
       "affiliations": [
         "University of Basel"
       ],
@@ -5317,12 +5323,63 @@
       "top10": true
     },
     {
+      "title": "Nursing care left undone in psychiatric hospitals and its association with nurse staffing: A cross‐sectional multi‐centre study in Switzerland",
+      "year": 2023,
+      "date": "2023-09-12",
+      "venue": "Journal of Psychiatric and Mental Health Nursing",
+      "type": "article",
+      "fwci": 3.557,
+      "cited_by": 20,
+      "doi": "10.1111/jpm.12978",
+      "id": "https://openalex.org/W4386624295",
+      "authors": [
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "Dietmar Ausserhofer",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Stefanie Bachnick",
+          "me": false
+        },
+        {
+          "name": "René Schwendimann",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "position": "last",
+      "per_year": 6.06,
+      "affiliations": [
+        "University of Basel"
+      ],
+      "journal": true,
+      "ar": true,
+      "themes": [
+        "Implementation science",
+        "Psychiatric care",
+        "Staffing & workload",
+        "Work environment"
+      ],
+      "top10": true
+    },
+    {
       "title": "Health economic evaluation of a nurse-led care model from the nursing home perspective focusing on residents’ hospitalisations",
       "year": 2022,
       "date": "2022-06-09",
       "venue": "BMC Geriatrics",
       "type": "article",
-      "fwci": 2.2201,
+      "fwci": 2.212,
       "cited_by": 20,
       "doi": "10.1186/s12877-022-03182-5",
       "id": "https://openalex.org/W4281751701",
@@ -5393,7 +5450,7 @@
         }
       ],
       "position": "co",
-      "per_year": 4.39,
+      "per_year": 4.38,
       "affiliations": [
         "University of Basel"
       ],
@@ -5490,7 +5547,7 @@
         }
       ],
       "position": "last",
-      "per_year": 3.73,
+      "per_year": 3.72,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -5513,7 +5570,7 @@
       "date": "2017-04-21",
       "venue": "Journal of Advanced Nursing",
       "type": "article",
-      "fwci": 2.8744,
+      "fwci": 2.8431,
       "cited_by": 20,
       "doi": "10.1111/jan.13287",
       "id": "https://openalex.org/W2594703450",
@@ -5570,7 +5627,7 @@
       "date": "2023-01-09",
       "venue": "Orphanet Journal of Rare Diseases",
       "type": "article",
-      "fwci": 2.4499,
+      "fwci": 2.4395,
       "cited_by": 19,
       "doi": "10.1186/s13023-022-02604-2",
       "id": "https://openalex.org/W4313887904",
@@ -5621,7 +5678,7 @@
         }
       ],
       "position": "co",
-      "per_year": 4.79,
+      "per_year": 4.78,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel",
@@ -5634,57 +5691,6 @@
         "Patient outcomes"
       ],
       "top10": false
-    },
-    {
-      "title": "Nursing care left undone in psychiatric hospitals and its association with nurse staffing: A cross‐sectional multi‐centre study in Switzerland",
-      "year": 2023,
-      "date": "2023-09-12",
-      "venue": "Journal of Psychiatric and Mental Health Nursing",
-      "type": "article",
-      "fwci": 3.4226,
-      "cited_by": 19,
-      "doi": "10.1111/jpm.12978",
-      "id": "https://openalex.org/W4386624295",
-      "authors": [
-        {
-          "name": "Beatrice Gehri",
-          "me": false
-        },
-        {
-          "name": "Dietmar Ausserhofer",
-          "me": false
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        },
-        {
-          "name": "Stefanie Bachnick",
-          "me": false
-        },
-        {
-          "name": "René Schwendimann",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 5.77,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": true,
-      "ar": true,
-      "themes": [
-        "Implementation science",
-        "Psychiatric care",
-        "Staffing & workload",
-        "Work environment"
-      ],
-      "top10": true
     },
     {
       "title": "A longitudinal study on implicit rationing of nursing care among Lebanese patients – Study protocol",
@@ -5792,7 +5798,7 @@
         }
       ],
       "position": "co",
-      "per_year": 3.71,
+      "per_year": 3.7,
       "affiliations": [
         "University of Basel"
       ],
@@ -5809,12 +5815,54 @@
       "top10": false
     },
     {
+      "title": "Insights into the challenges faced by chronically critically ill patients, their families and healthcare providers: An interpretive description",
+      "year": 2021,
+      "date": "2021-11-01",
+      "venue": "Intensive and Critical Care Nursing",
+      "type": "article",
+      "fwci": 1.2928,
+      "cited_by": 18,
+      "doi": "10.1016/j.iccn.2021.103135",
+      "id": "https://openalex.org/W3208644083",
+      "authors": [
+        {
+          "name": "Maria Dammann",
+          "me": false
+        },
+        {
+          "name": "Sandra Staudacher",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Marie‐Madlen Jeitziner",
+          "me": false
+        }
+      ],
+      "position": "co",
+      "per_year": 3.49,
+      "affiliations": [
+        "University Hospital of Bern",
+        "University of Basel"
+      ],
+      "journal": true,
+      "ar": true,
+      "themes": [
+        "Acute care",
+        "Care needs"
+      ],
+      "top10": false
+    },
+    {
       "title": "Describing adverse events in Swiss hospitalized oncology patients using the Global Trigger Tool",
       "year": 2020,
       "date": "2020-05-12",
       "venue": "Health Science Reports",
       "type": "article",
-      "fwci": 1.3522,
+      "fwci": 1.35,
       "cited_by": 18,
       "doi": "10.1002/hsr2.160",
       "id": "https://openalex.org/W3025600679",
@@ -5917,7 +5965,7 @@
         }
       ],
       "position": "co",
-      "per_year": 2.72,
+      "per_year": 2.71,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -5983,54 +6031,12 @@
       "top10": false
     },
     {
-      "title": "Insights into the challenges faced by chronically critically ill patients, their families and healthcare providers: An interpretive description",
-      "year": 2021,
-      "date": "2021-11-01",
-      "venue": "Intensive and Critical Care Nursing",
-      "type": "article",
-      "fwci": 1.2975,
-      "cited_by": 17,
-      "doi": "10.1016/j.iccn.2021.103135",
-      "id": "https://openalex.org/W3208644083",
-      "authors": [
-        {
-          "name": "Maria Dammann",
-          "me": false
-        },
-        {
-          "name": "Sandra Staudacher",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Marie‐Madlen Jeitziner",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 3.3,
-      "affiliations": [
-        "University Hospital of Bern",
-        "University of Basel"
-      ],
-      "journal": true,
-      "ar": true,
-      "themes": [
-        "Acute care",
-        "Care needs"
-      ],
-      "top10": false
-    },
-    {
       "title": "The deployment of temporary nurses and its association with permanently-employed nurses’ outcomes in psychiatric hospitals: a secondary analysis",
       "year": 2023,
       "date": "2023-04-28",
       "venue": "PeerJ",
       "type": "article",
-      "fwci": 2.8781,
+      "fwci": 2.8456,
       "cited_by": 16,
       "doi": "10.7717/peerj.15300",
       "id": "https://openalex.org/W4367316115",
@@ -6049,7 +6055,7 @@
         }
       ],
       "position": "last",
-      "per_year": 4.36,
+      "per_year": 4.35,
       "affiliations": [
         "University of Basel"
       ],
@@ -6100,7 +6106,7 @@
         }
       ],
       "position": "co",
-      "per_year": 4.43,
+      "per_year": 4.42,
       "affiliations": [
         "University of Basel"
       ],
@@ -6119,7 +6125,7 @@
       "date": "2019-09-13",
       "venue": "Journal of Advanced Nursing",
       "type": "article",
-      "fwci": 0.8229,
+      "fwci": 0.8217,
       "cited_by": 16,
       "doi": "10.1111/jan.14185",
       "id": "https://openalex.org/W2971287069",
@@ -6179,7 +6185,7 @@
       "date": "2023-03-01",
       "venue": "Heliyon",
       "type": "review",
-      "fwci": 0.4457,
+      "fwci": 0.4423,
       "cited_by": 15,
       "doi": "10.1016/j.heliyon.2023.e14243",
       "id": "https://openalex.org/W4322761199",
@@ -6206,7 +6212,7 @@
         }
       ],
       "position": "co",
-      "per_year": 3.92,
+      "per_year": 3.91,
       "affiliations": [
         "University of Basel"
       ],
@@ -6223,7 +6229,7 @@
       "date": "2015-10-01",
       "venue": "Journal of the American Medical Directors Association",
       "type": "article",
-      "fwci": 2.0384,
+      "fwci": 2.0159,
       "cited_by": 15,
       "doi": "10.1016/j.jamda.2015.08.018",
       "id": "https://openalex.org/W1806961412",
@@ -6307,7 +6313,7 @@
         }
       ],
       "position": "co",
-      "per_year": 2.57,
+      "per_year": 2.56,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -6346,7 +6352,7 @@
         }
       ],
       "position": "co",
-      "per_year": 2.6,
+      "per_year": 2.59,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -6410,7 +6416,7 @@
       "date": "2024-09-30",
       "venue": "Scientific Reports",
       "type": "article",
-      "fwci": 3.127,
+      "fwci": 3.0937,
       "cited_by": 13,
       "doi": "10.1038/s41598-024-73637-9",
       "id": "https://openalex.org/W4402965322",
@@ -6437,7 +6443,7 @@
         }
       ],
       "position": "co",
-      "per_year": 5.8,
+      "per_year": 5.78,
       "affiliations": [
         "University of Basel"
       ],
@@ -6449,6 +6455,54 @@
         "Work environment"
       ],
       "top10": true
+    },
+    {
+      "title": "The unrecognized role of fidelity in effectiveness-implementation hybrid trials: simulation study and guidance for implementation researchers",
+      "year": 2023,
+      "date": "2023-05-13",
+      "venue": "BMC Medical Research Methodology",
+      "type": "article",
+      "fwci": 2.309,
+      "cited_by": 13,
+      "doi": "10.1186/s12874-023-01943-3",
+      "id": "https://openalex.org/W4376611491",
+      "authors": [
+        {
+          "name": "Diana Trutschel",
+          "me": false
+        },
+        {
+          "name": "Catherine Blatter",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Daniela Holle",
+          "me": false
+        },
+        {
+          "name": "Sven Reuther",
+          "me": false
+        },
+        {
+          "name": "Thekla Brunkert",
+          "me": false
+        }
+      ],
+      "position": "co",
+      "per_year": 3.58,
+      "affiliations": [
+        "University of Basel"
+      ],
+      "journal": true,
+      "ar": true,
+      "themes": [
+        "Implementation science"
+      ],
+      "top10": false
     },
     {
       "title": "Repeated assessments and predictors of nurses' shift‐specific perceived workload",
@@ -6505,7 +6559,7 @@
       "date": "2013-06-14",
       "venue": "Evidence-Based Nursing",
       "type": "article",
-      "fwci": 1.6708,
+      "fwci": 1.6485,
       "cited_by": 13,
       "doi": "10.1136/eb-2013-101321",
       "id": "https://openalex.org/W2102602042",
@@ -6666,54 +6720,6 @@
       "top10": false
     },
     {
-      "title": "The unrecognized role of fidelity in effectiveness-implementation hybrid trials: simulation study and guidance for implementation researchers",
-      "year": 2023,
-      "date": "2023-05-13",
-      "venue": "BMC Medical Research Methodology",
-      "type": "article",
-      "fwci": 2.158,
-      "cited_by": 12,
-      "doi": "10.1186/s12874-023-01943-3",
-      "id": "https://openalex.org/W4376611491",
-      "authors": [
-        {
-          "name": "Diana Trutschel",
-          "me": false
-        },
-        {
-          "name": "Catherine Blatter",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Daniela Holle",
-          "me": false
-        },
-        {
-          "name": "Sven Reuther",
-          "me": false
-        },
-        {
-          "name": "Thekla Brunkert",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 3.31,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": true,
-      "ar": true,
-      "themes": [
-        "Implementation science"
-      ],
-      "top10": false
-    },
-    {
       "title": "Agreement of Fall Classifications Among Staff in U.S. Hospitals",
       "year": 2013,
       "date": "2013-01-09",
@@ -6759,7 +6765,7 @@
       "date": "2025-05-02",
       "venue": "Interactive Journal of Medical Research",
       "type": "article",
-      "fwci": 6.2508,
+      "fwci": 6.2333,
       "cited_by": 11,
       "doi": "10.2196/68546",
       "id": "https://openalex.org/W4408019138",
@@ -6778,7 +6784,7 @@
         }
       ],
       "position": "co",
-      "per_year": 6.64,
+      "per_year": 6.61,
       "affiliations": [
         "University of Basel"
       ],
@@ -6796,7 +6802,7 @@
       "date": "2022-11-02",
       "venue": "BMC Palliative Care",
       "type": "article",
-      "fwci": 0.9333,
+      "fwci": 0.9306,
       "cited_by": 11,
       "doi": "10.1186/s12904-022-01089-x",
       "id": "https://openalex.org/W4307985193",
@@ -6847,7 +6853,7 @@
         }
       ],
       "position": "co",
-      "per_year": 2.65,
+      "per_year": 2.64,
       "affiliations": [
         "University of Basel"
       ],
@@ -6966,7 +6972,7 @@
       "date": "2022-12-19",
       "venue": "BMC Health Services Research",
       "type": "article",
-      "fwci": 1.4413,
+      "fwci": 1.436,
       "cited_by": 10,
       "doi": "10.1186/s12913-022-08950-y",
       "id": "https://openalex.org/W4312093585",
@@ -7017,7 +7023,7 @@
       "date": "2025-11-26",
       "venue": "BMC Health Services Research",
       "type": "review",
-      "fwci": 0.8473,
+      "fwci": 0.8377,
       "cited_by": 9,
       "doi": "10.1186/s12913-025-13732-3",
       "id": "https://openalex.org/W4416716795",
@@ -7044,7 +7050,7 @@
         }
       ],
       "position": "co",
-      "per_year": 8.28,
+      "per_year": 8.22,
       "affiliations": [
         "University of Basel"
       ],
@@ -7066,7 +7072,7 @@
       "date": "2014-04-07",
       "venue": "ePrints Soton (University of Southampton)",
       "type": "book",
-      "fwci": 1.5705,
+      "fwci": 1.5508,
       "cited_by": 9,
       "doi": "",
       "id": "https://openalex.org/W112375889",
@@ -7141,7 +7147,7 @@
         }
       ],
       "position": "co",
-      "per_year": 1.92,
+      "per_year": 1.91,
       "affiliations": [
         "University of Basel"
       ],
@@ -7200,7 +7206,7 @@
       "date": "2021-08-09",
       "venue": "Orphanet Journal of Rare Diseases",
       "type": "article",
-      "fwci": 0.3971,
+      "fwci": 0.3963,
       "cited_by": 9,
       "doi": "10.1186/s13023-021-01944-9",
       "id": "https://openalex.org/W3192335238",
@@ -7275,7 +7281,7 @@
       "date": "2024-04-22",
       "venue": "JMIR Research Protocols",
       "type": "article",
-      "fwci": 1.9138,
+      "fwci": 1.9038,
       "cited_by": 8,
       "doi": "10.2196/56262",
       "id": "https://openalex.org/W4392521812",
@@ -7338,7 +7344,7 @@
         }
       ],
       "position": "last",
-      "per_year": 2.98,
+      "per_year": 2.97,
       "affiliations": [
         "University of Basel"
       ],
@@ -7358,7 +7364,7 @@
       "date": "2024-01-10",
       "venue": "International Nursing Review",
       "type": "article",
-      "fwci": 2.4291,
+      "fwci": 2.4138,
       "cited_by": 7,
       "doi": "10.1111/inr.12937",
       "id": "https://openalex.org/W4390703207",
@@ -7437,7 +7443,7 @@
         }
       ],
       "position": "co",
-      "per_year": 2.36,
+      "per_year": 2.35,
       "affiliations": [
         "University of Basel"
       ],
@@ -7456,7 +7462,7 @@
       "date": "2024-01-01",
       "venue": "Palliative Care and Social Practice",
       "type": "article",
-      "fwci": 1.5918,
+      "fwci": 1.58,
       "cited_by": 7,
       "doi": "10.1177/26323524241247857",
       "id": "https://openalex.org/W4396770831",
@@ -7491,7 +7497,7 @@
         }
       ],
       "position": "co",
-      "per_year": 2.34,
+      "per_year": 2.33,
       "affiliations": [
         "University of Basel"
       ],
@@ -7546,6 +7552,70 @@
       "top10": false
     },
     {
+      "title": "Occurrence of No-Harm Incidents and Adverse Events in Hospitalized Patients with Ischemic Stroke or TIA: A Cohort Study Using Trigger Tool Methodology",
+      "year": 2022,
+      "date": "2022-02-27",
+      "venue": "International Journal of Environmental Research and Public Health",
+      "type": "article",
+      "fwci": 0.4653,
+      "cited_by": 7,
+      "doi": "10.3390/ijerph19052796",
+      "id": "https://openalex.org/W4214664697",
+      "authors": [
+        {
+          "name": "Bartosch Nowak",
+          "me": false
+        },
+        {
+          "name": "René Schwendimann",
+          "me": false
+        },
+        {
+          "name": "Philippe A. Lyrer",
+          "me": false
+        },
+        {
+          "name": "Leo Hermann Bonati",
+          "me": false
+        },
+        {
+          "name": "Gian Marco De Marchis",
+          "me": false
+        },
+        {
+          "name": "Nils Peters",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Lili Saar",
+          "me": false
+        },
+        {
+          "name": "Maria Unbeck",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "position": "last",
+      "per_year": 1.45,
+      "affiliations": [
+        "University of Basel"
+      ],
+      "journal": true,
+      "ar": true,
+      "themes": [
+        "Patient safety"
+      ],
+      "top10": false
+    },
+    {
       "title": "Perinatal midwifery care demand in a tertiary hospital: A time-series analysis",
       "year": 2025,
       "date": "2025-01-21",
@@ -7574,7 +7644,7 @@
         }
       ],
       "position": "last",
-      "per_year": 3.1,
+      "per_year": 3.09,
       "affiliations": [
         "University Hospital of Basel",
         "University of Basel"
@@ -7594,7 +7664,7 @@
       "date": "2025-01-01",
       "venue": "Journal of Nursing Management",
       "type": "article",
-      "fwci": 2.811,
+      "fwci": 2.8057,
       "cited_by": 6,
       "doi": "10.1155/jonm/1554741",
       "id": "https://openalex.org/W4412125493",
@@ -7621,7 +7691,7 @@
         }
       ],
       "position": "co",
-      "per_year": 3.02,
+      "per_year": 3.01,
       "affiliations": [
         "University of Basel"
       ],
@@ -7671,7 +7741,7 @@
         }
       ],
       "position": "last",
-      "per_year": 4.14,
+      "per_year": 4.12,
       "affiliations": [
         "University of Basel"
       ],
@@ -7689,7 +7759,7 @@
       "date": "2025-12-02",
       "venue": "Journal of the American Geriatrics Society",
       "type": "article",
-      "fwci": 2.683,
+      "fwci": 2.6679,
       "cited_by": 6,
       "doi": "10.1111/jgs.70230",
       "id": "https://openalex.org/W4416920432",
@@ -7736,7 +7806,7 @@
         }
       ],
       "position": "co",
-      "per_year": 5.6,
+      "per_year": 5.56,
       "affiliations": [
         "University of Basel"
       ],
@@ -7756,7 +7826,7 @@
       "date": "2024-07-10",
       "venue": "European Journal of Pediatrics",
       "type": "article",
-      "fwci": 1.3644,
+      "fwci": 1.3506,
       "cited_by": 6,
       "doi": "10.1007/s00431-024-05680-7",
       "id": "https://openalex.org/W4400505583",
@@ -7787,7 +7857,7 @@
         }
       ],
       "position": "co",
-      "per_year": 2.43,
+      "per_year": 2.42,
       "affiliations": [
         "University of Basel"
       ],
@@ -7874,76 +7944,12 @@
       "top10": false
     },
     {
-      "title": "Occurrence of No-Harm Incidents and Adverse Events in Hospitalized Patients with Ischemic Stroke or TIA: A Cohort Study Using Trigger Tool Methodology",
-      "year": 2022,
-      "date": "2022-02-27",
-      "venue": "International Journal of Environmental Research and Public Health",
-      "type": "article",
-      "fwci": 0.4674,
-      "cited_by": 6,
-      "doi": "10.3390/ijerph19052796",
-      "id": "https://openalex.org/W4214664697",
-      "authors": [
-        {
-          "name": "Bartosch Nowak",
-          "me": false
-        },
-        {
-          "name": "René Schwendimann",
-          "me": false
-        },
-        {
-          "name": "Philippe A. Lyrer",
-          "me": false
-        },
-        {
-          "name": "Leo Hermann Bonati",
-          "me": false
-        },
-        {
-          "name": "Gian Marco De Marchis",
-          "me": false
-        },
-        {
-          "name": "Nils Peters",
-          "me": false
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        },
-        {
-          "name": "Lili Saar",
-          "me": false
-        },
-        {
-          "name": "Maria Unbeck",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 1.24,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": true,
-      "ar": true,
-      "themes": [
-        "Patient safety"
-      ],
-      "top10": false
-    },
-    {
       "title": "Burnout and Back Pain and Their Associations With Homecare Workers' Psychosocial Work Environment—A National Multicenter Cross‐Sectional Study",
       "year": 2025,
       "date": "2025-04-02",
       "venue": "Journal of Advanced Nursing",
       "type": "article",
-      "fwci": 2.2941,
+      "fwci": 2.2664,
       "cited_by": 5,
       "doi": "10.1111/jan.16931",
       "id": "https://openalex.org/W4409119903",
@@ -7978,7 +7984,7 @@
         }
       ],
       "position": "co",
-      "per_year": 2.88,
+      "per_year": 2.86,
       "affiliations": [
         "University of Basel"
       ],
@@ -8168,7 +8174,7 @@
       "date": "2024-03-22",
       "venue": "BMC Health Services Research",
       "type": "article",
-      "fwci": 1.0289,
+      "fwci": 1.0204,
       "cited_by": 4,
       "doi": "10.1186/s12913-024-10751-4",
       "id": "https://openalex.org/W4393064726",
@@ -8203,7 +8209,7 @@
         }
       ],
       "position": "co",
-      "per_year": 1.45,
+      "per_year": 1.44,
       "affiliations": [
         "University of Basel"
       ],
@@ -8352,7 +8358,7 @@
       "date": "2025-07-29",
       "venue": "International Journal of Nursing Studies Advances",
       "type": "article",
-      "fwci": 1.0859,
+      "fwci": 1.0743,
       "cited_by": 3,
       "doi": "10.1016/j.ijnsa.2025.100395",
       "id": "https://openalex.org/W4413097622",
@@ -8371,7 +8377,7 @@
         }
       ],
       "position": "co",
-      "per_year": 2.12,
+      "per_year": 2.11,
       "affiliations": [
         "University of Basel"
       ],
@@ -8391,7 +8397,7 @@
       "date": "2025-11-06",
       "venue": "BMC Health Services Research",
       "type": "article",
-      "fwci": 1.4055,
+      "fwci": 1.4028,
       "cited_by": 3,
       "doi": "10.1186/s12913-025-13589-6",
       "id": "https://openalex.org/W4415964238",
@@ -8426,7 +8432,7 @@
         }
       ],
       "position": "co",
-      "per_year": 2.63,
+      "per_year": 2.61,
       "affiliations": [
         "University of Basel"
       ],
@@ -8445,7 +8451,7 @@
       "date": "2016-01-01",
       "venue": "edoc (University of Basel)",
       "type": "article",
-      "fwci": 0.4526,
+      "fwci": 0.4475,
       "cited_by": 3,
       "doi": "10.5451/unibas-ep57057",
       "id": "https://openalex.org/W3043089043",
@@ -8603,7 +8609,7 @@
       "date": "2026-01-11",
       "venue": "Health Science Reports",
       "type": "article",
-      "fwci": 5.3409,
+      "fwci": 5.2491,
       "cited_by": 2,
       "doi": "10.1002/hsr2.71748",
       "id": "https://openalex.org/W7121137840",
@@ -8671,7 +8677,7 @@
       "date": "2026-09-05",
       "venue": "International Journal of Nursing Studies Advances",
       "type": "article",
-      "fwci": 6.238,
+      "fwci": 6.202,
       "cited_by": 2,
       "doi": "10.1016/j.ijnsa.2026.100671",
       "id": "https://openalex.org/W7208835779",
@@ -8715,7 +8721,7 @@
       "date": "2025-05-02",
       "venue": "JAMIA Open",
       "type": "review",
-      "fwci": 0.2039,
+      "fwci": 0.2016,
       "cited_by": 2,
       "doi": "10.1093/jamiaopen/ooaf037",
       "id": "https://openalex.org/W4410731949",
@@ -8746,7 +8752,7 @@
         }
       ],
       "position": "co",
-      "per_year": 1.21,
+      "per_year": 1.2,
       "affiliations": [
         "University of Basel"
       ],
@@ -8765,7 +8771,7 @@
       "date": "2025-09-24",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 0.937,
+      "fwci": 0.9352,
       "cited_by": 2,
       "doi": "10.1016/j.ijnurstu.2025.105226",
       "id": "https://openalex.org/W4414485061",
@@ -8796,7 +8802,7 @@
         }
       ],
       "position": "co",
-      "per_year": 1.59,
+      "per_year": 1.58,
       "affiliations": [
         "University of Basel"
       ],
@@ -8995,7 +9001,7 @@
       "date": "2023-05-11",
       "venue": "Intensive and Critical Care Nursing",
       "type": "article",
-      "fwci": 0.303,
+      "fwci": 0.3024,
       "cited_by": 2,
       "doi": "10.1016/j.iccn.2023.103441",
       "id": "https://openalex.org/W4376598471",
@@ -9079,7 +9085,7 @@
         }
       ],
       "position": "last",
-      "per_year": 0.25,
+      "per_year": 0.24,
       "affiliations": [
         "University of Basel"
       ],
@@ -9134,7 +9140,7 @@
       "date": "2026-02-27",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 2.6773,
+      "fwci": 2.6617,
       "cited_by": 1,
       "doi": "10.1016/j.ijnurstu.2026.105393",
       "id": "https://openalex.org/W7131685939",
@@ -9186,12 +9192,58 @@
       "top10": false
     },
     {
+      "title": "Non-adherence to ABCDEF bundle as indicator of missed care in the intensive care unit: A retrospective longitudinal study using routine data",
+      "year": 2026,
+      "date": "2026-07-24",
+      "venue": "International Journal of Nursing Studies",
+      "type": "article",
+      "fwci": 2.6617,
+      "cited_by": 1,
+      "doi": "10.1016/j.ijnurstu.2026.105646",
+      "id": "https://openalex.org/W7170711079",
+      "authors": [
+        {
+          "name": "Catherine Blatter",
+          "me": false
+        },
+        {
+          "name": "Matthias Thomas Exl",
+          "me": false
+        },
+        {
+          "name": "Sarah Naima Musy",
+          "me": false
+        },
+        {
+          "name": "Marie‐Madlen Jeitziner",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "position": "last",
+      "per_year": 1.0,
+      "affiliations": [
+        "University of Basel"
+      ],
+      "journal": true,
+      "ar": true,
+      "themes": [
+        "Acute care",
+        "Data & digital health",
+        "Quality of care"
+      ],
+      "top10": false
+    },
+    {
       "title": "Care demand networks in maternity care - an innovative approach exploring the complexity of care demands with routine data: Retrospective observational study",
       "year": 2026,
       "date": "2026-04-16",
       "venue": "International Journal of Nursing Studies Advances",
       "type": "article",
-      "fwci": 3.1312,
+      "fwci": 3.0904,
       "cited_by": 1,
       "doi": "10.1016/j.ijnsa.2026.100532",
       "id": "https://openalex.org/W7154488313",
@@ -9243,7 +9295,7 @@
       "date": "2026-07-01",
       "venue": "Bone Marrow Transplantation",
       "type": "article",
-      "fwci": 2.6773,
+      "fwci": 2.6471,
       "cited_by": 1,
       "doi": "10.1038/s41409-026-02940-y",
       "id": "https://openalex.org/W7166809612",
@@ -9310,30 +9362,26 @@
       "top10": false
     },
     {
-      "title": "Non-adherence to ABCDEF bundle as indicator of missed care in the intensive care unit: A retrospective longitudinal study using routine data",
-      "year": 2026,
-      "date": "2026-07-24",
-      "venue": "International Journal of Nursing Studies",
-      "type": "article",
-      "fwci": 2.6773,
+      "title": "Perinatal midwifery care demand in a tertiary hospital: A time-series analysis",
+      "year": 2025,
+      "date": "2025-01-28",
+      "venue": "Zenodo",
+      "type": "dataset",
+      "fwci": null,
       "cited_by": 1,
-      "doi": "10.1016/j.ijnurstu.2026.105646",
-      "id": "https://openalex.org/W7170711079",
+      "doi": "10.5281/zenodo.10808185",
+      "id": "https://openalex.org/W6892555789",
       "authors": [
         {
-          "name": "Catherine Blatter",
+          "name": "Luisa C. Eggenschwiler",
           "me": false
         },
         {
-          "name": "Matthias Thomas Exl",
+          "name": "Giusi Moffa",
           "me": false
         },
         {
-          "name": "Sarah Naima Musy",
-          "me": false
-        },
-        {
-          "name": "Marie‐Madlen Jeitziner",
+          "name": "Valerie A. Smith",
           "me": false
         },
         {
@@ -9342,16 +9390,16 @@
         }
       ],
       "position": "last",
-      "per_year": 1.0,
+      "per_year": 0.52,
       "affiliations": [
         "University of Basel"
       ],
-      "journal": true,
-      "ar": true,
+      "journal": false,
+      "ar": false,
       "themes": [
-        "Acute care",
-        "Data & digital health",
-        "Quality of care"
+        "Care needs",
+        "Maternity care",
+        "Staffing & workload"
       ],
       "top10": false
     },
@@ -9361,7 +9409,7 @@
       "date": "2025-09-01",
       "venue": "PubMed",
       "type": "article",
-      "fwci": 0.4472,
+      "fwci": 0.4446,
       "cited_by": 1,
       "doi": "10.23785/tu.2025.08_09.002",
       "id": "https://openalex.org/W4414625015",
@@ -9452,7 +9500,7 @@
         }
       ],
       "position": "co",
-      "per_year": 0.76,
+      "per_year": 0.75,
       "affiliations": [
         "University of Basel"
       ],
@@ -9466,54 +9514,12 @@
       "top10": false
     },
     {
-      "title": "Perinatal midwifery care demand in a tertiary hospital: A time-series analysis",
-      "year": 2025,
-      "date": "2025-01-28",
-      "venue": "Zenodo",
-      "type": "dataset",
-      "fwci": null,
-      "cited_by": 1,
-      "doi": "10.5281/zenodo.10808185",
-      "id": "https://openalex.org/W6892555789",
-      "authors": [
-        {
-          "name": "Luisa C. Eggenschwiler",
-          "me": false
-        },
-        {
-          "name": "Giusi Moffa",
-          "me": false
-        },
-        {
-          "name": "Valerie A. Smith",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 0.52,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Care needs",
-        "Maternity care",
-        "Staffing & workload"
-      ],
-      "top10": false
-    },
-    {
       "title": "Staffing Patterns and Pressure Injury Incidence in Swiss Long-Term Care: A Time-to-Event Study",
       "year": 2025,
       "date": "2025-12-20",
       "venue": "Journal of the American Medical Directors Association",
       "type": "article",
-      "fwci": 0.362,
+      "fwci": 0.3581,
       "cited_by": 1,
       "doi": "10.1016/j.jamda.2025.106025",
       "id": "https://openalex.org/W4417230909",
@@ -9532,7 +9538,7 @@
         }
       ],
       "position": "co",
-      "per_year": 0.98,
+      "per_year": 0.97,
       "affiliations": [
         "University of Basel"
       ],
@@ -9542,6 +9548,47 @@
         "Long-term care",
         "Patient safety",
         "Staffing & workload"
+      ],
+      "top10": false
+    },
+    {
+      "title": "Effect of midwifery staffing on the occurrence of spontaneous vaginal birth and use of pain medication – a target trial emulation protocol",
+      "year": 2025,
+      "date": "2025-01-31",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.5755,
+      "cited_by": 1,
+      "doi": "10.5281/zenodo.14677134",
+      "id": "https://openalex.org/W6893161516",
+      "authors": [
+        {
+          "name": "Luisa C. Eggenschwiler",
+          "me": false
+        },
+        {
+          "name": "Giusi Moffa",
+          "me": false
+        },
+        {
+          "name": "Smith, Valerie",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "position": "last",
+      "per_year": 0.52,
+      "affiliations": [
+        "University of Basel"
+      ],
+      "journal": false,
+      "ar": false,
+      "themes": [
+        "Maternity care",
+        "Statistical methods"
       ],
       "top10": false
     },
@@ -9730,7 +9777,7 @@
       "date": "2024-02-12",
       "venue": "BMJ Public Health",
       "type": "article",
-      "fwci": 0.1803,
+      "fwci": 0.1796,
       "cited_by": 1,
       "doi": "10.1136/bmjph-2023-000131",
       "id": "https://openalex.org/W4391783173",
@@ -9927,7 +9974,7 @@
       "date": "2023-11-14",
       "venue": "Zenodo",
       "type": "article",
-      "fwci": 0.1011,
+      "fwci": 0.0999,
       "cited_by": 1,
       "doi": "10.5281/zenodo.10122198",
       "id": "https://openalex.org/W6911479905",
@@ -9975,7 +10022,7 @@
       "date": "2023-08-14",
       "venue": "Zürcher Hochschule für Angewandte Wissenschaften digital collection (Zurich University of Applied Sciences)",
       "type": "article",
-      "fwci": 0.1801,
+      "fwci": 0.1783,
       "cited_by": 1,
       "doi": "10.21256/zhaw-29698",
       "id": "https://openalex.org/W6944678013",
@@ -10160,6 +10207,72 @@
       "ar": false,
       "themes": [
         "Emergency care",
+        "Long-term care"
+      ],
+      "top10": false
+    },
+    {
+      "title": "Ein pflegegeleitetes Versorgungsmodell zur Stärkung der geriatrischen Kompetenz in Pflegeinstitutionen: Die Entwicklung und Inhalte des INTERCARE-Modells",
+      "year": 2021,
+      "date": "2021-01-01",
+      "venue": "",
+      "type": "article",
+      "fwci": 0.1379,
+      "cited_by": 1,
+      "doi": "10.13140/rg.2.2.11681.53605",
+      "id": "https://openalex.org/W6884949503",
+      "authors": [
+        {
+          "name": "Kornelia Basinska",
+          "me": false
+        },
+        {
+          "name": "Guerbaai, Raphaëlle Ashley",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "De Geest, Sabina",
+          "me": false
+        },
+        {
+          "name": "Nathalie I. H. Wellens",
+          "me": false
+        },
+        {
+          "name": "Christine Serdaly",
+          "me": false
+        },
+        {
+          "name": "Carlo De Pietro",
+          "me": false
+        },
+        {
+          "name": "Kressig, Reto W.",
+          "me": false
+        },
+        {
+          "name": "Dunja Nicca",
+          "me": false
+        },
+        {
+          "name": "Vaes, Anja",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        }
+      ],
+      "position": "co",
+      "per_year": 0.17,
+      "affiliations": [],
+      "journal": false,
+      "ar": true,
+      "themes": [
         "Long-term care"
       ],
       "top10": false
@@ -13636,6 +13749,127 @@
       "top10": false
     },
     {
+      "title": "Safety culture interventions and implementation strategies used in health care settings: A scoping review protocol",
+      "year": 2024,
+      "date": "2024-06-17",
+      "venue": "Zenodo",
+      "type": "report",
+      "fwci": null,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.11669667",
+      "id": "https://openalex.org/W6911447701",
+      "authors": [
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "Annette Koller",
+          "me": false
+        },
+        {
+          "name": "Stéphane Cullati",
+          "me": false
+        },
+        {
+          "name": "Christian G. Huber",
+          "me": false
+        },
+        {
+          "name": "Schwappach, David",
+          "me": false
+        },
+        {
+          "name": "René Schwendimann",
+          "me": false
+        },
+        {
+          "name": "Anthony Spiteri Staines",
+          "me": false
+        },
+        {
+          "name": "Guy Haller",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ],
+      "position": "last",
+      "per_year": 0.0,
+      "affiliations": [
+        "University of Basel"
+      ],
+      "journal": false,
+      "ar": false,
+      "themes": [
+        "Implementation science",
+        "Patient safety"
+      ],
+      "top10": false
+    },
+    {
+      "title": "Safety culture in Switzerland: A protocol for a scoping review",
+      "year": 2024,
+      "date": "2024-06-15",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.11670004",
+      "id": "https://openalex.org/W6911460189",
+      "authors": [
+        {
+          "name": "Koller, Annette",
+          "me": false
+        },
+        {
+          "name": "Stéphane Cullati",
+          "me": false
+        },
+        {
+          "name": "Christian G. Huber",
+          "me": false
+        },
+        {
+          "name": "Schwappach, David",
+          "me": false
+        },
+        {
+          "name": "René Schwendimann",
+          "me": false
+        },
+        {
+          "name": "Anthony Spiteri Staines",
+          "me": false
+        },
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Guy Haller",
+          "me": false
+        }
+      ],
+      "position": "co",
+      "per_year": 0.0,
+      "affiliations": [
+        "University of Basel"
+      ],
+      "journal": false,
+      "ar": false,
+      "themes": [
+        "Patient safety"
+      ],
+      "top10": false
+    },
+    {
       "title": "How regulatory frameworks drive differences in home-care agencies: Results from a national multicenter cross-sectional study in Switzerland",
       "year": 2023,
       "date": "2023-11-30",
@@ -13682,6 +13916,154 @@
         "Health economics",
         "Home care",
         "Work environment"
+      ],
+      "top10": false
+    },
+    {
+      "title": "Temporärarbeit in der Pflege in der Schweiz : Status Quo, Herausforderungen und Handlungsempfehlungen für die Praxis",
+      "year": 2025,
+      "date": "2025-04-01",
+      "venue": "Zürcher Hochschule für Angewandte Wissenschaften digital collection (Zurich University of Applied Sciences)",
+      "type": "report",
+      "fwci": null,
+      "cited_by": 0,
+      "doi": "10.21256/zhaw-5550",
+      "id": "https://openalex.org/W6926180660",
+      "authors": [
+        {
+          "name": "Florian Liberatore",
+          "me": false
+        },
+        {
+          "name": "Petra Liselotte Klumb",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Clara Zwettler",
+          "me": false
+        },
+        {
+          "name": "Caroline Gahrmann",
+          "me": false
+        },
+        {
+          "name": "Shad, Maryam Ahmadi",
+          "me": false
+        },
+        {
+          "name": "Schmelzer, Sarah",
+          "me": false
+        },
+        {
+          "name": "Eylem Demir",
+          "me": false
+        },
+        {
+          "name": "Marcel Dettling",
+          "me": false
+        }
+      ],
+      "position": "co",
+      "per_year": 0.0,
+      "affiliations": [],
+      "journal": false,
+      "ar": false,
+      "themes": [
+        "Data & digital health",
+        "Staffing & workload",
+        "Work environment"
+      ],
+      "top10": false
+    },
+    {
+      "title": "Economic Evaluations of Implementation Strategies in Health and Social Care Settings: a Scoping Review Protocol",
+      "year": 2025,
+      "date": "2025-03-28",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.15100047",
+      "id": "https://openalex.org/W6949480952",
+      "authors": [
+        {
+          "name": "Sarah Holzer",
+          "me": false
+        },
+        {
+          "name": "Isabel Pfundstein",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Jana Bartáková",
+          "me": false
+        }
+      ],
+      "position": "co",
+      "per_year": 0.0,
+      "affiliations": [
+        "University of Basel"
+      ],
+      "journal": false,
+      "ar": false,
+      "themes": [
+        "Health economics",
+        "Implementation science"
+      ],
+      "top10": false
+    },
+    {
+      "title": "The Association of Nursing Home Staff and Resident Safety Outcomes: A Protocol for a Review of Reviews",
+      "year": 2021,
+      "date": "2021-10-20",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.5582938",
+      "id": "https://openalex.org/W6949970675",
+      "authors": [
+        {
+          "name": "Catherine Blatter",
+          "me": false
+        },
+        {
+          "name": "Magdalena Osinksa",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        }
+      ],
+      "position": "co",
+      "per_year": 0.0,
+      "affiliations": [
+        "University of Basel"
+      ],
+      "journal": false,
+      "ar": false,
+      "themes": [
+        "Long-term care",
+        "Patient safety",
+        "Staffing & workload",
+        "Statistical methods"
       ],
       "top10": false
     },
