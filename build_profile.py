@@ -40,7 +40,8 @@ AUTHOR_ID = "A5070201115"   # the one OpenAlex author record to use
 MIN_FIELD_WORKS = 10        # fields with fewer works get no box of their own
 MAX_THEMES = 40             # words in the theme cloud
 THEME_MONTHS = 24           # the theme cloud covers this many months
-OPEN_SCIENCE_SOURCES = ["S4306400562"]  # Zenodo: these go to the Open Science section, as do all preprints
+OPEN_SCIENCE_SOURCES = ["S4306400562"]  # Zenodo (data, protocols): listed under Open Science, not among the publications
+IGNORED_SOURCES = ["S4377196282", "S4363604615"]  # Figshare (supplementary files), Publons (author responses): never shown
 
 # Themes for the word cloud: (theme, pattern). OpenAlex keywords matching a pattern
 # are grouped under its theme; the first match wins, so order matters. Edit freely.
@@ -184,8 +185,13 @@ def per_year(w):
     return w["cited_by_count"] / max(age, 1)
 
 
+def source_id(w):
+    return short_id(((w.get("primary_location") or {}).get("source") or {}).get("id"))
+
+
 def all_works(flt, select, key):
-    """Every work matching flt, using cursor paging (needs an API key past the first page).
+    """Every work matching flt except those from IGNORED_SOURCES, using cursor paging
+    (needs an API key past the first page).
 
     include_xpac adds works from repositories that OpenAlex leaves out of its lists
     by default, although the author record counts their citations.
@@ -194,7 +200,7 @@ def all_works(flt, select, key):
     while cursor:
         res = get("works", {"filter": flt, "per_page": 200, "cursor": cursor, "select": select,
                             "include_xpac": "true"}, key)
-        out += res["results"]
+        out += [w for w in res["results"] if source_id(w) not in IGNORED_SOURCES]
         cursor = res["meta"].get("next_cursor") if res["results"] else None
     return out
 
@@ -367,20 +373,17 @@ def main():
     by_year = [{"year": y, "works": cy.get(y, {}).get("works_count", 0), "citations": cy.get(y, {}).get("cited_by_count", 0)}
                for y in range(today.year - YEARS_SHOWN + 1, today.year + 1)]
 
-    # 2. Tables: last 12 months (publication types only; preprints from any
-    #    source and Zenodo items of any type go into Open Science)
+    # 2. Tables: last 12 months (publication types only, without
+    #    preprints and Zenodo items)
     since = (today - dt.timedelta(days=365)).isoformat()
     theme_since = (today - dt.timedelta(days=round(THEME_MONTHS * 365 / 12))).isoformat()
     period = all_works(f"{wf},from_publication_date:{min(since, theme_since)}", SEL + ",authorships,keywords", k)
     recent = [w for w in period if (w.get("publication_date") or "") >= since]
     recent.sort(key=lambda w: w.get("publication_date") or "", reverse=True)
-    os_ids = {f"https://openalex.org/{x}" for x in OPEN_SCIENCE_SOURCES}
 
     def is_os(w):
-        src = ((w.get("primary_location") or {}).get("source") or {}).get("id")
-        return w.get("type") == "preprint" or src in os_ids
+        return w.get("type") == "preprint" or source_id(w) in OPEN_SCIENCE_SOURCES
 
-    open_sci = [w for w in recent if is_os(w)]
     latest = [w for w in recent if not is_os(w) and w.get("type") in PUB_TYPES.split("|")]
 
     # 3. FWCI and citation percentile per work, by field (two box plots on the detailed page).
@@ -461,15 +464,16 @@ def main():
         "theme_works": len(theme_pool),
         "latest_since": since,
         "latest": [work_row(w, me_ids) for w in latest],
-        "open_science": [work_row(w, me_ids) for w in open_sci],
         "dist_cutoff": cutoff,
     }
 
-    # 6. The detailed page: every work in the record
+    # 6. Both pages: every work in the record. Those in OPEN_SCIENCE_SOURCES are
+    #    listed under Open Science only, preprints there and among the publications.
     everything = all_works(wf, SEL + ",authorships,citation_normalized_percentile,keywords,counts_by_year,biblio", k)
     for w in everything:
         complete_authors(w, k)
-    works = detailed_rows(everything, rec["id"])
+    data["open_science"] = [work_row(w, me_ids) for w in everything if is_os(w)]
+    works = detailed_rows([w for w in everything if source_id(w) not in OPEN_SCIENCE_SOURCES], rec["id"])
     # Both pages count works and citations from this list, so that their totals agree
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "additions.json"), encoding="utf-8") as f:
         added = added_rows(json.load(f), works, rec["display_name"])

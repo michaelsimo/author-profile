@@ -16,6 +16,8 @@ An author profile built from OpenAlex data for author record
 - `cv/` holds the short and the long CV without funding and supervisees' names, linked at the top of the
   profile (also served under their old names, `cv-short.pdf` and `cv-full.pdf`). The CV repository replaces them every Friday and after changes; each
   change here rebuilds the site.
+- Zenodo items are listed only under Open Science, Figshare and Publons entries nowhere
+  (`OPEN_SCIENCE_SOURCES` and `IGNORED_SOURCES` in `build_profile.py`).
 - `additions.json` holds works that OpenAlex does not have; they appear under All
   publications without citation figures, and not on the detailed page. `link` may be
   empty and `date` only a year. `group` marks a work whose byline names only a group.

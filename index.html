@@ -279,12 +279,13 @@ th.n .sb{justify-content:flex-end}
 
 <section class="card">
 <div class="tb-head"><h2><span class="sec" aria-hidden="true">E</span><span id="os-title">Open Science</span></h2><span class="m" style="font-size:13px" id="note-os"></span></div>
-<p class="m" style="font-size:13px;margin:0 0 6px">Preprints from all sources, plus protocols, instruments, data and software shared on Zenodo, from the last 12 months.</p>
+<p class="m" style="font-size:13px;margin:0 0 6px">Preprints from all sources, plus protocols, instruments, data and software shared on Zenodo, from all years.</p>
 <table class="stack tb-new" data-t="os"><thead><tr>
 <th data-k="title"><button type="button" class="sb">Publication</button></th>
 <th data-k="author"><button type="button" class="sb">Authors</button></th>
 <th data-k="date"><button type="button" class="sb">Date</button></th>
 <th>DOI</th></tr></thead><tbody id="t-os"></tbody></table>
+<div class="more" id="more-os" hidden><button type="button" id="b-os" aria-expanded="false"></button></div>
 </section>
 
 <section class="card">
@@ -456,10 +457,10 @@ function render(d) {
   const first = esc(d.name.split(' ')[0]);
   notes([
     `This page shows the works OpenAlex, an open index of research, lists under the author record <a href="https://openalex.org/${esc(d.author_id)}">${esc(d.author_id)}</a>. ${d.added ? `${plural(d.added, 'work', 'works')} that OpenAlex does not have ${d.added === 1 ? 'was' : 'were'} added by hand, without citation figures.` : 'Works missing from that record are not shown.'}`,
-    `Latest publications (A) include these types: ${esc(d.type_filter.split('|').map(t => t.replace('-', ' ')).join(', '))}. Preprints and items on Zenodo appear under Open Science (E) instead of A. Key figures and the yearly chart cover works of every type.`,
+    `Latest publications (A) include these types: ${esc(d.type_filter.split('|').map(t => t.replace('-', ' ')).join(', '))}. Preprints and items on Zenodo appear under Open Science (E) instead of A. Key figures and the yearly chart cover works of every type, without the items on Zenodo.`,
+    'Items on Zenodo (such as data, protocols and questionnaires) are listed only under Open Science (E). Figshare and Publons entries (supplementary files and author responses to reviewers) are left out of the whole page.',
     'Works and citations are counted from the list of all works on this page. The h-index, the i10-index and the citations per year come directly from the record.',
-    'All publications (C) lists every work in the record, including preprints, datasets and other items. The type of each work is the one OpenAlex assigns. It does not say which study design was used.',
-    '“Articles and reviews” leaves out deposits on Zenodo (such as study protocols and questionnaires), which OpenAlex types as articles. They still show under “All types”.',
+    'All publications (C) lists every work in the record except items on Zenodo, Figshare and Publons. Preprints are included. The type of each work is the one OpenAlex assigns. It does not say which study design was used.',
     `Affiliation: the institutions that OpenAlex recognised in ${first}’s address on the publication. A publication can have several. Where the address is missing or was not recognised, it is listed under “${MISSING}”.`,
     `Author position: ${first}’s place in the author list. Co-author means any place between first and last. A sole author counts as first author. If the list ends with a study group or consortium, the last named person is treated as the last author.`,
     'Top 10% of their subfield: among the 10% most cited works of the same subfield, year and type, as calculated by OpenAlex. This filter also includes recent publications and all types, so it can differ from the most cited papers on the Detailed analysis page.',
@@ -544,7 +545,7 @@ function pubCell(w) {
 }
 const doiCell = w => { const { doi, href } = link(w); return `<td class="doi">${doi ? `<a href="${esc(href)}">${esc(doi)}</a>` : '–'}</td>`; };
 /*end:sorting*/
-const S = { new: { k: 'date', dir: -1, all: false }, all: { k: 'date', dir: -1, all: false }, os: { k: 'date', dir: -1 } };
+const S = { new: { k: 'date', dir: -1, all: false }, all: { k: 'date', dir: -1, all: false }, os: { k: 'date', dir: -1, all: false } };
 const LIMIT = 3, FIRST = 10;
 function latest() {
   const st = S.new, all = sorted(D.latest, st), list = st.all ? all : all.slice(0, LIMIT);
@@ -558,11 +559,14 @@ function latest() {
   marks('new');
 }
 function osTable() {
-  const st = S.os, list = D.open_science || [];
-  $('t-os').innerHTML = list.length ? sorted(list, st).map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td>${doiCell(w)}</tr>`).join('')
-    : '<tr><td colspan="4" class="m">No preprints or Zenodo items in the last 12 months.</td></tr>';
-  $('os-title').textContent = `Open Science (${list.length})`;
-  $('note-os').textContent = note(st);
+  const st = S.os, all = sorted(D.open_science || [], st), n = all.length, list = st.all ? all : all.slice(0, FIRST);
+  $('t-os').innerHTML = n ? list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td>${doiCell(w)}</tr>`).join('')
+    : '<tr><td colspan="4" class="m">No preprints or Zenodo items.</td></tr>';
+  $('os-title').textContent = `Open Science (${n})`;
+  $('note-os').textContent = (n > FIRST && !st.all ? `showing ${FIRST} of ${n} · ` : '') + note(st);
+  $('more-os').hidden = n <= FIRST;
+  $('b-os').textContent = st.all ? `Show only the first ${FIRST}` : `Show all ${n} items`;
+  $('b-os').setAttribute('aria-expanded', st.all);
   marks('os');
 }
 /*shared:filterjs*/
@@ -674,6 +678,7 @@ document.querySelectorAll('table[data-t] th[data-k] .sb').forEach(b => b.addEven
 $('rank').addEventListener('change', () => { S.all.k = $('rank').value; S.all.dir = -1; if (D) table(); });
 $('b-all').addEventListener('click', () => { S.all.all = !S.all.all; if (D) table(); });
 $('b-more').addEventListener('click', () => { S.new.all = !S.new.all; if (D) latest(); });
+$('b-os').addEventListener('click', () => { S.os.all = !S.os.all; if (D) osTable(); });
 
 // ---- Box plots (drawn on the detailed page only)
 /*shared:boxplot*/
