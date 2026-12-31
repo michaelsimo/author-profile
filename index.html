@@ -228,6 +228,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ti{font-weight:500;color:var(--ink);line-height:1.4}
 .ven{font-size:13px;color:var(--mute);margin-top:2px}
 .doi{font-size:13px;overflow-wrap:anywhere}
+.ven a.oa{color:var(--mute);white-space:nowrap}.ven a.oa:hover{color:var(--acc)}
 .tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--mute);font-size:11px;font-weight:500;vertical-align:1px}
 .tb-tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 .sel{display:inline-flex;align-items:center;gap:8px;font-size:13px}
@@ -537,11 +538,13 @@ function link(w) {
   const doi = w.doi ? w.doi.replace(/^https?:\/\/doi\.org\//i, '') : '';
   return { doi, href: doi ? 'https://doi.org/' + doi : (w.id || '') };
 }
-function pubCell(w) {
+// oa: add a small link to the work's OpenAlex record (works added by hand have none)
+function pubCell(w, oa) {
   const { href } = link(w);
+  const rec = oa && /^https:\/\/openalex\.org\/W\d+$/.test(w.id || '') ? `${w.venue ? ' · ' : ''}<a class="oa" href="${esc(w.id)}" target="_blank" rel="noopener" aria-label="OpenAlex record of this work (opens in a new tab)">OpenAlex ↗</a>` : '';
   const tag = w.type && w.type !== 'article' ? `<span class="tag">${esc(w.type.replace('-', ' '))}</span>` : '';
   const title = href ? `<a class="ti" href="${esc(href)}">${esc(w.title)}</a>` : `<span class="ti">${esc(w.title)}</span>`;
-  return `<td>${title}${tag}<div class="ven">${esc(w.venue || '')}</div></td>`;
+  return `<td>${title}${tag}<div class="ven">${esc(w.venue || '')}${rec}</div></td>`;
 }
 const doiCell = w => { const { doi, href } = link(w); return `<td class="doi">${doi ? `<a href="${esc(href)}">${esc(doi)}</a>` : '–'}</td>`; };
 /*end:sorting*/
@@ -658,7 +661,7 @@ function allPubs() {
 }
 function table() {
   const st = S.all, all = sorted(A.list(), st), n = all.length, list = st.all ? all : all.slice(0, FIRST);
-  $('t-all').innerHTML = n ? list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td>${rateCells.rate(w)}<td class="n">${fmt(w.cited_by)}</td>${rateCells.fwci(w)}</tr>`).join('')
+  $('t-all').innerHTML = n ? list.map(w => `<tr>${pubCell(w, true)}<td class="au">${authorList(w.authors)}</td><td class="dt">${esc(w.date || w.year)}</td>${rateCells.rate(w)}<td class="n">${fmt(w.cited_by)}</td>${rateCells.fwci(w)}</tr>`).join('')
     : '<tr><td colspan="6" class="m">No publication matches these filters.</td></tr>';
   const times = l => plural(l.reduce((s, w) => s + (w.cited_by || 0), 0), 'time', 'times');
   const what = A.state.type === 'ar' && n !== 1 ? `${fmt(n)} articles and reviews` : plural(n, 'publication', 'publications');

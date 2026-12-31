@@ -189,7 +189,7 @@ const sortable = (t, changed) => document.querySelectorAll(`table[data-t=${t}] .
 function topTable() {
   const st = S.top, role = $('role').value;
   const all = sorted(D.top10pct.filter(w => role === 'all' || w.role === role), st), n = all.length, list = st.all ? all : all.slice(0, FIRST);
-  $('t-top').innerHTML = list.map(w => `<tr>${pubCell(w)}<td class="au">${authorList(w.authors)}</td><td class="fld">${w.peers ? `<button type="button" class="inf sf" data-i="peers" data-n="${w.peers}" data-y="${w.year}" data-t="${esc(w.type)}" aria-expanded="false">${esc(w.subfield)}</button>` : esc(w.subfield || '–')}</td><td class="dt">${esc(w.date || w.year)}</td><td class="n">${Number(w.per_year).toFixed(1)}</td><td class="n">${fmt(w.cited_by)}</td><td class="n">${fw(w.fwci)}</td></tr>`).join('');
+  $('t-top').innerHTML = list.map(w => `<tr>${pubCell(w, true)}<td class="au">${authorList(w.authors)}</td><td class="fld">${w.peers ? `<button type="button" class="inf sf" data-i="peers" data-n="${w.peers}" data-y="${w.year}" data-t="${esc(w.type)}" aria-expanded="false">${esc(w.subfield)}</button>` : esc(w.subfield || '–')}</td><td class="dt">${esc(w.date || w.year)}</td><td class="n">${Number(w.per_year).toFixed(1)}</td><td class="n">${fmt(w.cited_by)}</td><td class="n">${fw(w.fwci)}</td></tr>`).join('');
   $('top-rule').textContent = `Among the 10% most cited works of their subfield, year and type. Articles and reviews from the first one in OpenAlex (${D.top_since.slice(0, 4)}) up to ${D.dist_cutoff}, so at least 24 months old.`;
   $('note-top').textContent = (n > FIRST && !st.all ? `showing ${FIRST} of ${n} · ` : `${n} papers · `) + note(st);
   $('rank').value = NUM[st.k] ? st.k : '';  // empty while sorted by title or author
