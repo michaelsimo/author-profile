@@ -6,8 +6,9 @@ An author profile built from OpenAlex data for author record
 - `index.html` (profile) and `detailed.html` (detailed analysis: all publications
   with filters, citations over time) are the page templates; `build_profile.py`
   fills them with data. Parts both pages use are kept in `index.html` only.
-- `.github/workflows/update-profile.yml` rebuilds both pages every
-  Friday at 06:00 Zurich time and publishes them with GitHub Pages. Use **Actions → Update author
+- `.github/workflows/update-profile.yml` rebuilds both pages whenever the
+  CV repository sends new PDFs, which ends its weekly run (Fridays, 05:30 Zurich time), and
+  publishes them with GitHub Pages. Use **Actions → Update author
   profile → Run workflow** to refresh it by hand.
 - `selection.html` becomes `/selection/`: a page to filter the publications and tick
   the ones for the short CV. `selection.json` is written by the CV repository
