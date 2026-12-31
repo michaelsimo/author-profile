@@ -6,8 +6,8 @@
   "institution": "University of Basel",
   "type_filter": "article|review|book-chapter|book|letter|editorial",
   "totals": {
-    "works": 276,
-    "citations": 7355,
+    "works": 243,
+    "citations": 7354,
     "h_index": 41,
     "i10_index": 100
   },
@@ -25,7 +25,7 @@
     {
       "year": 2014,
       "works": 6,
-      "citations": 86
+      "citations": 87
     },
     {
       "year": 2015,
@@ -59,33 +59,33 @@
     },
     {
       "year": 2021,
-      "works": 29,
+      "works": 26,
       "citations": 649
     },
     {
       "year": 2022,
-      "works": 23,
+      "works": 22,
       "citations": 638
     },
     {
       "year": 2023,
-      "works": 27,
+      "works": 20,
       "citations": 772
     },
     {
       "year": 2024,
-      "works": 12,
+      "works": 8,
       "citations": 894
     },
     {
       "year": 2025,
-      "works": 26,
-      "citations": 983
+      "works": 17,
+      "citations": 982
     },
     {
       "year": 2026,
-      "works": 31,
-      "citations": 1099
+      "works": 22,
+      "citations": 1105
     }
   ],
   "themes": [
@@ -685,7 +685,7 @@
       "date": "2026-07-24",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 2.6617,
+      "fwci": 2.6335,
       "cited_by": 1,
       "doi": "10.1016/j.ijnurstu.2026.105646",
       "id": "https://openalex.org/W7170711079",
@@ -1038,7 +1038,7 @@
       "date": "2026-02-27",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 2.6617,
+      "fwci": 2.6335,
       "cited_by": 1,
       "doi": "10.1016/j.ijnurstu.2026.105393",
       "id": "https://openalex.org/W7131685939",
@@ -1360,36 +1360,29 @@
       ]
     }
   ],
+  "dist_cutoff": "2024-12-31",
   "open_science": [
     {
-      "title": "Supporting Prioritization Decisions under Resource Constraints in Human Service Settings. A Scoping Review Protocol",
-      "year": 2026,
-      "date": "2026-11-17",
+      "title": "Perinatal midwifery care demand in a tertiary hospital: A time-series analysis",
+      "year": 2025,
+      "date": "2025-01-28",
       "venue": "Zenodo",
-      "type": "article",
-      "fwci": 0.0,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.24304957",
-      "id": "https://openalex.org/W7234699529",
+      "type": "dataset",
+      "fwci": null,
+      "cited_by": 1,
+      "doi": "10.5281/zenodo.10808185",
+      "id": "https://openalex.org/W6892555789",
       "authors": [
         {
-          "name": "Alexandra Stähli",
+          "name": "Luisa C. Eggenschwiler",
           "me": false
         },
         {
-          "name": "Mirko Severin Winkler",
+          "name": "Giusi Moffa",
           "me": false
         },
         {
-          "name": "Beatrice Gehri",
-          "me": false
-        },
-        {
-          "name": "Heidi Albisser Schleger",
-          "me": false
-        },
-        {
-          "name": "Franziska Zúñiga",
+          "name": "Valerie A. Smith",
           "me": false
         },
         {
@@ -1399,18 +1392,79 @@
       ]
     },
     {
-      "title": "honupsy",
-      "year": 2026,
-      "date": "2026-08-09",
+      "title": "Effect of midwifery staffing on the occurrence of spontaneous vaginal birth and use of pain medication – a target trial emulation protocol",
+      "year": 2025,
+      "date": "2025-01-31",
       "venue": "Zenodo",
-      "type": "software",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.21860223",
-      "id": "https://openalex.org/W7202046810",
+      "type": "article",
+      "fwci": 0.5755,
+      "cited_by": 1,
+      "doi": "10.5281/zenodo.14677134",
+      "id": "https://openalex.org/W6893161516",
       "authors": [
         {
-          "name": "Michael Ketzer",
+          "name": "Luisa C. Eggenschwiler",
+          "me": false
+        },
+        {
+          "name": "Giusi Moffa",
+          "me": false
+        },
+        {
+          "name": "Smith, Valerie",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "SPOTnat –Spitex Koordination und Qualität – eine nationale Studie. Nationaler Bericht.",
+      "year": 2023,
+      "date": "2023-04-27",
+      "venue": "Zenodo",
+      "type": "report",
+      "fwci": null,
+      "cited_by": 3,
+      "doi": "10.5281/zenodo.7843007",
+      "id": "https://openalex.org/W4367169844",
+      "authors": [
+        {
+          "name": "Tania Martins",
+          "me": false
+        },
+        {
+          "name": "Nathalie Möckli",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Carla Meyer‐Massetti",
+          "me": false
+        },
+        {
+          "name": "Roland Fischer",
+          "me": false
+        },
+        {
+          "name": "Sandrine Pihet",
+          "me": false
+        },
+        {
+          "name": "Matthias Wächter",
+          "me": false
+        },
+        {
+          "name": "Christine Serdaly",
+          "me": false
+        },
+        {
+          "name": "Aurora Monticelli",
           "me": false
         },
         {
@@ -1418,6 +1472,318 @@
           "me": false
         },
         {
+          "name": "Anja Renner",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "Patient safety culture in home care, its antecedents, and outcomes : A scoping review protocol",
+      "year": 2024,
+      "date": "2024-03-18",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.2262,
+      "cited_by": 1,
+      "doi": "10.5281/zenodo.10779092",
+      "id": "https://openalex.org/W6892673974",
+      "authors": [
+        {
+          "name": "Tania Martins",
+          "me": false
+        },
+        {
+          "name": "David Bellagamba",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Julie Bucher Andary",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Matching Registered Nurse Services With Changing Care Demands in Psychiatric Hospitals: A Multicenter Observational Study (MatchRN Psychiatry Study). Data from the Nurse Survey",
+      "year": 2023,
+      "date": "2023-02-06",
+      "venue": "Zenodo",
+      "type": "dataset",
+      "fwci": null,
+      "cited_by": 1,
+      "doi": "10.5281/zenodo.7609446",
+      "id": "https://openalex.org/W4393402238",
+      "authors": [
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "René Schwendimann",
+          "me": false
+        },
+        {
+          "name": "Stefanie Bachnick",
+          "me": false
+        },
+        {
+          "name": "Michael Ketzer",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "Frameworks and methods for estimating causal effect of clinical treatment in orthopaedics: A scoping review protocol",
+      "year": 2023,
+      "date": "2023-11-14",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.0999,
+      "cited_by": 1,
+      "doi": "10.5281/zenodo.10122198",
+      "id": "https://openalex.org/W6911479905",
+      "authors": [
+        {
+          "name": "Bastian Widmer",
+          "me": false
+        },
+        {
+          "name": "Michael Ketzer",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Giusi Moffa",
+          "me": false
+        },
+        {
+          "name": "Heide Elke Viehweger",
+          "me": false
+        },
+        {
+          "name": "Morgan Sangeux",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Inappropriate emergency admissions from nursing homes in Switzerland: a retrospective chart review",
+      "year": 2020,
+      "date": "2020-07-20",
+      "venue": "Research Square",
+      "type": "preprint",
+      "fwci": null,
+      "cited_by": 1,
+      "doi": "10.21203/rs.3.rs-41758/v1",
+      "id": "https://openalex.org/W4239590046",
+      "authors": [
+        {
+          "name": "Katharina Gaertner",
+          "me": false
+        },
+        {
+          "name": "Sabine K. Schuh",
+          "me": false
+        },
+        {
+          "name": "Barbara Löw",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Martín Müller",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Looking into mechanisms of change: Evaluation of a multifaceted implementation strategy to change pain management behavior of care workers",
+      "year": 2020,
+      "date": "2020-06-17",
+      "venue": "Research Square",
+      "type": "preprint",
+      "fwci": null,
+      "cited_by": 0,
+      "doi": "10.21203/rs.3.rs-35563/v1",
+      "id": "https://openalex.org/W3161778929",
+      "authors": [
+        {
+          "name": "Thekla Brunkert",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "SPOTnat – Spitex Coordinazione e Qualità - uno studio nazionale. Rapporto nazionale",
+      "year": 2023,
+      "date": "2023-04-27",
+      "venue": "Zenodo",
+      "type": "report",
+      "fwci": null,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.7868241",
+      "id": "https://openalex.org/W4367180032",
+      "authors": [
+        {
+          "name": "Tania Martins",
+          "me": false
+        },
+        {
+          "name": "Nathalie Möckli",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Carla Meyer‐Massetti",
+          "me": false
+        },
+        {
+          "name": "Roland Fischer",
+          "me": false
+        },
+        {
+          "name": "Sandrine Pihet",
+          "me": false
+        },
+        {
+          "name": "Matthias Wächter",
+          "me": false
+        },
+        {
+          "name": "Christine Serdaly",
+          "me": false
+        },
+        {
+          "name": "Aurora Monticelli",
+          "me": false
+        },
+        {
+          "name": "Catherine Blatter",
+          "me": false
+        },
+        {
+          "name": "Anja Renner",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "SPOTnat –Coordination et qualité de l'aide et soins à domicile - Une étude nationale. Rapport national.",
+      "year": 2023,
+      "date": "2023-04-27",
+      "venue": "Zenodo",
+      "type": "report",
+      "fwci": null,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.7867955",
+      "id": "https://openalex.org/W4367184084",
+      "authors": [
+        {
+          "name": "Tania Martins",
+          "me": false
+        },
+        {
+          "name": "Nathalie Möckli",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Carla Meyer‐Massetti",
+          "me": false
+        },
+        {
+          "name": "Roland Fischer",
+          "me": false
+        },
+        {
+          "name": "Sandrine Pihet",
+          "me": false
+        },
+        {
+          "name": "Matthias Wächter",
+          "me": false
+        },
+        {
+          "name": "Christine Serdaly",
+          "me": false
+        },
+        {
+          "name": "Aurora Monticelli",
+          "me": false
+        },
+        {
+          "name": "Catherine Blatter",
+          "me": false
+        },
+        {
+          "name": "Anja Renner",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "The deployment of temporary nurses and its association with permanent nurses' outcomes in Swiss psychiatric hospitals: A secondary analysis.",
+      "year": 2023,
+      "date": "2023-01-01",
+      "venue": "Zenodo",
+      "type": "dataset",
+      "fwci": null,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.7339713",
+      "id": "https://openalex.org/W4393496609",
+      "authors": [
+        {
+          "name": "Oliveira, Leonel",
+          "me": false
+        },
+        {
           "name": "Beatrice Gehri",
           "me": false
         },
@@ -1428,26 +1794,91 @@
       ]
     },
     {
-      "title": "Long-Term Care Quality Indicators for Older Adults in Low- and Middle-Income Countries: A Scoping Review Protocol",
-      "year": 2026,
-      "date": "2026-05-28",
+      "title": "Incidence and Characteristics of Adverse Events in Paediatric Inpatient Care: a Systematic Review and Meta-Analysis",
+      "year": 2022,
+      "date": "2022-12-26",
       "venue": "Zenodo",
-      "type": "article",
-      "fwci": 0.0,
+      "type": "dataset",
+      "fwci": null,
       "cited_by": 0,
-      "doi": "10.5281/zenodo.19917441",
-      "id": "https://openalex.org/W7162652841",
+      "doi": "10.5281/zenodo.7335610",
+      "id": "https://openalex.org/W4393559581",
       "authors": [
         {
-          "name": "Navish Aleem",
+          "name": "Pernilla Dillner",
           "me": false
         },
         {
-          "name": "Corinna Schönweiss",
+          "name": "Luisa C. Eggenschwiler",
           "me": false
         },
         {
-          "name": "Franziska Zúñiga",
+          "name": "Anne WS Rutjes",
+          "me": false
+        },
+        {
+          "name": "Lena M. Berg",
+          "me": false
+        },
+        {
+          "name": "Sarah Naima Musy",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Giusi Moffa",
+          "me": false
+        },
+        {
+          "name": "Ulrika Förberg",
+          "me": false
+        },
+        {
+          "name": "Maria Unbeck",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Variation in Detected Adverse Events using Trigger Tools: A Systematic Review and Meta-Analysis",
+      "year": 2021,
+      "date": "2021-07-07",
+      "venue": "Zenodo",
+      "type": "dataset",
+      "fwci": null,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.4892517",
+      "id": "https://openalex.org/W4393800724",
+      "authors": [
+        {
+          "name": "Luisa C. Eggenschwiler",
+          "me": false
+        },
+        {
+          "name": "Anne WS Rutjes",
+          "me": false
+        },
+        {
+          "name": "Sarah Naima Musy",
+          "me": false
+        },
+        {
+          "name": "Dietmar Ausserhofer",
+          "me": false
+        },
+        {
+          "name": "Natascha M. Nielen",
+          "me": false
+        },
+        {
+          "name": "René Schwendimann",
+          "me": false
+        },
+        {
+          "name": "Maria Unbeck",
           "me": false
         },
         {
@@ -1457,26 +1888,22 @@
       ]
     },
     {
-      "title": "Protocol for a Cost-Effectiveness Analysis of a Transitional Care Intervention for Frail Older Adults",
-      "year": 2026,
-      "date": "2026-04-17",
-      "venue": "Zenodo",
-      "type": "article",
-      "fwci": 0.0,
+      "title": "Effect of Gold-Standard Midwifery Staffing on the Occurrence of Spontaneous Vaginal Birth and Use of Labour Pain Medication",
+      "year": 2025,
+      "date": "2025-01-01",
+      "venue": "SSRN Electronic Journal",
+      "type": "preprint",
+      "fwci": null,
       "cited_by": 0,
-      "doi": "10.5281/zenodo.19632654",
-      "id": "https://openalex.org/W7155879992",
+      "doi": "10.2139/ssrn.5287455",
+      "id": "https://openalex.org/W4411228082",
       "authors": [
         {
-          "name": "Isabel Pfundstein",
+          "name": "Luisa C. Eggenschwiler",
           "me": false
         },
         {
-          "name": "Jana Bartáková",
-          "me": false
-        },
-        {
-          "name": "Oliver Mauthner",
+          "name": "Valerie A. Smith",
           "me": false
         },
         {
@@ -1484,7 +1911,409 @@
           "me": true
         },
         {
-          "name": "Thekla Brunkert",
+          "name": "Giusi Moffa",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Implementation and Effectiveness of an eHealth supported integrated care model for patients after hematopoietic cell transplantation: The Swiss SMILe hybrid effectiveness-implementation RCT",
+      "year": 2025,
+      "date": "2025-10-30",
+      "venue": "Research Square",
+      "type": "preprint",
+      "fwci": null,
+      "cited_by": 0,
+      "doi": "10.21203/rs.3.rs-7837069/v1",
+      "id": "https://openalex.org/W4415697135",
+      "authors": [
+        {
+          "name": "Sabina M. De Geest",
+          "me": false
+        },
+        {
+          "name": "Sabine Valenta",
+          "me": false
+        },
+        {
+          "name": "Janette Ribaut",
+          "me": false
+        },
+        {
+          "name": "Kris Denhaerynck",
+          "me": false
+        },
+        {
+          "name": "Lynn Leppla",
+          "me": false
+        },
+        {
+          "name": "Alexandra Teynor",
+          "me": false
+        },
+        {
+          "name": "Sabine Gerull",
+          "me": false
+        },
+        {
+          "name": "Jörg P. Halter",
+          "me": false
+        },
+        {
+          "name": "Jakob Robert Passweg",
+          "me": false
+        },
+        {
+          "name": "Jens Eckstein",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "Pflege in der stationären Psychiatrie der Deutschschweiz - Gesamtbericht MatchRN Psychiatrie",
+      "year": 2024,
+      "date": "2024-04-10",
+      "venue": "Zenodo",
+      "type": "report",
+      "fwci": null,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.10884893",
+      "id": "https://openalex.org/W6911164366",
+      "authors": [
+        {
+          "name": "Michael Ketzer",
+          "me": false
+        },
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "Stefanie Bachnick",
+          "me": false
+        },
+        {
+          "name": "René Schwendimann",
+          "me": false
+        },
+        {
+          "name": "Nanja Schlup",
+          "me": false
+        },
+        {
+          "name": "Evgenia Zraychikova",
+          "me": false
+        },
+        {
+          "name": "Dietmar Ausserhofer",
+          "me": false
+        },
+        {
+          "name": "Martina Hachen",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Oliveira, Leonel",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "Safety culture interventions and implementation strategies used in health care settings: A scoping review protocol",
+      "year": 2024,
+      "date": "2024-06-17",
+      "venue": "Zenodo",
+      "type": "report",
+      "fwci": null,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.11669667",
+      "id": "https://openalex.org/W6911447701",
+      "authors": [
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "Annette Koller",
+          "me": false
+        },
+        {
+          "name": "Stéphane Cullati",
+          "me": false
+        },
+        {
+          "name": "Christian G. Huber",
+          "me": false
+        },
+        {
+          "name": "Schwappach, David",
+          "me": false
+        },
+        {
+          "name": "René Schwendimann",
+          "me": false
+        },
+        {
+          "name": "Anthony Spiteri Staines",
+          "me": false
+        },
+        {
+          "name": "Guy Haller",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "Safety culture in Switzerland: A protocol for a scoping review",
+      "year": 2024,
+      "date": "2024-06-15",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.11670004",
+      "id": "https://openalex.org/W6911460189",
+      "authors": [
+        {
+          "name": "Koller, Annette",
+          "me": false
+        },
+        {
+          "name": "Stéphane Cullati",
+          "me": false
+        },
+        {
+          "name": "Christian G. Huber",
+          "me": false
+        },
+        {
+          "name": "Schwappach, David",
+          "me": false
+        },
+        {
+          "name": "René Schwendimann",
+          "me": false
+        },
+        {
+          "name": "Anthony Spiteri Staines",
+          "me": false
+        },
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Guy Haller",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "How regulatory frameworks drive differences in home-care agencies: Results from a national multicenter cross-sectional study in Switzerland",
+      "year": 2023,
+      "date": "2023-11-30",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.13938943",
+      "id": "https://openalex.org/W6911973062",
+      "authors": [
+        {
+          "name": "Nathalie Möckli",
+          "me": false
+        },
+        {
+          "name": "Wächter, Matthias",
+          "me": false
+        },
+        {
+          "name": "Giusi Moffa",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Martins, Tania",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Economic Evaluations of Implementation Strategies in Health and Social Care Settings: a Scoping Review Protocol",
+      "year": 2025,
+      "date": "2025-03-28",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.15100047",
+      "id": "https://openalex.org/W6949480952",
+      "authors": [
+        {
+          "name": "Sarah Holzer",
+          "me": false
+        },
+        {
+          "name": "Isabel Pfundstein",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Jana Bartáková",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "The Association of Nursing Home Staff and Resident Safety Outcomes: A Protocol for a Review of Reviews",
+      "year": 2021,
+      "date": "2021-10-20",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.5582938",
+      "id": "https://openalex.org/W6949970675",
+      "authors": [
+        {
+          "name": "Catherine Blatter",
+          "me": false
+        },
+        {
+          "name": "Magdalena Osinksa",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Metadata and programming codes HONEST aim 1",
+      "year": 2025,
+      "date": "2025-01-15",
+      "venue": "Zenodo",
+      "type": "other",
+      "fwci": null,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.14652745",
+      "id": "https://openalex.org/W7104543336",
+      "authors": [
+        {
+          "name": "Sarah Holzer",
+          "me": false
+        },
+        {
+          "name": "Jana Bartáková",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "Patient Safety Culture Survey – Home Care (PSCS–HC) – French version",
+      "year": 2025,
+      "date": "2025-05-23",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.15421521",
+      "id": "https://openalex.org/W7125000634",
+      "authors": [
+        {
+          "name": "Tânia Isabel Gomes Martins",
+          "me": false
+        },
+        {
+          "name": "Julie Bucher Andary",
+          "me": false
+        },
+        {
+          "name": "David Bellagamba",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Instructions pour l'enquête Patient Safety Culture Survey – Home Care (PSCS–HC) (Version 1.0) – version française",
+      "year": 2026,
+      "date": "2026-01-20",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.18310461",
+      "id": "https://openalex.org/W7126122481",
+      "authors": [
+        {
+          "name": "Tânia Isabel Gomes Martins",
+          "me": false
+        },
+        {
+          "name": "Julie Bucher Andary",
+          "me": false
+        },
+        {
+          "name": "David Bellagamba",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Franziska Zúñiga",
           "me": false
         }
       ]
@@ -1551,26 +2380,26 @@
       ]
     },
     {
-      "title": "Instructions pour l'enquête Patient Safety Culture Survey – Home Care (PSCS–HC) (Version 1.0) – version française",
+      "title": "Protocol for a Cost-Effectiveness Analysis of a Transitional Care Intervention for Frail Older Adults",
       "year": 2026,
-      "date": "2026-01-20",
+      "date": "2026-04-17",
       "venue": "Zenodo",
       "type": "article",
       "fwci": 0.0,
       "cited_by": 0,
-      "doi": "10.5281/zenodo.18310461",
-      "id": "https://openalex.org/W7126122481",
+      "doi": "10.5281/zenodo.19632654",
+      "id": "https://openalex.org/W7155879992",
       "authors": [
         {
-          "name": "Tânia Isabel Gomes Martins",
+          "name": "Isabel Pfundstein",
           "me": false
         },
         {
-          "name": "Julie Bucher Andary",
+          "name": "Jana Bartáková",
           "me": false
         },
         {
-          "name": "David Bellagamba",
+          "name": "Oliver Mauthner",
           "me": false
         },
         {
@@ -1578,8 +2407,37 @@
           "me": true
         },
         {
+          "name": "Thekla Brunkert",
+          "me": false
+        }
+      ]
+    },
+    {
+      "title": "Long-Term Care Quality Indicators for Older Adults in Low- and Middle-Income Countries: A Scoping Review Protocol",
+      "year": 2026,
+      "date": "2026-05-28",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.19917441",
+      "id": "https://openalex.org/W7162652841",
+      "authors": [
+        {
+          "name": "Navish Aleem",
+          "me": false
+        },
+        {
+          "name": "Corinna Schönweiss",
+          "me": false
+        },
+        {
           "name": "Franziska Zúñiga",
           "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
         }
       ]
     },
@@ -1615,9 +2473,74 @@
           "me": true
         }
       ]
+    },
+    {
+      "title": "honupsy",
+      "year": 2026,
+      "date": "2026-08-09",
+      "venue": "Zenodo",
+      "type": "software",
+      "fwci": null,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.21860223",
+      "id": "https://openalex.org/W7202046810",
+      "authors": [
+        {
+          "name": "Michael Ketzer",
+          "me": false
+        },
+        {
+          "name": "Catherine Blatter",
+          "me": false
+        },
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
+    },
+    {
+      "title": "Supporting Prioritization Decisions under Resource Constraints in Human Service Settings. A Scoping Review Protocol",
+      "year": 2026,
+      "date": "2026-11-17",
+      "venue": "Zenodo",
+      "type": "article",
+      "fwci": 0.0,
+      "cited_by": 0,
+      "doi": "10.5281/zenodo.24304957",
+      "id": "https://openalex.org/W7234699529",
+      "authors": [
+        {
+          "name": "Alexandra Stähli",
+          "me": false
+        },
+        {
+          "name": "Mirko Severin Winkler",
+          "me": false
+        },
+        {
+          "name": "Beatrice Gehri",
+          "me": false
+        },
+        {
+          "name": "Heidi Albisser Schleger",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        }
+      ]
     }
   ],
-  "dist_cutoff": "2024-12-31",
   "works": [
     {
       "title": "Association of 12 h shifts and nurses’ job satisfaction, burnout and intention to leave: findings from a cross-sectional study of 12 European countries",
@@ -1671,7 +2594,7 @@
       "date": "2018-07-04",
       "venue": "BMC Health Services Research",
       "type": "review",
-      "fwci": 4.5478,
+      "fwci": 4.5468,
       "cited_by": 558,
       "doi": "10.1186/s12913-018-3335-z",
       "id": "https://openalex.org/W2810576341",
@@ -1717,8 +2640,8 @@
       "date": "2014-09-16",
       "venue": "Medical Care",
       "type": "article",
-      "fwci": 24.6398,
-      "cited_by": 484,
+      "fwci": 24.6343,
+      "cited_by": 485,
       "doi": "10.1097/mlr.0000000000000233",
       "id": "https://openalex.org/W2092758688",
       "authors": [
@@ -1760,7 +2683,7 @@
         }
       ],
       "position": "co",
-      "per_year": 39.38,
+      "per_year": 39.46,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -1845,8 +2768,8 @@
       "date": "2012-11-09",
       "venue": "Journal of Patient Safety",
       "type": "article",
-      "fwci": 11.699,
-      "cited_by": 338,
+      "fwci": 11.6992,
+      "cited_by": 340,
       "doi": "10.1097/pts.0b013e3182699b64",
       "id": "https://openalex.org/W2019750641",
       "authors": [
@@ -1888,7 +2811,7 @@
         }
       ],
       "position": "co",
-      "per_year": 23.9,
+      "per_year": 24.04,
       "affiliations": [
         "University of Southampton"
       ],
@@ -2099,7 +3022,7 @@
       "date": "2021-01-06",
       "venue": "BMC Health Services Research",
       "type": "article",
-      "fwci": 13.9593,
+      "fwci": 13.9185,
       "cited_by": 176,
       "doi": "10.1186/s12913-020-05999-5",
       "id": "https://openalex.org/W3093613781",
@@ -2289,8 +3212,8 @@
       "date": "2008-01-01",
       "venue": "SJWEH Supplements",
       "type": "article",
-      "fwci": 2.3191,
-      "cited_by": 116,
+      "fwci": 2.3108,
+      "cited_by": 117,
       "doi": "",
       "id": "https://openalex.org/W43409131",
       "authors": [
@@ -2328,7 +3251,7 @@
         }
       ],
       "position": "co",
-      "per_year": 6.11,
+      "per_year": 6.16,
       "affiliations": [],
       "journal": true,
       "ar": true,
@@ -2343,8 +3266,8 @@
       "date": "2018-11-19",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 3.664,
-      "cited_by": 113,
+      "fwci": 3.6564,
+      "cited_by": 114,
       "doi": "10.1016/j.ijnurstu.2018.09.016",
       "id": "https://openalex.org/W2900455658",
       "authors": [
@@ -2366,7 +3289,7 @@
         }
       ],
       "position": "last",
-      "per_year": 13.92,
+      "per_year": 14.05,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -2490,8 +3413,8 @@
       "date": "2021-04-25",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 10.0882,
-      "cited_by": 100,
+      "fwci": 10.0755,
+      "cited_by": 101,
       "doi": "10.1016/j.ijnurstu.2021.103950",
       "id": "https://openalex.org/W3157695624",
       "authors": [
@@ -2521,7 +3444,7 @@
         }
       ],
       "position": "last",
-      "per_year": 17.59,
+      "per_year": 17.77,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel",
@@ -2543,7 +3466,7 @@
       "date": "2015-02-01",
       "venue": "Health Services and Delivery Research",
       "type": "article",
-      "fwci": 126.3933,
+      "fwci": 126.3456,
       "cited_by": 95,
       "doi": "10.3310/hsdr03030",
       "id": "https://openalex.org/W2051537272",
@@ -2968,7 +3891,7 @@
       "date": "2020-10-08",
       "venue": "BMC Nursing",
       "type": "article",
-      "fwci": 4.2083,
+      "fwci": 4.1936,
       "cited_by": 70,
       "doi": "10.1186/s12912-020-00485-z",
       "id": "https://openalex.org/W3092644065",
@@ -3284,7 +4207,7 @@
       "date": "2022-12-14",
       "venue": "BMC Medical Research Methodology",
       "type": "article",
-      "fwci": 5.8929,
+      "fwci": 5.8685,
       "cited_by": 54,
       "doi": "10.1186/s12874-022-01772-w",
       "id": "https://openalex.org/W4311392684",
@@ -3539,7 +4462,7 @@
       "date": "2022-09-01",
       "venue": "PLoS ONE",
       "type": "review",
-      "fwci": 0.888,
+      "fwci": 0.8858,
       "cited_by": 44,
       "doi": "10.1371/journal.pone.0273800",
       "id": "https://openalex.org/W4294043663",
@@ -3737,7 +4660,7 @@
       "date": "2019-11-10",
       "venue": "Swiss Medical Weekly",
       "type": "article",
-      "fwci": 3.2306,
+      "fwci": 3.2248,
       "cited_by": 41,
       "doi": "10.4414/smw.2019.20149",
       "id": "https://openalex.org/W2987655467",
@@ -3987,7 +4910,7 @@
       "date": "2023-06-02",
       "venue": "BMC Geriatrics",
       "type": "article",
-      "fwci": 4.5709,
+      "fwci": 4.5375,
       "cited_by": 37,
       "doi": "10.1186/s12877-023-04022-w",
       "id": "https://openalex.org/W4379197684",
@@ -4032,6 +4955,51 @@
         "Long-term care",
         "Staffing & workload",
         "Work environment"
+      ],
+      "top10": true
+    },
+    {
+      "title": "Midnight census revisited: Reliability of patient day measurements in US hospital units",
+      "year": 2010,
+      "date": "2010-08-03",
+      "venue": "International Journal of Nursing Studies",
+      "type": "article",
+      "fwci": 4.2789,
+      "cited_by": 37,
+      "doi": "10.1016/j.ijnurstu.2010.07.002",
+      "id": "https://openalex.org/W2030713016",
+      "authors": [
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Eugene Yankovskyy",
+          "me": false
+        },
+        {
+          "name": "Susan Klaus",
+          "me": false
+        },
+        {
+          "name": "Byron J. Gajewski",
+          "me": false
+        },
+        {
+          "name": "Nancy E. Dunton",
+          "me": false
+        }
+      ],
+      "position": "first",
+      "per_year": 2.25,
+      "affiliations": [
+        "University of Kansas Medical Center"
+      ],
+      "journal": true,
+      "ar": true,
+      "themes": [
+        "Quality of care",
+        "Surveys & instruments"
       ],
       "top10": true
     },
@@ -4116,51 +5084,6 @@
         "New care models",
         "Patient safety",
         "Work environment"
-      ],
-      "top10": true
-    },
-    {
-      "title": "Midnight census revisited: Reliability of patient day measurements in US hospital units",
-      "year": 2010,
-      "date": "2010-08-03",
-      "venue": "International Journal of Nursing Studies",
-      "type": "article",
-      "fwci": 4.2822,
-      "cited_by": 36,
-      "doi": "10.1016/j.ijnurstu.2010.07.002",
-      "id": "https://openalex.org/W2030713016",
-      "authors": [
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Eugene Yankovskyy",
-          "me": false
-        },
-        {
-          "name": "Susan Klaus",
-          "me": false
-        },
-        {
-          "name": "Byron J. Gajewski",
-          "me": false
-        },
-        {
-          "name": "Nancy E. Dunton",
-          "me": false
-        }
-      ],
-      "position": "first",
-      "per_year": 2.19,
-      "affiliations": [
-        "University of Kansas Medical Center"
-      ],
-      "journal": true,
-      "ar": true,
-      "themes": [
-        "Quality of care",
-        "Surveys & instruments"
       ],
       "top10": true
     },
@@ -4407,7 +5330,7 @@
       "date": "2021-04-06",
       "venue": "BMC Health Services Research",
       "type": "article",
-      "fwci": 2.069,
+      "fwci": 2.0655,
       "cited_by": 30,
       "doi": "10.1186/s12913-021-06294-7",
       "id": "https://openalex.org/W3141269301",
@@ -4581,7 +5504,7 @@
       "date": "2022-08-20",
       "venue": "BMC Health Services Research",
       "type": "article",
-      "fwci": 3.427,
+      "fwci": 3.4065,
       "cited_by": 28,
       "doi": "10.1186/s12913-022-08293-8",
       "id": "https://openalex.org/W4292677638",
@@ -4749,7 +5672,7 @@
       "date": "2020-06-29",
       "venue": "Journal of Nursing Management",
       "type": "article",
-      "fwci": 3.5013,
+      "fwci": 3.4841,
       "cited_by": 26,
       "doi": "10.1111/jonm.13035",
       "id": "https://openalex.org/W3019030797",
@@ -4846,7 +5769,7 @@
       "date": "2022-03-12",
       "venue": "BMC Geriatrics",
       "type": "article",
-      "fwci": 3.1148,
+      "fwci": 3.1068,
       "cited_by": 25,
       "doi": "10.1186/s12877-022-02878-y",
       "id": "https://openalex.org/W4220801232",
@@ -5059,7 +5982,7 @@
       "date": "2022-08-11",
       "venue": "BMC Geriatrics",
       "type": "article",
-      "fwci": 3.077,
+      "fwci": 3.0719,
       "cited_by": 24,
       "doi": "10.1186/s12877-022-03308-9",
       "id": "https://openalex.org/W4290988037",
@@ -5153,7 +6076,7 @@
       "date": "2010-08-23",
       "venue": "BMC Medical Research Methodology",
       "type": "article",
-      "fwci": 0.2778,
+      "fwci": 0.2767,
       "cited_by": 23,
       "doi": "10.1186/1471-2288-10-76",
       "id": "https://openalex.org/W2007487124",
@@ -5194,7 +6117,7 @@
       "date": "2023-02-09",
       "venue": "BMC Health Services Research",
       "type": "article",
-      "fwci": 3.9243,
+      "fwci": 3.9004,
       "cited_by": 22,
       "doi": "10.1186/s12913-023-09146-8",
       "id": "https://openalex.org/W4319729411",
@@ -5250,7 +6173,7 @@
       "date": "2021-08-21",
       "venue": "BMC Health Services Research",
       "type": "article",
-      "fwci": 2.4798,
+      "fwci": 2.455,
       "cited_by": 22,
       "doi": "10.1186/s12913-021-06876-5",
       "id": "https://openalex.org/W3194310088",
@@ -5288,7 +6211,7 @@
       "date": "2025-09-13",
       "venue": "International Journal of Nursing Studies Advances",
       "type": "article",
-      "fwci": 9.3701,
+      "fwci": 9.2639,
       "cited_by": 20,
       "doi": "10.1016/j.ijnsa.2025.100420",
       "id": "https://openalex.org/W4415507517",
@@ -5379,7 +6302,7 @@
       "date": "2022-06-09",
       "venue": "BMC Geriatrics",
       "type": "article",
-      "fwci": 2.212,
+      "fwci": 2.209,
       "cited_by": 20,
       "doi": "10.1186/s12877-022-03182-5",
       "id": "https://openalex.org/W4281751701",
@@ -5627,7 +6550,7 @@
       "date": "2023-01-09",
       "venue": "Orphanet Journal of Rare Diseases",
       "type": "article",
-      "fwci": 2.4395,
+      "fwci": 2.4318,
       "cited_by": 19,
       "doi": "10.1186/s13023-022-02604-2",
       "id": "https://openalex.org/W4313887904",
@@ -6462,7 +7385,7 @@
       "date": "2023-05-13",
       "venue": "BMC Medical Research Methodology",
       "type": "article",
-      "fwci": 2.309,
+      "fwci": 2.3048,
       "cited_by": 13,
       "doi": "10.1186/s12874-023-01943-3",
       "id": "https://openalex.org/W4376611491",
@@ -6765,7 +7688,7 @@
       "date": "2025-05-02",
       "venue": "Interactive Journal of Medical Research",
       "type": "article",
-      "fwci": 6.2333,
+      "fwci": 6.1605,
       "cited_by": 11,
       "doi": "10.2196/68546",
       "id": "https://openalex.org/W4408019138",
@@ -6802,7 +7725,7 @@
       "date": "2022-11-02",
       "venue": "BMC Palliative Care",
       "type": "article",
-      "fwci": 0.9306,
+      "fwci": 0.929,
       "cited_by": 11,
       "doi": "10.1186/s12904-022-01089-x",
       "id": "https://openalex.org/W4307985193",
@@ -6972,7 +7895,7 @@
       "date": "2022-12-19",
       "venue": "BMC Health Services Research",
       "type": "article",
-      "fwci": 1.436,
+      "fwci": 1.4336,
       "cited_by": 10,
       "doi": "10.1186/s12913-022-08950-y",
       "id": "https://openalex.org/W4312093585",
@@ -7023,7 +7946,7 @@
       "date": "2025-11-26",
       "venue": "BMC Health Services Research",
       "type": "review",
-      "fwci": 0.8377,
+      "fwci": 0.8295,
       "cited_by": 9,
       "doi": "10.1186/s12913-025-13732-3",
       "id": "https://openalex.org/W4416716795",
@@ -7206,7 +8129,7 @@
       "date": "2021-08-09",
       "venue": "Orphanet Journal of Rare Diseases",
       "type": "article",
-      "fwci": 0.3963,
+      "fwci": 0.396,
       "cited_by": 9,
       "doi": "10.1186/s13023-021-01944-9",
       "id": "https://openalex.org/W3192335238",
@@ -7621,7 +8544,7 @@
       "date": "2025-01-21",
       "venue": "International Journal of Nursing Studies Advances",
       "type": "article",
-      "fwci": 2.811,
+      "fwci": 2.7792,
       "cited_by": 6,
       "doi": "10.1016/j.ijnsa.2025.100299",
       "id": "https://openalex.org/W4406634695",
@@ -7664,7 +8587,7 @@
       "date": "2025-01-01",
       "venue": "Journal of Nursing Management",
       "type": "article",
-      "fwci": 2.8057,
+      "fwci": 2.7792,
       "cited_by": 6,
       "doi": "10.1155/jonm/1554741",
       "id": "https://openalex.org/W4412125493",
@@ -7710,7 +8633,7 @@
       "date": "2025-07-17",
       "venue": "International Journal of Nursing Studies Advances",
       "type": "article",
-      "fwci": 2.811,
+      "fwci": 2.7792,
       "cited_by": 6,
       "doi": "10.1016/j.ijnsa.2025.100383",
       "id": "https://openalex.org/W4412822658",
@@ -8174,7 +9097,7 @@
       "date": "2024-03-22",
       "venue": "BMC Health Services Research",
       "type": "article",
-      "fwci": 1.0204,
+      "fwci": 1.0135,
       "cited_by": 4,
       "doi": "10.1186/s12913-024-10751-4",
       "id": "https://openalex.org/W4393064726",
@@ -8397,7 +9320,7 @@
       "date": "2025-11-06",
       "venue": "BMC Health Services Research",
       "type": "article",
-      "fwci": 1.4028,
+      "fwci": 1.3896,
       "cited_by": 3,
       "doi": "10.1186/s12913-025-13589-6",
       "id": "https://openalex.org/W4415964238",
@@ -8491,81 +9414,6 @@
       "journal": false,
       "ar": true,
       "themes": [],
-      "top10": false
-    },
-    {
-      "title": "SPOTnat –Spitex Koordination und Qualität – eine nationale Studie. Nationaler Bericht.",
-      "year": 2023,
-      "date": "2023-04-27",
-      "venue": "Zenodo",
-      "type": "report",
-      "fwci": null,
-      "cited_by": 3,
-      "doi": "10.5281/zenodo.7843007",
-      "id": "https://openalex.org/W4367169844",
-      "authors": [
-        {
-          "name": "Tania Martins",
-          "me": false
-        },
-        {
-          "name": "Nathalie Möckli",
-          "me": false
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        },
-        {
-          "name": "Carla Meyer‐Massetti",
-          "me": false
-        },
-        {
-          "name": "Roland Fischer",
-          "me": false
-        },
-        {
-          "name": "Sandrine Pihet",
-          "me": false
-        },
-        {
-          "name": "Matthias Wächter",
-          "me": false
-        },
-        {
-          "name": "Christine Serdaly",
-          "me": false
-        },
-        {
-          "name": "Aurora Monticelli",
-          "me": false
-        },
-        {
-          "name": "Catherine Blatter",
-          "me": false
-        },
-        {
-          "name": "Anja Renner",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 0.82,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Home care",
-        "New care models",
-        "Quality of care",
-        "Work environment"
-      ],
       "top10": false
     },
     {
@@ -9140,7 +9988,7 @@
       "date": "2026-02-27",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 2.6617,
+      "fwci": 2.6335,
       "cited_by": 1,
       "doi": "10.1016/j.ijnurstu.2026.105393",
       "id": "https://openalex.org/W7131685939",
@@ -9188,52 +10036,6 @@
         "Patient safety",
         "Quality of care",
         "Work environment"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Non-adherence to ABCDEF bundle as indicator of missed care in the intensive care unit: A retrospective longitudinal study using routine data",
-      "year": 2026,
-      "date": "2026-07-24",
-      "venue": "International Journal of Nursing Studies",
-      "type": "article",
-      "fwci": 2.6617,
-      "cited_by": 1,
-      "doi": "10.1016/j.ijnurstu.2026.105646",
-      "id": "https://openalex.org/W7170711079",
-      "authors": [
-        {
-          "name": "Catherine Blatter",
-          "me": false
-        },
-        {
-          "name": "Matthias Thomas Exl",
-          "me": false
-        },
-        {
-          "name": "Sarah Naima Musy",
-          "me": false
-        },
-        {
-          "name": "Marie‐Madlen Jeitziner",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 1.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": true,
-      "ar": true,
-      "themes": [
-        "Acute care",
-        "Data & digital health",
-        "Quality of care"
       ],
       "top10": false
     },
@@ -9362,26 +10164,30 @@
       "top10": false
     },
     {
-      "title": "Perinatal midwifery care demand in a tertiary hospital: A time-series analysis",
-      "year": 2025,
-      "date": "2025-01-28",
-      "venue": "Zenodo",
-      "type": "dataset",
-      "fwci": null,
+      "title": "Non-adherence to ABCDEF bundle as indicator of missed care in the intensive care unit: A retrospective longitudinal study using routine data",
+      "year": 2026,
+      "date": "2026-07-24",
+      "venue": "International Journal of Nursing Studies",
+      "type": "article",
+      "fwci": 2.6335,
       "cited_by": 1,
-      "doi": "10.5281/zenodo.10808185",
-      "id": "https://openalex.org/W6892555789",
+      "doi": "10.1016/j.ijnurstu.2026.105646",
+      "id": "https://openalex.org/W7170711079",
       "authors": [
         {
-          "name": "Luisa C. Eggenschwiler",
+          "name": "Catherine Blatter",
           "me": false
         },
         {
-          "name": "Giusi Moffa",
+          "name": "Matthias Thomas Exl",
           "me": false
         },
         {
-          "name": "Valerie A. Smith",
+          "name": "Sarah Naima Musy",
+          "me": false
+        },
+        {
+          "name": "Marie‐Madlen Jeitziner",
           "me": false
         },
         {
@@ -9390,16 +10196,16 @@
         }
       ],
       "position": "last",
-      "per_year": 0.52,
+      "per_year": 1.0,
       "affiliations": [
         "University of Basel"
       ],
-      "journal": false,
-      "ar": false,
+      "journal": true,
+      "ar": true,
       "themes": [
-        "Care needs",
-        "Maternity care",
-        "Staffing & workload"
+        "Acute care",
+        "Data & digital health",
+        "Quality of care"
       ],
       "top10": false
     },
@@ -9548,47 +10354,6 @@
         "Long-term care",
         "Patient safety",
         "Staffing & workload"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Effect of midwifery staffing on the occurrence of spontaneous vaginal birth and use of pain medication – a target trial emulation protocol",
-      "year": 2025,
-      "date": "2025-01-31",
-      "venue": "Zenodo",
-      "type": "article",
-      "fwci": 0.5755,
-      "cited_by": 1,
-      "doi": "10.5281/zenodo.14677134",
-      "id": "https://openalex.org/W6893161516",
-      "authors": [
-        {
-          "name": "Luisa C. Eggenschwiler",
-          "me": false
-        },
-        {
-          "name": "Giusi Moffa",
-          "me": false
-        },
-        {
-          "name": "Smith, Valerie",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 0.52,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Maternity care",
-        "Statistical methods"
       ],
       "top10": false
     },
@@ -9817,7 +10582,7 @@
       "date": "2024-05-22",
       "venue": "Pflege",
       "type": "article",
-      "fwci": 0.0579,
+      "fwci": 0.0573,
       "cited_by": 1,
       "doi": "10.1024/1012-5302/a000997",
       "id": "https://openalex.org/W4398211167",
@@ -9836,52 +10601,6 @@
       "ar": true,
       "themes": [
         "Data & digital health"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Patient safety culture in home care, its antecedents, and outcomes : A scoping review protocol",
-      "year": 2024,
-      "date": "2024-03-18",
-      "venue": "Zenodo",
-      "type": "article",
-      "fwci": 0.2262,
-      "cited_by": 1,
-      "doi": "10.5281/zenodo.10779092",
-      "id": "https://openalex.org/W6892673974",
-      "authors": [
-        {
-          "name": "Tania Martins",
-          "me": false
-        },
-        {
-          "name": "David Bellagamba",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Julie Bucher Andary",
-          "me": false
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 0.36,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Home care",
-        "Patient safety",
-        "Work environment"
       ],
       "top10": false
     },
@@ -9917,103 +10636,6 @@
       "journal": false,
       "ar": true,
       "themes": [],
-      "top10": false
-    },
-    {
-      "title": "Matching Registered Nurse Services With Changing Care Demands in Psychiatric Hospitals: A Multicenter Observational Study (MatchRN Psychiatry Study). Data from the Nurse Survey",
-      "year": 2023,
-      "date": "2023-02-06",
-      "venue": "Zenodo",
-      "type": "dataset",
-      "fwci": null,
-      "cited_by": 1,
-      "doi": "10.5281/zenodo.7609446",
-      "id": "https://openalex.org/W4393402238",
-      "authors": [
-        {
-          "name": "Beatrice Gehri",
-          "me": false
-        },
-        {
-          "name": "René Schwendimann",
-          "me": false
-        },
-        {
-          "name": "Stefanie Bachnick",
-          "me": false
-        },
-        {
-          "name": "Michael Ketzer",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 0.26,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Patient outcomes",
-        "Patient safety",
-        "Psychiatric care",
-        "Quality of care",
-        "Staffing & workload",
-        "Work environment"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Frameworks and methods for estimating causal effect of clinical treatment in orthopaedics: A scoping review protocol",
-      "year": 2023,
-      "date": "2023-11-14",
-      "venue": "Zenodo",
-      "type": "article",
-      "fwci": 0.0999,
-      "cited_by": 1,
-      "doi": "10.5281/zenodo.10122198",
-      "id": "https://openalex.org/W6911479905",
-      "authors": [
-        {
-          "name": "Bastian Widmer",
-          "me": false
-        },
-        {
-          "name": "Michael Ketzer",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Giusi Moffa",
-          "me": false
-        },
-        {
-          "name": "Heide Elke Viehweger",
-          "me": false
-        },
-        {
-          "name": "Morgan Sangeux",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 0.32,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Statistical methods"
-      ],
       "top10": false
     },
     {
@@ -13023,156 +13645,6 @@
       "top10": false
     },
     {
-      "title": "SPOTnat – Spitex Coordinazione e Qualità - uno studio nazionale. Rapporto nazionale",
-      "year": 2023,
-      "date": "2023-04-27",
-      "venue": "Zenodo",
-      "type": "report",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.7868241",
-      "id": "https://openalex.org/W4367180032",
-      "authors": [
-        {
-          "name": "Tania Martins",
-          "me": false
-        },
-        {
-          "name": "Nathalie Möckli",
-          "me": false
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        },
-        {
-          "name": "Carla Meyer‐Massetti",
-          "me": false
-        },
-        {
-          "name": "Roland Fischer",
-          "me": false
-        },
-        {
-          "name": "Sandrine Pihet",
-          "me": false
-        },
-        {
-          "name": "Matthias Wächter",
-          "me": false
-        },
-        {
-          "name": "Christine Serdaly",
-          "me": false
-        },
-        {
-          "name": "Aurora Monticelli",
-          "me": false
-        },
-        {
-          "name": "Catherine Blatter",
-          "me": false
-        },
-        {
-          "name": "Anja Renner",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Home care",
-        "New care models",
-        "Quality of care",
-        "Work environment"
-      ],
-      "top10": false
-    },
-    {
-      "title": "SPOTnat –Coordination et qualité de l'aide et soins à domicile - Une étude nationale. Rapport national.",
-      "year": 2023,
-      "date": "2023-04-27",
-      "venue": "Zenodo",
-      "type": "report",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.7867955",
-      "id": "https://openalex.org/W4367184084",
-      "authors": [
-        {
-          "name": "Tania Martins",
-          "me": false
-        },
-        {
-          "name": "Nathalie Möckli",
-          "me": false
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        },
-        {
-          "name": "Carla Meyer‐Massetti",
-          "me": false
-        },
-        {
-          "name": "Roland Fischer",
-          "me": false
-        },
-        {
-          "name": "Sandrine Pihet",
-          "me": false
-        },
-        {
-          "name": "Matthias Wächter",
-          "me": false
-        },
-        {
-          "name": "Christine Serdaly",
-          "me": false
-        },
-        {
-          "name": "Aurora Monticelli",
-          "me": false
-        },
-        {
-          "name": "Catherine Blatter",
-          "me": false
-        },
-        {
-          "name": "Anja Renner",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Home care",
-        "New care models",
-        "Quality of care",
-        "Work environment"
-      ],
-      "top10": false
-    },
-    {
       "title": "The funding of specialised paediatric palliative care in Switzerland: a conceptualisation and modified Delphi study on obstacles and priorities",
       "year": 2023,
       "date": "2023-12-08",
@@ -13217,264 +13689,6 @@
       "ar": true,
       "themes": [
         "Palliative care"
-      ],
-      "top10": false
-    },
-    {
-      "title": "The deployment of temporary nurses and its association with permanent nurses' outcomes in Swiss psychiatric hospitals: A secondary analysis.",
-      "year": 2023,
-      "date": "2023-01-01",
-      "venue": "Zenodo",
-      "type": "dataset",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.7339713",
-      "id": "https://openalex.org/W4393496609",
-      "authors": [
-        {
-          "name": "Oliveira, Leonel",
-          "me": false
-        },
-        {
-          "name": "Beatrice Gehri",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Patient outcomes",
-        "Psychiatric care",
-        "Staffing & workload",
-        "Work environment"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Incidence and Characteristics of Adverse Events in Paediatric Inpatient Care: a Systematic Review and Meta-Analysis",
-      "year": 2022,
-      "date": "2022-12-26",
-      "venue": "Zenodo",
-      "type": "dataset",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.7335610",
-      "id": "https://openalex.org/W4393559581",
-      "authors": [
-        {
-          "name": "Pernilla Dillner",
-          "me": false
-        },
-        {
-          "name": "Luisa C. Eggenschwiler",
-          "me": false
-        },
-        {
-          "name": "Anne WS Rutjes",
-          "me": false
-        },
-        {
-          "name": "Lena M. Berg",
-          "me": false
-        },
-        {
-          "name": "Sarah Naima Musy",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Giusi Moffa",
-          "me": false
-        },
-        {
-          "name": "Ulrika Förberg",
-          "me": false
-        },
-        {
-          "name": "Maria Unbeck",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Patient safety"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Variation in Detected Adverse Events using Trigger Tools: A Systematic Review and Meta-Analysis",
-      "year": 2021,
-      "date": "2021-07-07",
-      "venue": "Zenodo",
-      "type": "dataset",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.4892517",
-      "id": "https://openalex.org/W4393800724",
-      "authors": [
-        {
-          "name": "Luisa C. Eggenschwiler",
-          "me": false
-        },
-        {
-          "name": "Anne WS Rutjes",
-          "me": false
-        },
-        {
-          "name": "Sarah Naima Musy",
-          "me": false
-        },
-        {
-          "name": "Dietmar Ausserhofer",
-          "me": false
-        },
-        {
-          "name": "Natascha M. Nielen",
-          "me": false
-        },
-        {
-          "name": "René Schwendimann",
-          "me": false
-        },
-        {
-          "name": "Maria Unbeck",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Patient safety",
-        "Quality of care"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Author response for \"Burnout and Back Pain and Their Associations With Homecare Workers' Psychosocial Work Environment—A National Multicenter Cross‐Sectional Study\"",
-      "year": 2025,
-      "date": "2025-01-09",
-      "venue": "Publons reviews and discussion",
-      "type": "peer-review",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.1111/jan.16931/v2/response1",
-      "id": "https://openalex.org/W4409188570",
-      "authors": [
-        {
-          "name": "Tania Martins",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Nathalie Möckli",
-          "me": false
-        },
-        {
-          "name": "Carla Meyer‐Massetti",
-          "me": false
-        },
-        {
-          "name": "Roland Fischer",
-          "me": false
-        },
-        {
-          "name": "Christine Serdaly",
-          "me": false
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 0.0,
-      "affiliations": [],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Home care",
-        "Work environment"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Author response for \"Burnout and Back Pain and Their Associations With Homecare Workers' Psychosocial Work Environment—A National Multicenter Cross‐Sectional Study\"",
-      "year": 2025,
-      "date": "2025-02-15",
-      "venue": "Publons reviews and discussion",
-      "type": "peer-review",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.1111/jan.16931/v3/response1",
-      "id": "https://openalex.org/W4409188571",
-      "authors": [
-        {
-          "name": "Tania Martins",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Nathalie Möckli",
-          "me": false
-        },
-        {
-          "name": "Carla Meyer‐Massetti",
-          "me": false
-        },
-        {
-          "name": "Roland Fischer",
-          "me": false
-        },
-        {
-          "name": "Christine Serdaly",
-          "me": false
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 0.0,
-      "affiliations": [],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Home care",
-        "Work environment"
       ],
       "top10": false
     },
@@ -13678,248 +13892,6 @@
       "top10": false
     },
     {
-      "title": "Pflege in der stationären Psychiatrie der Deutschschweiz - Gesamtbericht MatchRN Psychiatrie",
-      "year": 2024,
-      "date": "2024-04-10",
-      "venue": "Zenodo",
-      "type": "report",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.10884893",
-      "id": "https://openalex.org/W6911164366",
-      "authors": [
-        {
-          "name": "Michael Ketzer",
-          "me": false
-        },
-        {
-          "name": "Beatrice Gehri",
-          "me": false
-        },
-        {
-          "name": "Stefanie Bachnick",
-          "me": false
-        },
-        {
-          "name": "René Schwendimann",
-          "me": false
-        },
-        {
-          "name": "Nanja Schlup",
-          "me": false
-        },
-        {
-          "name": "Evgenia Zraychikova",
-          "me": false
-        },
-        {
-          "name": "Dietmar Ausserhofer",
-          "me": false
-        },
-        {
-          "name": "Martina Hachen",
-          "me": false
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        },
-        {
-          "name": "Oliveira, Leonel",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Patient outcomes",
-        "Psychiatric care",
-        "Staffing & workload",
-        "Work environment"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Safety culture interventions and implementation strategies used in health care settings: A scoping review protocol",
-      "year": 2024,
-      "date": "2024-06-17",
-      "venue": "Zenodo",
-      "type": "report",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.11669667",
-      "id": "https://openalex.org/W6911447701",
-      "authors": [
-        {
-          "name": "Beatrice Gehri",
-          "me": false
-        },
-        {
-          "name": "Annette Koller",
-          "me": false
-        },
-        {
-          "name": "Stéphane Cullati",
-          "me": false
-        },
-        {
-          "name": "Christian G. Huber",
-          "me": false
-        },
-        {
-          "name": "Schwappach, David",
-          "me": false
-        },
-        {
-          "name": "René Schwendimann",
-          "me": false
-        },
-        {
-          "name": "Anthony Spiteri Staines",
-          "me": false
-        },
-        {
-          "name": "Guy Haller",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Implementation science",
-        "Patient safety"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Safety culture in Switzerland: A protocol for a scoping review",
-      "year": 2024,
-      "date": "2024-06-15",
-      "venue": "Zenodo",
-      "type": "article",
-      "fwci": 0.0,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.11670004",
-      "id": "https://openalex.org/W6911460189",
-      "authors": [
-        {
-          "name": "Koller, Annette",
-          "me": false
-        },
-        {
-          "name": "Stéphane Cullati",
-          "me": false
-        },
-        {
-          "name": "Christian G. Huber",
-          "me": false
-        },
-        {
-          "name": "Schwappach, David",
-          "me": false
-        },
-        {
-          "name": "René Schwendimann",
-          "me": false
-        },
-        {
-          "name": "Anthony Spiteri Staines",
-          "me": false
-        },
-        {
-          "name": "Beatrice Gehri",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Guy Haller",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Patient safety"
-      ],
-      "top10": false
-    },
-    {
-      "title": "How regulatory frameworks drive differences in home-care agencies: Results from a national multicenter cross-sectional study in Switzerland",
-      "year": 2023,
-      "date": "2023-11-30",
-      "venue": "Zenodo",
-      "type": "article",
-      "fwci": 0.0,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.13938943",
-      "id": "https://openalex.org/W6911973062",
-      "authors": [
-        {
-          "name": "Nathalie Möckli",
-          "me": false
-        },
-        {
-          "name": "Wächter, Matthias",
-          "me": false
-        },
-        {
-          "name": "Giusi Moffa",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Martins, Tania",
-          "me": false
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 0.0,
-      "affiliations": [
-        "Lucerne University of Applied Sciences and Arts"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Health economics",
-        "Home care",
-        "Work environment"
-      ],
-      "top10": false
-    },
-    {
       "title": "Temporärarbeit in der Pflege in der Schweiz : Status Quo, Herausforderungen und Handlungsempfehlungen für die Praxis",
       "year": 2025,
       "date": "2025-04-01",
@@ -13980,218 +13952,6 @@
       "top10": false
     },
     {
-      "title": "Economic Evaluations of Implementation Strategies in Health and Social Care Settings: a Scoping Review Protocol",
-      "year": 2025,
-      "date": "2025-03-28",
-      "venue": "Zenodo",
-      "type": "article",
-      "fwci": 0.0,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.15100047",
-      "id": "https://openalex.org/W6949480952",
-      "authors": [
-        {
-          "name": "Sarah Holzer",
-          "me": false
-        },
-        {
-          "name": "Isabel Pfundstein",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        },
-        {
-          "name": "Jana Bartáková",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Health economics",
-        "Implementation science"
-      ],
-      "top10": false
-    },
-    {
-      "title": "The Association of Nursing Home Staff and Resident Safety Outcomes: A Protocol for a Review of Reviews",
-      "year": 2021,
-      "date": "2021-10-20",
-      "venue": "Zenodo",
-      "type": "article",
-      "fwci": 0.0,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.5582938",
-      "id": "https://openalex.org/W6949970675",
-      "authors": [
-        {
-          "name": "Catherine Blatter",
-          "me": false
-        },
-        {
-          "name": "Magdalena Osinksa",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Long-term care",
-        "Patient safety",
-        "Staffing & workload",
-        "Statistical methods"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Additional file 8 of Regional variation of potentially avoidable hospitalisations in Switzerland: an observational study",
-      "year": 2021,
-      "date": "2021-01-01",
-      "venue": "Figshare",
-      "type": "supplementary-materials",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.6084/m9.figshare.16305888",
-      "id": "https://openalex.org/W6958228201",
-      "authors": [
-        {
-          "name": "Niklaus Gygli",
-          "me": false
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 0.0,
-      "affiliations": [],
-      "journal": false,
-      "ar": false,
-      "themes": [],
-      "top10": false
-    },
-    {
-      "title": "Examining wage drivers for nurses and physicians in Swiss hospitals: a retrospective observational study with repeated measurements",
-      "year": 2025,
-      "date": "2025-01-01",
-      "venue": "Figshare",
-      "type": "supplementary-materials",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.6084/m9.figshare.c.8134740",
-      "id": "https://openalex.org/W7104399564",
-      "authors": [
-        {
-          "name": "Sarah Holzer",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Giusi Moffa",
-          "me": false
-        },
-        {
-          "name": "Olga Endrich",
-          "me": false
-        },
-        {
-          "name": "Ulrike Muench",
-          "me": false
-        },
-        {
-          "name": "Michelle McIsaac",
-          "me": false
-        },
-        {
-          "name": "Jana Bartáková",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Long-term care",
-        "Staffing & workload",
-        "Work environment"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Metadata and programming codes HONEST aim 1",
-      "year": 2025,
-      "date": "2025-01-15",
-      "venue": "Zenodo",
-      "type": "other",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.14652745",
-      "id": "https://openalex.org/W7104543336",
-      "authors": [
-        {
-          "name": "Sarah Holzer",
-          "me": false
-        },
-        {
-          "name": "Jana Bartáková",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Acute care",
-        "Patient safety",
-        "Work environment"
-      ],
-      "top10": false
-    },
-    {
       "title": "Adaptation and Psychometric Evaluation of a Patient Safety Culture Instrument for Home Care—A Multicentre Cross‐Sectional Study",
       "year": 2026,
       "date": "2026-01-09",
@@ -14234,213 +13994,6 @@
         "Home care",
         "Patient safety",
         "Surveys & instruments"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Author response for \"Adaptation and psychometric evaluation of a patient safety culture instrument for home care –– a multicenter cross-sectional study\"",
-      "year": 2025,
-      "date": "2025-08-31",
-      "venue": "Publons reviews and discussion",
-      "type": "peer-review",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.1111/jan.70479/v2/response1",
-      "id": "https://openalex.org/W7121233327",
-      "authors": [
-        {
-          "name": "Tania Martins",
-          "me": false
-        },
-        {
-          "name": "Julie Bucher Andary",
-          "me": false
-        },
-        {
-          "name": "David Bellagamba",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 0.0,
-      "affiliations": [],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Home care",
-        "Patient safety",
-        "Surveys & instruments"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Patient Safety Culture Survey – Home Care (PSCS–HC) – French version",
-      "year": 2025,
-      "date": "2025-05-23",
-      "venue": "Zenodo",
-      "type": "article",
-      "fwci": 0.0,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.15421521",
-      "id": "https://openalex.org/W7125000634",
-      "authors": [
-        {
-          "name": "Tânia Isabel Gomes Martins",
-          "me": false
-        },
-        {
-          "name": "Julie Bucher Andary",
-          "me": false
-        },
-        {
-          "name": "David Bellagamba",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Home care",
-        "Patient safety",
-        "Surveys & instruments"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Instructions pour l'enquête Patient Safety Culture Survey – Home Care (PSCS–HC) (Version 1.0) – version française",
-      "year": 2026,
-      "date": "2026-01-20",
-      "venue": "Zenodo",
-      "type": "article",
-      "fwci": 0.0,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.18310461",
-      "id": "https://openalex.org/W7126122481",
-      "authors": [
-        {
-          "name": "Tânia Isabel Gomes Martins",
-          "me": false
-        },
-        {
-          "name": "Julie Bucher Andary",
-          "me": false
-        },
-        {
-          "name": "David Bellagamba",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 0.0,
-      "affiliations": [],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Home care",
-        "Patient safety",
-        "Surveys & instruments"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Triage evaluation in emergency departments: protocol for a scoping review of mis-triage definitions, evaluation processes and outcomes",
-      "year": 2026,
-      "date": "2026-02-06",
-      "venue": "Zenodo",
-      "type": "article",
-      "fwci": 0.0,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.18508516",
-      "id": "https://openalex.org/W7127881262",
-      "authors": [
-        {
-          "name": "Serena Sibilio",
-          "me": false
-        },
-        {
-          "name": "Bastiaan Van Grootven",
-          "me": false
-        },
-        {
-          "name": "Ursula Feuz",
-          "me": false
-        },
-        {
-          "name": "Navid Azad",
-          "me": false
-        },
-        {
-          "name": "Jonas Saboz",
-          "me": false
-        },
-        {
-          "name": "Gregory Mansella",
-          "me": false
-        },
-        {
-          "name": "Bruno Minotti",
-          "me": false
-        },
-        {
-          "name": "Thomas Fürst",
-          "me": false
-        },
-        {
-          "name": "Philippe Claude Cattin",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        },
-        {
-          "name": "C H Nickel",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Emergency care",
-        "Patient safety"
       ],
       "top10": false
     },
@@ -14542,153 +14095,6 @@
         "New care models",
         "Palliative care",
         "Work environment"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Sustainable improvement of interprofessional care for better resident outcomes: protocol for the INTERSCALE hybrid type III effectiveness cluster-randomized trial comparing individualized and collaborative delivery of an evidence-based care model for long-term care",
-      "year": 2026,
-      "date": "2026-02-20",
-      "venue": "Figshare",
-      "type": "supplementary-materials",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.6084/m9.figshare.c.8388417",
-      "id": "https://openalex.org/W7141817130",
-      "authors": [
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        },
-        {
-          "name": "Lea Saringer-Hamiti",
-          "me": false
-        },
-        {
-          "name": "Flaka Siqeca",
-          "me": false
-        },
-        {
-          "name": "Sarah Holzer",
-          "me": false
-        },
-        {
-          "name": "Raphaëlle-Ashley Guerbaaï",
-          "me": false
-        },
-        {
-          "name": "Thekla Brunkert",
-          "me": false
-        },
-        {
-          "name": "Farah Islam",
-          "me": false
-        },
-        {
-          "name": "Jana Bartáková",
-          "me": false
-        },
-        {
-          "name": "Anja Orschulko",
-          "me": false
-        },
-        {
-          "name": "Sandra Staudacher",
-          "me": false
-        },
-        {
-          "name": "Reto Werner Kressig",
-          "me": false
-        },
-        {
-          "name": "Andreas Zeller",
-          "me": false
-        },
-        {
-          "name": "Christine Serdaly",
-          "me": false
-        },
-        {
-          "name": "Nathalie I. H. Wellens",
-          "me": false
-        },
-        {
-          "name": "Sabina M. De Geest",
-          "me": false
-        },
-        {
-          "name": "Vanessa Litschgi",
-          "me": false
-        },
-        {
-          "name": "Natalie Zimmermann",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Health economics",
-        "Implementation science",
-        "Long-term care",
-        "New care models",
-        "Palliative care",
-        "Work environment"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Protocol for a Cost-Effectiveness Analysis of a Transitional Care Intervention for Frail Older Adults",
-      "year": 2026,
-      "date": "2026-04-17",
-      "venue": "Zenodo",
-      "type": "article",
-      "fwci": 0.0,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.19632654",
-      "id": "https://openalex.org/W7155879992",
-      "authors": [
-        {
-          "name": "Isabel Pfundstein",
-          "me": false
-        },
-        {
-          "name": "Jana Bartáková",
-          "me": false
-        },
-        {
-          "name": "Oliver Mauthner",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Thekla Brunkert",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Health economics",
-        "Long-term care",
-        "New care models"
       ],
       "top10": false
     },
@@ -14955,46 +14361,6 @@
       "top10": false
     },
     {
-      "title": "Long-Term Care Quality Indicators for Older Adults in Low- and Middle-Income Countries: A Scoping Review Protocol",
-      "year": 2026,
-      "date": "2026-05-28",
-      "venue": "Zenodo",
-      "type": "article",
-      "fwci": 0.0,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.19917441",
-      "id": "https://openalex.org/W7162652841",
-      "authors": [
-        {
-          "name": "Navish Aleem",
-          "me": false
-        },
-        {
-          "name": "Corinna Schönweiss",
-          "me": false
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 0.0,
-      "affiliations": [],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Implementation science",
-        "Long-term care",
-        "Quality of care"
-      ],
-      "top10": false
-    },
-    {
       "title": "Estimating Patient-Side Nursing Demand From Clinical Routine Data in Psychiatric Inpatient Care: A Multicentre Analysis of Discharge Mental Health Status",
       "year": 2026,
       "date": "2026-01-01",
@@ -15088,112 +14454,6 @@
       "top10": false
     },
     {
-      "title": "Additional file 1 of Quality of life and research benefit and burden in siblings of children with life-limiting conditions: a prospective multicentre cohort study",
-      "year": 2026,
-      "date": "2026-05-23",
-      "venue": "Figshare",
-      "type": "supplementary-materials",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.6084/m9.figshare.33044978",
-      "id": "https://openalex.org/W7169858939",
-      "authors": [
-        {
-          "name": "Anne-Kathrin Gerber",
-          "me": false
-        },
-        {
-          "name": "Karin Zimmermann",
-          "me": false
-        },
-        {
-          "name": "Michèle Widler",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Nicolas von der Weid",
-          "me": false
-        },
-        {
-          "name": "Stefan Mitterer",
-          "me": false
-        },
-        {
-          "name": "Eva Bergsträßer",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Patient outcomes"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Quality of life and research benefit and burden in siblings of children with life-limiting conditions: a prospective multicentre cohort study",
-      "year": 2026,
-      "date": "2026-05-23",
-      "venue": "Figshare",
-      "type": "supplementary-materials",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.6084/m9.figshare.c.8606303",
-      "id": "https://openalex.org/W7169881176",
-      "authors": [
-        {
-          "name": "Anne-Kathrin Gerber",
-          "me": false
-        },
-        {
-          "name": "Karin Zimmermann",
-          "me": false
-        },
-        {
-          "name": "Michèle Widler",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Nicolas von der Weid",
-          "me": false
-        },
-        {
-          "name": "Stefan Mitterer",
-          "me": false
-        },
-        {
-          "name": "Eva Bergsträßer",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Palliative care",
-        "Patient outcomes",
-        "Surveys & instruments"
-      ],
-      "top10": false
-    },
-    {
       "title": "Nurse Staffing in Psychiatric Inpatient Care: A Multicentre Study Using Routine Patient and Structural Data",
       "year": 2026,
       "date": "2026-01-01",
@@ -15236,47 +14496,6 @@
         "Patient outcomes",
         "Psychiatric care",
         "Staffing & workload"
-      ],
-      "top10": false
-    },
-    {
-      "title": "honupsy",
-      "year": 2026,
-      "date": "2026-08-09",
-      "venue": "Zenodo",
-      "type": "software",
-      "fwci": null,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.21860223",
-      "id": "https://openalex.org/W7202046810",
-      "authors": [
-        {
-          "name": "Michael Ketzer",
-          "me": false
-        },
-        {
-          "name": "Catherine Blatter",
-          "me": false
-        },
-        {
-          "name": "Beatrice Gehri",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Psychiatric care",
-        "Statistical methods"
       ],
       "top10": false
     },
@@ -15467,55 +14686,6 @@
       "ar": true,
       "themes": [
         "Staffing & workload"
-      ],
-      "top10": false
-    },
-    {
-      "title": "Supporting Prioritization Decisions under Resource Constraints in Human Service Settings. A Scoping Review Protocol",
-      "year": 2026,
-      "date": "2026-11-17",
-      "venue": "Zenodo",
-      "type": "article",
-      "fwci": 0.0,
-      "cited_by": 0,
-      "doi": "10.5281/zenodo.24304957",
-      "id": "https://openalex.org/W7234699529",
-      "authors": [
-        {
-          "name": "Alexandra Stähli",
-          "me": false
-        },
-        {
-          "name": "Mirko Severin Winkler",
-          "me": false
-        },
-        {
-          "name": "Beatrice Gehri",
-          "me": false
-        },
-        {
-          "name": "Heidi Albisser Schleger",
-          "me": false
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        }
-      ],
-      "position": "last",
-      "per_year": 0.0,
-      "affiliations": [
-        "University of Basel"
-      ],
-      "journal": false,
-      "ar": false,
-      "themes": [
-        "Data & digital health",
-        "Health economics"
       ],
       "top10": false
     },
