@@ -1,12 +1,10 @@
 name: Update author profile
 
 on:
-  schedule:
-    - cron: "0 6 * * 5"    # Fridays, 06:00 Zurich time
-      timezone: "Europe/Zurich"
   push:
     branches: [main]
-    paths: ["cv/**"]       # new PDFs from the CV repository
+    paths: ["cv/**"]       # new PDFs from the CV repository: its weekly run,
+                           # Fridays at 05:30 Zurich time, ends by sending them
   workflow_dispatch:       # "Run workflow" button for a manual refresh
 
 permissions:
@@ -34,8 +32,7 @@ jobs:
         run: |
           python build_profile.py --out site
           mv site/profile.html site/index.html
-      # GitHub disables schedules in public repositories after 60 days without
-      # activity, so each refresh commits the data it used.
+      # Each refresh commits the data it used.
       - name: Save data snapshot
         run: |
           cp site/data.json data.json
