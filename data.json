@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31",
+  "generated": "2027-01-01",
   "author_id": "A5070201115",
   "orcid": "0000-0003-2349-7219",
   "name": "Michael Simon",
@@ -7,16 +7,11 @@
   "type_filter": "article|review|book-chapter|book|letter|editorial",
   "totals": {
     "works": 243,
-    "citations": 7354,
+    "citations": 7359,
     "h_index": 41,
     "i10_index": 100
   },
   "by_year": [
-    {
-      "year": 2012,
-      "works": 3,
-      "citations": 63
-    },
     {
       "year": 2013,
       "works": 7,
@@ -86,6 +81,11 @@
       "year": 2026,
       "works": 22,
       "citations": 1105
+    },
+    {
+      "year": 2027,
+      "works": 0,
+      "citations": 0
     }
   ],
   "themes": [
@@ -480,7 +480,7 @@
   ],
   "theme_months": 24,
   "theme_works": 49,
-  "latest_since": "2025-12-31",
+  "latest_since": "2026-01-01",
   "latest": [
     {
       "title": "Presenteeism in homecare employees and its association with organizational factors and quality of care: A national multicenter, cross-sectional study",
@@ -1360,7 +1360,7 @@
       ]
     }
   ],
-  "dist_cutoff": "2024-12-31",
+  "dist_cutoff": "2025-01-01",
   "open_science": [
     {
       "title": "Perinatal midwifery care demand in a tertiary hospital: A time-series analysis",
@@ -2548,8 +2548,8 @@
       "date": "2015-08-23",
       "venue": "BMJ Open",
       "type": "article",
-      "fwci": 43.5329,
-      "cited_by": 638,
+      "fwci": 43.5041,
+      "cited_by": 640,
       "doi": "10.1136/bmjopen-2015-008331",
       "id": "https://openalex.org/W2136580285",
       "authors": [
@@ -2575,7 +2575,7 @@
         }
       ],
       "position": "co",
-      "per_year": 56.18,
+      "per_year": 56.34,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -2621,7 +2621,7 @@
         }
       ],
       "position": "co",
-      "per_year": 65.7,
+      "per_year": 65.68,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -2683,7 +2683,7 @@
         }
       ],
       "position": "co",
-      "per_year": 39.46,
+      "per_year": 39.45,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -2747,7 +2747,7 @@
         }
       ],
       "position": "last",
-      "per_year": 34.88,
+      "per_year": 34.87,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -2935,7 +2935,7 @@
         }
       ],
       "position": "first",
-      "per_year": 10.17,
+      "per_year": 10.16,
       "affiliations": [
         "University of Wuppertal"
       ],
@@ -3049,7 +3049,7 @@
         }
       ],
       "position": "last",
-      "per_year": 29.42,
+      "per_year": 29.41,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -3197,7 +3197,7 @@
         }
       ],
       "position": "last",
-      "per_year": 8.16,
+      "per_year": 8.15,
       "affiliations": [
         "University of Southampton"
       ],
@@ -3289,7 +3289,7 @@
         }
       ],
       "position": "last",
-      "per_year": 14.05,
+      "per_year": 14.04,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -3347,7 +3347,7 @@
         }
       ],
       "position": "last",
-      "per_year": 11.98,
+      "per_year": 11.97,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -3390,7 +3390,7 @@
         }
       ],
       "position": "last",
-      "per_year": 11.32,
+      "per_year": 11.31,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -3413,8 +3413,8 @@
       "date": "2021-04-25",
       "venue": "International Journal of Nursing Studies",
       "type": "article",
-      "fwci": 10.0755,
-      "cited_by": 101,
+      "fwci": 10.2688,
+      "cited_by": 102,
       "doi": "10.1016/j.ijnurstu.2021.103950",
       "id": "https://openalex.org/W3157695624",
       "authors": [
@@ -3444,7 +3444,7 @@
         }
       ],
       "position": "last",
-      "per_year": 17.77,
+      "per_year": 17.94,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel",
@@ -3666,7 +3666,7 @@
         }
       ],
       "position": "co",
-      "per_year": 7.15,
+      "per_year": 7.14,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -3760,7 +3760,7 @@
         }
       ],
       "position": "last",
-      "per_year": 13.63,
+      "per_year": 13.62,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -3813,7 +3813,7 @@
         }
       ],
       "position": "last",
-      "per_year": 8.74,
+      "per_year": 8.73,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -3871,7 +3871,7 @@
         }
       ],
       "position": "co",
-      "per_year": 6.5,
+      "per_year": 6.49,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -3891,8 +3891,8 @@
       "date": "2020-10-08",
       "venue": "BMC Nursing",
       "type": "article",
-      "fwci": 4.1936,
-      "cited_by": 70,
+      "fwci": 4.1927,
+      "cited_by": 71,
       "doi": "10.1186/s12912-020-00485-z",
       "id": "https://openalex.org/W3092644065",
       "authors": [
@@ -3926,7 +3926,7 @@
         }
       ],
       "position": "co",
-      "per_year": 11.24,
+      "per_year": 11.39,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -3990,7 +3990,7 @@
         }
       ],
       "position": "co",
-      "per_year": 5.91,
+      "per_year": 5.9,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -4134,7 +4134,7 @@
         }
       ],
       "position": "co",
-      "per_year": 12.12,
+      "per_year": 12.11,
       "affiliations": [
         "University of Basel"
       ],
@@ -4339,7 +4339,7 @@
         }
       ],
       "position": "co",
-      "per_year": 12.21,
+      "per_year": 12.2,
       "affiliations": [
         "University of Basel"
       ],
@@ -4501,7 +4501,7 @@
         }
       ],
       "position": "last",
-      "per_year": 10.16,
+      "per_year": 10.15,
       "affiliations": [
         "University of Basel"
       ],
@@ -4542,7 +4542,7 @@
         }
       ],
       "position": "last",
-      "per_year": 12.63,
+      "per_year": 12.62,
       "affiliations": [
         "University of Basel"
       ],
@@ -4945,7 +4945,7 @@
         }
       ],
       "position": "co",
-      "per_year": 10.33,
+      "per_year": 10.32,
       "affiliations": [
         "University of Basel"
       ],
@@ -5120,7 +5120,7 @@
         }
       ],
       "position": "last",
-      "per_year": 8.66,
+      "per_year": 8.65,
       "affiliations": [
         "University of Basel"
       ],
@@ -5559,7 +5559,7 @@
         }
       ],
       "position": "co",
-      "per_year": 6.42,
+      "per_year": 6.41,
       "affiliations": [
         "University of Basel"
       ],
@@ -5667,6 +5667,66 @@
       "top10": false
     },
     {
+      "title": "Implementation of a complex intervention to reduce hospitalizations from nursing homes: a mixed-method evaluation of implementation processes and outcomes",
+      "year": 2022,
+      "date": "2022-03-12",
+      "venue": "BMC Geriatrics",
+      "type": "article",
+      "fwci": 3.107,
+      "cited_by": 26,
+      "doi": "10.1186/s12877-022-02878-y",
+      "id": "https://openalex.org/W4220801232",
+      "authors": [
+        {
+          "name": "Kornelia Basinska",
+          "me": false
+        },
+        {
+          "name": "Franziska Zúñiga",
+          "me": false
+        },
+        {
+          "name": "Michael Simon",
+          "me": true
+        },
+        {
+          "name": "Sabina M. De Geest",
+          "me": false
+        },
+        {
+          "name": "Raphaëlle-Ashley Guerbaaï",
+          "me": false
+        },
+        {
+          "name": "Nathalie I. H. Wellens",
+          "me": false
+        },
+        {
+          "name": "Dunja Nicca",
+          "me": false
+        },
+        {
+          "name": "Thekla Brunkert",
+          "me": false
+        }
+      ],
+      "position": "co",
+      "per_year": 5.41,
+      "affiliations": [
+        "University Hospital of Bern",
+        "University of Basel"
+      ],
+      "journal": true,
+      "ar": true,
+      "themes": [
+        "Emergency care",
+        "Implementation science",
+        "Long-term care",
+        "Work environment"
+      ],
+      "top10": true
+    },
+    {
       "title": "Trends and variability of implicit rationing of care across time and shifts in an acute care hospital: A longitudinal study",
       "year": 2020,
       "date": "2020-06-29",
@@ -5750,7 +5810,7 @@
         }
       ],
       "position": "co",
-      "per_year": 7.96,
+      "per_year": 7.95,
       "affiliations": [
         "University of Basel"
       ],
@@ -5762,66 +5822,6 @@
         "Staffing & workload"
       ],
       "top10": false
-    },
-    {
-      "title": "Implementation of a complex intervention to reduce hospitalizations from nursing homes: a mixed-method evaluation of implementation processes and outcomes",
-      "year": 2022,
-      "date": "2022-03-12",
-      "venue": "BMC Geriatrics",
-      "type": "article",
-      "fwci": 3.1068,
-      "cited_by": 25,
-      "doi": "10.1186/s12877-022-02878-y",
-      "id": "https://openalex.org/W4220801232",
-      "authors": [
-        {
-          "name": "Kornelia Basinska",
-          "me": false
-        },
-        {
-          "name": "Franziska Zúñiga",
-          "me": false
-        },
-        {
-          "name": "Michael Simon",
-          "me": true
-        },
-        {
-          "name": "Sabina M. De Geest",
-          "me": false
-        },
-        {
-          "name": "Raphaëlle-Ashley Guerbaaï",
-          "me": false
-        },
-        {
-          "name": "Nathalie I. H. Wellens",
-          "me": false
-        },
-        {
-          "name": "Dunja Nicca",
-          "me": false
-        },
-        {
-          "name": "Thekla Brunkert",
-          "me": false
-        }
-      ],
-      "position": "co",
-      "per_year": 5.2,
-      "affiliations": [
-        "University Hospital of Bern",
-        "University of Basel"
-      ],
-      "journal": true,
-      "ar": true,
-      "themes": [
-        "Emergency care",
-        "Implementation science",
-        "Long-term care",
-        "Work environment"
-      ],
-      "top10": true
     },
     {
       "title": "Strengthening tRansparent reporting of reseArch on uNfinished nursing CARE: The RANCARE guideline",
@@ -5960,7 +5960,7 @@
         }
       ],
       "position": "co",
-      "per_year": 6.72,
+      "per_year": 6.71,
       "affiliations": [
         "University of Basel"
       ],
@@ -6230,7 +6230,7 @@
         }
       ],
       "position": "last",
-      "per_year": 15.41,
+      "per_year": 15.38,
       "affiliations": [
         "University of Basel"
       ],
@@ -6282,7 +6282,7 @@
         }
       ],
       "position": "last",
-      "per_year": 6.06,
+      "per_year": 6.05,
       "affiliations": [
         "University of Basel"
       ],
@@ -6652,7 +6652,7 @@
         }
       ],
       "position": "last",
-      "per_year": 2.48,
+      "per_year": 2.47,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -6766,7 +6766,7 @@
         }
       ],
       "position": "co",
-      "per_year": 3.49,
+      "per_year": 3.48,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -7048,7 +7048,7 @@
       "date": "2019-09-13",
       "venue": "Journal of Advanced Nursing",
       "type": "article",
-      "fwci": 0.8217,
+      "fwci": 0.8211,
       "cited_by": 16,
       "doi": "10.1111/jan.14185",
       "id": "https://openalex.org/W2971287069",
@@ -7321,7 +7321,7 @@
         }
       ],
       "position": "last",
-      "per_year": 2.8,
+      "per_year": 2.79,
       "affiliations": [
         "University Hospital of Bern",
         "University of Basel"
@@ -7366,7 +7366,7 @@
         }
       ],
       "position": "co",
-      "per_year": 5.78,
+      "per_year": 5.77,
       "affiliations": [
         "University of Basel"
       ],
@@ -7416,7 +7416,7 @@
         }
       ],
       "position": "co",
-      "per_year": 3.58,
+      "per_year": 3.57,
       "affiliations": [
         "University of Basel"
       ],
@@ -7464,7 +7464,7 @@
         }
       ],
       "position": "co",
-      "per_year": 2.9,
+      "per_year": 2.89,
       "affiliations": [
         "University of Basel"
       ],
@@ -7707,7 +7707,7 @@
         }
       ],
       "position": "co",
-      "per_year": 6.61,
+      "per_year": 6.6,
       "affiliations": [
         "University of Basel"
       ],
@@ -7973,7 +7973,7 @@
         }
       ],
       "position": "co",
-      "per_year": 8.22,
+      "per_year": 8.2,
       "affiliations": [
         "University of Basel"
       ],
@@ -8614,7 +8614,7 @@
         }
       ],
       "position": "co",
-      "per_year": 3.01,
+      "per_year": 3.0,
       "affiliations": [
         "University of Basel"
       ],
@@ -8664,7 +8664,7 @@
         }
       ],
       "position": "last",
-      "per_year": 4.12,
+      "per_year": 4.11,
       "affiliations": [
         "University of Basel"
       ],
@@ -8729,7 +8729,7 @@
         }
       ],
       "position": "co",
-      "per_year": 5.56,
+      "per_year": 5.55,
       "affiliations": [
         "University of Basel"
       ],
@@ -9300,7 +9300,7 @@
         }
       ],
       "position": "co",
-      "per_year": 2.11,
+      "per_year": 2.1,
       "affiliations": [
         "University of Basel"
       ],
@@ -9355,7 +9355,7 @@
         }
       ],
       "position": "co",
-      "per_year": 2.61,
+      "per_year": 2.6,
       "affiliations": [
         "University of Basel"
       ],
@@ -9650,7 +9650,7 @@
         }
       ],
       "position": "co",
-      "per_year": 1.58,
+      "per_year": 1.57,
       "affiliations": [
         "University of Basel"
       ],
